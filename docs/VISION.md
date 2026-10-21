@@ -123,7 +123,8 @@ what makes the rest safe to turn on.
    the design contract is to the builder: without it the agent guesses its way through the UI, which
    §3 rules out. The tester reports and never fixes; a failure routes back into the build loop like a
    BLOCKED review, and any data it writes stays in a scratch org. The feature-file format is open;
-   Gherkin `.feature` files are the obvious candidate.
+   Gherkin `.feature` files are the obvious candidate. This is now built outside this repo, as the
+   companion project [sf-tester](https://github.com/drsaavedra/sf-tester).
 
 ## 8. Principles
 
