@@ -51,10 +51,10 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      ---
      ```
    - **One goal per story** — `<task-dir>/goals/<story-slug>.md`. It carries everything a
-     `docs/contracts/<slug>.md` would, so the build cuts its brief from it alone. The first goal in
+     `docs/contracts/<slug>.md` would, so a fresh session builds the story from it alone. The first goal in
      build order is `active` unless another goal in `goals/` already is, and the rest are `next`.
      `ticket:` is the spec's `source:` when that is a key, otherwise the task folder's name. The
-     build briefs from it as: Objective = OUTCOME, Spec reference = the goal's `§N`, Validation
+     build reads it as: Objective = OUTCOME, Spec reference = the goal's `§N`, Validation
      criteria = that `§N`'s Validation line plus ACCEPTANCE:
 
      ```markdown
@@ -289,8 +289,8 @@ those live in the contract files and `docs/solution-design.md`. It holds:
 
 ### `docs/contracts/<slug>.md` — one per user story (the scoped contract)
 
-Each file must be **self-contained enough that the build can cut a work brief from it without
-opening any other story**, so a fresh session can build it alone. Use the same kebab-case `<slug>` as the index
+Each file must be **self-contained enough that a fresh session can build the story without
+opening any other story**. Use the same kebab-case `<slug>` as the index
 entry. It holds:
 
 - **Story** — title, objective, and acceptance criteria.
@@ -304,7 +304,7 @@ entry. It holds:
 - **Build log** — leave a stub heading; the build fills it, one line per work item: `§N <work item> — <short hash> · review passed · <date>`. This
   is the per-story handover record; the work-item table's `Commit` column is its index.
 
-A work brief's **Spec reference** is the story's `docs/contracts/<slug>.md` (with optional in-file
+A work item's **spec reference** is the story's `docs/contracts/<slug>.md` (with optional in-file
 `§N` for a work item within it).
 
 ## Revise mode — when a context already exists

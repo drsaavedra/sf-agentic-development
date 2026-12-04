@@ -32,8 +32,8 @@ starts only when the user says build. Plan and build are joined by files on disk
 
 ### Plan mode is the wrong mechanism
 
-Plan mode is an enforced read-only permission gate — good at *safety*, but bad as the front of an
-orchestrated build, for two reasons:
+Plan mode is an enforced read-only permission gate — good at *safety*, but bad as the front of a
+build, for two reasons:
 
 1. **"Accept plan and build" can't live in a prompt.** While plan mode is active the gate is
    closed; approval is a dialog action, not prose, so it can't be folded into the request to build.
