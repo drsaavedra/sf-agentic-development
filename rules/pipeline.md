@@ -16,7 +16,8 @@
 > `Commit` cells in `docs/CONTEXT.md` and the contract's Build log) in one bookkeeping commit; never
 > amend to fit them in.
 > In task-folder mode, the workflow that owns the folder records hashes (the goal's STEPS lines and
-> `built.md`) and moves goal status; follow its build command. The rules in `authoring.md`,
+> `built.md`) and moves goal status; follow its build command. With no such command, the session
+> ticks each STEPS line with its hash and appends one `built.md` line per item (`>>`, never a rewrite). The rules in `authoring.md`,
 > `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
 > reviews, audits, config, and ops.
 
