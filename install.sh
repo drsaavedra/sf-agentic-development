@@ -127,14 +127,12 @@ for i in "${!LABELS[@]}"; do
   esac
 done
 
-# A link into this repo whose target is gone is a retired skill or agent; report it, never delete.
+# A dangling link is usually a retired skill or agent, from this or an older checkout; report, never delete.
 if [ "$MODE" != "--pull" ]; then
   for link in "$CONFIG_DIR"/skills/* "$CONFIG_DIR"/agents/*.md; do
     { [ -L "$link" ] && [ ! -e "$link" ]; } || continue
-    case "$(readlink "$link")" in
-      "$REPO"/*) note "${link#"$CONFIG_DIR"/}" "dangling — retired from the repo, delete the link"
-        [ "$MODE" = "--check" ] && RC=1 ;;
-    esac
+    note "${link#"$CONFIG_DIR"/}" "dangling — $(readlink "$link"), delete the link"
+    [ "$MODE" = "--check" ] && RC=1
   done
 fi
 
