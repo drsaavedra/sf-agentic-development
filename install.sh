@@ -132,6 +132,8 @@ if [ "$MODE" != "--pull" ]; then
   for link in "$CONFIG_DIR"/skills/* "$CONFIG_DIR"/agents/*.md; do
     { [ -L "$link" ] && [ ! -e "$link" ]; } || continue
     case "$link" in "$CONFIG_DIR"/skills/*) label="skill/${link##*/}" ;; *) label="agent/${link##*/}" ;; esac
+    # The main loop already reported a link this repo still ships; don't tell the user to delete it.
+    case " ${LABELS[*]} " in *" $label "*) continue ;; esac
     target="$(readlink "$link")"
     case "$target" in
       "$REPO"/*) note "$label" "dangling — $target, delete the link"; [ "$MODE" = "--check" ] && RC=1 ;;
