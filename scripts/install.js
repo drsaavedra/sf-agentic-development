@@ -373,7 +373,10 @@ async function main() {
 
     const retired = findRetired(target);
     if (retired.length) {
-      console.log('\nRetired in this version; delete from your project:\n  ' + retired.join('\n  '));
+      console.log(
+        '\nRetired from sf-agentic-development; delete these if they came from it:\n  ' +
+          retired.join('\n  ')
+      );
     }
 
     console.log('\nDone.');
