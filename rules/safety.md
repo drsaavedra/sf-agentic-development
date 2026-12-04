@@ -7,8 +7,8 @@
 These guardrails are not optional and hold for every task, including work done by dispatched agents:
 
 - `[commit-locally-ask-before-push]` **Commit locally without asking; ask before anything that leaves the
-  machine or rewrites history.** The main agent commits at stable points (a work item that passed its
-  review gate), one commit per work item with its tests in the same commit. Commit only on a branch you
+  machine or rewrites history.** The main agent commits at stable points (a work item whose
+  validate passed), one commit per work item with its tests in the same commit. Commit only on a branch you
   created for this work, or one with no upstream; on any other branch (`main`, `staging`, `develop`, a
   teammate's branch) cut a working branch first. Stage only the paths this work item touched, by name:
   never `git add -A` or `git add .`, and leave changes you did not make unstaged and say so. If the

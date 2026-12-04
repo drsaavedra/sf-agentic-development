@@ -277,8 +277,8 @@ those live in the contract files and `docs/solution-design.md`. It holds:
     `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop).
   - `Story` links to the `docs/contracts/<slug>.md` that holds the row's full detail; `Depends on`
     orders the build — a row builds only after the rows it lists, config or code.
-  - `Commit` — leave empty (`—`); the build fills the short commit hash here when the row passes
-    review.
+  - `Commit` — leave empty (`—`); the build fills the short commit hash here when the row's
+    validate passes.
 - **Doc pointers** — links to the research docs the stories build on (`docs/data-model.md`,
   `docs/automation.md`, `docs/ui-design.md`, `docs/integration-patterns.md`, `docs/security-model.md`
   — those that apply) and to `docs/solution-design.md`. The work-item table and contracts cite these
@@ -301,7 +301,7 @@ entry. It holds:
   (project-specific rules), **Expected outputs** (artifacts to produce), **Validation criteria**
   (exit conditions). Write each complete enough that the build rediscovers nothing.
 - **Decisions & assumptions (story-specific)** — decisions local to this story, each with its reason.
-- **Build log** — leave a stub heading; the build fills it, one line per work item: `§N <work item> — <short hash> · review passed · <date>`. This
+- **Build log** — leave a stub heading; the build fills it, one line per work item: `§N <work item> — <short hash> · validate passed · <date>`. This
   is the per-story handover record; the work-item table's `Commit` column is its index.
 
 
