@@ -161,7 +161,7 @@ Proceed to the phases only once every needed research doc is present.
 
 1. **Read the research docs and map the solution** — first check whether `docs/CONTEXT.md` (or a
    context doc the user points to) already exists. If an **already-structured spec** is present (a
-   `docs/CONTEXT.md` that carries the work-item work-item table, from a prior `/sf-plan` run), work in
+   `docs/CONTEXT.md` that carries the work-item table, from a prior `/sf-plan` run), work in
    **Revise mode** (below) — treat it as prior truth, not something to overwrite. Otherwise you'll
    write `docs/CONTEXT.md` fresh. Confirm the prerequisite research docs are present (above). Then
    **read the research docs** the feature touches — `docs/data-model.md`,
@@ -313,7 +313,7 @@ When `docs/CONTEXT.md` (or a context doc the user names) is already present, tre
 truth** and build on it — never overwrite it blind. First classify what you're starting from, then
 proceed:
 
-- **An already-structured spec** — a `docs/CONTEXT.md` with the work-item work-item table (usually
+- **An already-structured spec** — a `docs/CONTEXT.md` with the work-item table (usually
   alongside `docs/solution-design.md` and `docs/contracts/*.md`), e.g. from a prior `/sf-plan`
   session → **revise it in place** via the rules below.
 - **A context doc not yet in this structure** — a hand-written brief, a doc from another tool, or a
