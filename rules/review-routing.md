@@ -31,4 +31,4 @@ review requests.
 
 For the deep code-quality gate after a build, dispatch the `code-reviewer` agent — it runs the
 table above plus the Code Analyzer CLI over the delivered artifacts and reports defects
-by severity.
+by severity. In task-folder mode, pass it `task-dir: <path>` so its report lands in that folder.
