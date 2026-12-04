@@ -67,7 +67,7 @@ Two companion agents live in their own repos and pair with this one:
 |---|---|
 | Validates, tests, the Code Analyzer and read-only org queries | A deploy to a sandbox, production, or any org that is not a scratch org |
 | A deploy to a scratch org (`isScratch: true` in `sf org list --json`), followed by a report of the alias, deploy ID and components | A destructive deploy, or a deploy to a scratch org someone else is using |
-| Local commits on a working branch, one per validated work item | A push, a PR, a merge, or rewriting a branch someone else has |
+| Local commits on a working branch, one per validated work item, plus one per story recording its hashes | A push, a PR, a merge, or rewriting a branch someone else has |
 
 Only the main agent deploys or commits. The full rules are `[no-deploy-without-approval]` and
 `[commit-locally-ask-before-push]` in `rules/safety.md`.
