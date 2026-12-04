@@ -9,7 +9,7 @@
   // BAD  expect(combobox.value).toBe(recordId)   // passes with the restore code deleted entirely
   // GOOD expect(combobox.options.some(o => o.value === combobox.value)).toBe(true)
   ```
-- **Apply the revert test to every new assertion, not only stub ones:** revert the code under test once and confirm the assertion goes red. A test that stays green is decoration — delete it.
+- **Apply the revert test to every new assertion, not only stub ones:** revert the code under test once and confirm the assertion goes red. A test that stays green is decoration — rewrite it until the revert turns it red.
 - **Jest traps that pass or fail for the wrong reason:**
   - `toEqual` on DOM nodes uses `isEqualNode`, so two different elements with the same markup are "equal" and a test about *which* element was used can never fail. Use `toBe`.
   - `jest.clearAllMocks()` does not drain queued `mockReturnValueOnce` values; use `mockReset()`. A test that passes alone but fails in the suite usually points at mock lifecycle, not the component.
