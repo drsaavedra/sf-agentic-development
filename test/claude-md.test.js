@@ -35,7 +35,7 @@ const AUTHORED_SKILLS = ['reviewing-apex', 'reviewing-lwc', 'reviewing-flow', 'g
 const KNOWN = new Set(AUTHORED_SKILLS);
 
 // A skill-shaped backtick token: every skill these tables route to begins with one of these verb
-// prefixes. This deliberately excludes the agents (`code-reviewer`, `architect`), the workflow
+// prefixes. This deliberately excludes the agent (`code-reviewer`), the workflow
 // commands (`/sf-plan`), and file globs — while still catching a typo'd skill name
 // (e.g. `reviewing-apx`), which keeps the prefix but won't be in KNOWN.
 const SKILL_PREFIX = /^(generating|reviewing|running|debugging|querying|handling|building|deploying|applying|validating)-[a-z0-9-]+$/;

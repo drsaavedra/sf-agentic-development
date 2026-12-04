@@ -31,6 +31,4 @@ review requests.
 
 For the deep code-quality gate after a build, dispatch the `code-reviewer` agent — it runs the
 table above plus the Code Analyzer CLI over the delivered artifacts and reports defects
-by severity. The `architect` agent is the separate solution-design governance gate — it clears the
-design before code and inspects the assembled build against the design contract (completeness, scope,
-design conformance), not code quality.
+by severity.
