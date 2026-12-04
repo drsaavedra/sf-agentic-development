@@ -28,7 +28,7 @@ const rules = new Map(ruleNames.map((f) => [f, read(path.join(root, 'rules', f))
 const allText = [claudeMd, ...rules.values()].join('\n');
 
 // The skills authored IN this repo — the only skills the toolkit ships or references.
-// (sf-research / sf-plan / sf-build are also authored here but don't match SKILL_PREFIX,
+// (sf-research / sf-plan are also authored here but don't match SKILL_PREFIX,
 // so the typo guard doesn't need them in KNOWN; the on-disk check below covers them.)
 const AUTHORED_SKILLS = ['reviewing-apex', 'reviewing-lwc', 'reviewing-flow', 'generating-b2b-lwc'];
 
@@ -36,7 +36,7 @@ const KNOWN = new Set(AUTHORED_SKILLS);
 
 // A skill-shaped backtick token: every skill these tables route to begins with one of these verb
 // prefixes. This deliberately excludes the agents (`code-reviewer`, `architect`), the workflow
-// commands (`/sf-plan`, `/sf-build`), and file globs — while still catching a typo'd skill name
+// commands (`/sf-plan`), and file globs — while still catching a typo'd skill name
 // (e.g. `reviewing-apx`), which keeps the prefix but won't be in KNOWN.
 const SKILL_PREFIX = /^(generating|reviewing|running|debugging|querying|handling|building|deploying|applying|validating)-[a-z0-9-]+$/;
 

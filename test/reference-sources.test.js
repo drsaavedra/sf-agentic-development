@@ -78,7 +78,6 @@ test('discovery includes each skill SKILL.md body', () => {
     'skills/reviewing-flow/SKILL.md',
     'skills/reviewing-lwc/SKILL.md',
     'skills/sf-plan/SKILL.md',
-    'skills/sf-build/SKILL.md',
   ]) {
     assert.ok(files.includes(f), 'expected discovery to include ' + f);
   }

@@ -73,7 +73,7 @@ tracked.) Each entry:
 | Field | Meaning |
 |---|---|
 | `basis: "salesforce-docs"` | Grounded in platform facts. **Gated** — needs `sources` + `lastValidated`. |
-| `basis: "expertise"` | Judgment / process / design-pattern content with no single normative page (e.g. `sf-plan`, `sf-build`, architecture packs). **Skipped** by the gate; no date. |
+| `basis: "expertise"` | Judgment / process / design-pattern content with no single normative page (e.g. `sf-plan`, architecture packs). **Skipped** by the gate; no date. |
 | `sources[]` | `{ url, anchors }` — the doc to reground against and the phrases to confirm on it. |
 | `lastValidated` | `YYYY-MM-DD` of the last real reground, or `null` until first done. |
 | `_note` | Human rationale; ignored by the script. |
