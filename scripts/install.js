@@ -275,6 +275,19 @@ function lineUI() {
 
 // ---------------------------------------------------------------------------
 
+// Skills and agents removed from the repo: copies from an older install stay live until deleted.
+const RETIRED = [
+  ...['sf-build', 'researching-automation', 'researching-data-model', 'researching-integration-patterns',
+    'researching-security-model', 'researching-ui', 'deploying-sf-metadata', 'salesforce-commerce-b2b',
+    'salesforce-code-quality'].map((n) => path.join(assistant.skillsDir, n)),
+  ...['salesforce-developer', 'architect', 'functional-consultant', 'qa-engineer'].map((n) =>
+    path.join(assistant.agentsDir, n + '.md')),
+];
+
+function findRetired(target) {
+  return RETIRED.filter((p) => fs.existsSync(path.join(target, p)));
+}
+
 async function main() {
   if (path.resolve(pkgRoot) === path.resolve(target)) {
     console.error(
@@ -358,12 +371,7 @@ async function main() {
         : action + ' ' + assistant.baseline + ' (managed block)'
     );
 
-    // Retired skills and agents: copies from an older install stay live until the user deletes them.
-    const retired = [
-      path.join(assistant.skillsDir, 'sf-build'),
-      path.join(assistant.agentsDir, 'salesforce-developer.md'),
-      path.join(assistant.agentsDir, 'architect.md'),
-    ].filter((p) => fs.existsSync(path.join(target, p)));
+    const retired = findRetired(target);
     if (retired.length) {
       console.log('\nRetired in this version; delete from your project:\n  ' + retired.join('\n  '));
     }
@@ -394,6 +402,7 @@ module.exports = {
   assistant,
   writeBaseline,
   applyDomainPacks,
+  findRetired,
   DOMAIN_PACKS,
   BASELINE_BEGIN,
   BASELINE_END,
