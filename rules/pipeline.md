@@ -18,7 +18,9 @@
 > them in. If the session must end mid-story, make that commit first for what it has built.
 > In task-folder mode, the workflow that owns the folder records hashes (the goal's STEPS lines and
 > `built.md`) and moves goal status; follow its build command. With no such command, the session
-> ticks each STEPS line with its hash and appends one `built.md` line per item (`>>`, never a rewrite). The rules in `authoring.md`,
+> ticks each STEPS line with its hash, appends one `built.md` line per item (`>>`, never a
+> rewrite), and sets a finished goal `done` and the next in build order `active`. The rules in
+> `authoring.md`,
 > `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
 > reviews, audits, config, and ops.
 
