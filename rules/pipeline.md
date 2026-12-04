@@ -11,9 +11,10 @@
 > **Build:** the session is the developer. Work one story at a time — open its
 > `docs/contracts/<slug>.md` (with the research docs and `docs/solution-design.md` as context; a
 > fresh session per story keeps context lean) and build it under the rules in `authoring.md`. No
-> subagent builds; the only review subagent is `code-reviewer`. After each work item, commit and
-> record its hash: the `Commit` cell in `docs/CONTEXT.md` and the contract's Build log, or in
-> task-folder mode the goal's STEPS line and `built.md`. The rules in `authoring.md`,
+> subagent builds; the only review subagent is `code-reviewer`. Commit each work item, then record
+> its hash in the `Commit` cell in `docs/CONTEXT.md` and the contract's Build log. That edit rides
+> in the next item's commit, and the last hash in one closing commit; never amend to fit it in.
+> In task-folder mode, record it in the goal's STEPS line and `built.md`. The rules in `authoring.md`,
 > `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
 > reviews, audits, config, and ops.
 
