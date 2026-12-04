@@ -8,12 +8,12 @@
 > names and writes a state-of-the-world `docs/<domain>.md` per in-scope domain. **Plan:** `/sf-plan` turns those docs into a
 > design contract — `docs/solution-design.md` + a lean `docs/CONTEXT.md` + per-story
 > `docs/contracts/<slug>.md` (it runs Research first if a needed doc is missing).
-> **Build:** by default, work one story at a time — open its `docs/contracts/<slug>.md` (with the
-> research docs and `docs/solution-design.md` as context; a fresh session per story keeps context
-> lean) and build it under the rules in `authoring.md`. `/sf-build` is an **optional** orchestrated
-> mode that dispatches subagents per work item — heavier on tokens, worth it only for large
-> multi-story builds. The rules in `authoring.md`, `review-routing.md` and `safety.md` govern the default build and everything else — ad-hoc
-> edits, fixes, reviews, audits, config, and ops.
+> **Build:** the session is the developer. Work one story at a time — open its
+> `docs/contracts/<slug>.md` (with the research docs and `docs/solution-design.md` as context; a
+> fresh session per story keeps context lean) and build it under the rules in `authoring.md`. No
+> subagent builds; the only review subagent is `code-reviewer`. The rules in `authoring.md`,
+> `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
+> reviews, audits, config, and ops.
 
 ---
 
