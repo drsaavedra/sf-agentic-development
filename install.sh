@@ -131,7 +131,8 @@ done
 if [ "$MODE" != "--pull" ]; then
   for link in "$CONFIG_DIR"/skills/* "$CONFIG_DIR"/agents/*.md; do
     { [ -L "$link" ] && [ ! -e "$link" ]; } || continue
-    note "${link#"$CONFIG_DIR"/}" "dangling — $(readlink "$link"), delete the link"
+    case "$link" in */skills/*) label="skill/${link##*/}" ;; *) label="agent/${link##*/}" ;; esac
+    note "$label" "dangling — $(readlink "$link"), delete the link"
     [ "$MODE" = "--check" ] && RC=1
   done
 fi
