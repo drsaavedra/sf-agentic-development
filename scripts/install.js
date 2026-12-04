@@ -362,8 +362,8 @@ async function main() {
     console.log(
       '\nAgent notes: the installed ' +
         assistant.baseline +
-        ' is a short pointer to the rules in ' + assistant.rulesDir + '.\nThe salesforce-developer, code-reviewer, and architect agents ' +
-        'ask for the paths they need at dispatch time — nothing to fill in up front.'
+        ' is a short pointer to the rules in ' + assistant.rulesDir + '.\nThe code-reviewer agent ' +
+        'asks for the paths it needs at dispatch time — nothing to fill in up front.'
     );
   } finally {
     ui.close();

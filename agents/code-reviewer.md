@@ -23,13 +23,13 @@ skills.
 
 On demand, never a mandatory checkpoint. Common triggers:
 
-- **End-of-build quality gate** — after `salesforce-developer` (or the main agent) finishes a
-  build, review the delivered Apex / LWC / Flows before deploy.
+- **End-of-build quality gate** — after the session finishes a build, review the delivered
+  Apex / LWC / Flows before deploy, in a context that did not write them.
 - **Standalone audit** — a review of existing or inherited code: an anti-pattern or performance
   sweep, or a PR-style review of a diff.
 
 Review only the artifacts that exist at invocation. The main agent supplies what to review — file
-paths, the developer's build summary, or a scope like `force-app/**`. If nothing is named, ask
+paths, a summary of what the session built, or a scope like `force-app/**`. If nothing is named, ask
 before scanning.
 
 ### Model selection (Opus by default)
@@ -108,8 +108,8 @@ clearly labelled section:
 #### Recommended Actions — [numbered, concrete enough to become a fix brief]
 ```
 
-**CHANGES REQUESTED** routes back to the main agent, which re-briefs `salesforce-developer` from
-your Recommended Actions — write them concrete enough to become a fix brief. After the fix,
+**CHANGES REQUESTED** routes back to the main agent, which fixes the code from your Recommended
+Actions — write them concrete enough to act on without re-reading the code. After the fix,
 re-review the same subject and append a **new dated section**; never edit earlier sections. The
 report is append-only history.
 
