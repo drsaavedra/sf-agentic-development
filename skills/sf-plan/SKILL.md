@@ -40,8 +40,8 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    - **The plan** — `<task-dir>/plans/plan-YYYY-MM-DD-<slug>.md`. It holds everything
      `docs/solution-design.md` would, plus an **Out of scope** list, and the
      work-item table with columns `# | Goal | Work item | Metadata type | Config or code |
-     Depends on` (`Goal` is the goal file's slug). There is no `Commit` column; the build records
-     hashes in `built.md`. Frontmatter:
+     Depends on` (`Goal` is the goal file's slug). There is no `Commit` column; the workflow that owns
+     the folder records hashes in the goal's STEPS lines and `built.md`. Frontmatter:
 
      ```markdown
      ---

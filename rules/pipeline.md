@@ -14,7 +14,8 @@
 > subagent builds; the only review subagent is `code-reviewer`. Commit each work item, then record
 > its hash in the `Commit` cell in `docs/CONTEXT.md` and the contract's Build log. That edit rides
 > in the next item's commit, and the last hash in one closing commit; never amend to fit it in.
-> In task-folder mode, record it in the goal's STEPS line and `built.md`. The rules in `authoring.md`,
+> In task-folder mode, the workflow that owns the folder records hashes (the goal's STEPS lines and
+> `built.md`) and moves goal status; follow its build command. The rules in `authoring.md`,
 > `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
 > reviews, audits, config, and ops.
 
