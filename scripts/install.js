@@ -275,6 +275,20 @@ function lineUI() {
 
 // ---------------------------------------------------------------------------
 
+// Skills and agents removed from the repo: copies from an older install stay live until deleted.
+const RETIRED = [
+  ...['sf-build', 'researching-automation', 'researching-data-model', 'researching-integration-patterns',
+    'researching-security-model', 'researching-ui', 'deploying-sf-metadata', 'salesforce-commerce-b2b',
+    'salesforce-code-quality', 'salesforce-apex-quality', 'salesforce-lwc-quality', 'salesforce-flow-quality',
+    'salesforce-deployment'].map((n) => path.join(assistant.skillsDir, n)),
+  ...['salesforce-developer', 'architect', 'functional-consultant', 'qa-engineer'].map((n) =>
+    path.join(assistant.agentsDir, n + '.md')),
+];
+
+function findRetired(target) {
+  return RETIRED.filter((p) => fs.existsSync(path.join(target, p)));
+}
+
 async function main() {
   if (path.resolve(pkgRoot) === path.resolve(target)) {
     console.error(
@@ -358,12 +372,20 @@ async function main() {
         : action + ' ' + assistant.baseline + ' (managed block)'
     );
 
+    const retired = findRetired(target);
+    if (retired.length) {
+      console.log(
+        '\nRetired from sf-agentic-development; delete these if they came from it:\n  ' +
+          retired.join('\n  ')
+      );
+    }
+
     console.log('\nDone.');
     console.log(
       '\nAgent notes: the installed ' +
         assistant.baseline +
-        ' is a short pointer to the rules in ' + assistant.rulesDir + '.\nThe salesforce-developer, code-reviewer, and architect agents ' +
-        'ask for the paths they need at dispatch time — nothing to fill in up front.'
+        ' is a short pointer to the rules in ' + assistant.rulesDir + '.\nThe code-reviewer agent ' +
+        'asks for the paths it needs at dispatch time — nothing to fill in up front.'
     );
   } finally {
     ui.close();
@@ -382,8 +404,10 @@ if (require.main === module) {
 
 module.exports = {
   assistant,
+  RETIRED,
   writeBaseline,
   applyDomainPacks,
+  findRetired,
   DOMAIN_PACKS,
   BASELINE_BEGIN,
   BASELINE_END,

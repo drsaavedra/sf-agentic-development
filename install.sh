@@ -68,7 +68,7 @@ if [ "${#LABELS[@]}" -eq 0 ]; then
 fi
 
 RC=0
-note() { printf '%-26s %s\n' "$1" "$2"; }
+note() { printf '%-31s %s\n' "$1" "$2"; }
 
 for i in "${!LABELS[@]}"; do
   NAME="${LABELS[$i]}"; SRC="${SRCS[$i]}"; DST="${DSTS[$i]}"
@@ -126,6 +126,21 @@ for i in "${!LABELS[@]}"; do
       ;;
   esac
 done
+
+# A dangling link is usually a retired skill or agent, from this or an older checkout; report, never delete.
+if [ "$MODE" != "--pull" ]; then
+  for link in "$CONFIG_DIR"/skills/* "$CONFIG_DIR"/agents/*.md; do
+    { [ -L "$link" ] && [ ! -e "$link" ]; } || continue
+    case "$link" in "$CONFIG_DIR"/skills/*) label="skill/${link##*/}" ;; *) label="agent/${link##*/}" ;; esac
+    # The main loop already reported a link this repo still ships; don't tell the user to delete it.
+    case " ${LABELS[*]} " in *" $label "*) continue ;; esac
+    target="$(readlink "$link")"
+    case "$target" in
+      "$REPO"/*) note "$label" "dangling — $target, delete the link"; [ "$MODE" = "--check" ] && RC=1 ;;
+      *) note "$label" "dangling — $target (not this checkout; delete it if it came from this repo)" ;;
+    esac
+  done
+fi
 
 if [ -z "$PROJECT" ] && [ "$MODE" != "--pull" ]; then
   echo

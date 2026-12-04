@@ -17,7 +17,7 @@
 
 ## Logging & error-handling framework
 
-This is load-bearing — work briefs say "reuse the existing logging framework"; find it.
+This is load-bearing — plans say "reuse the existing logging framework"; find it.
 
 - **What logger exists?** — grep for a logging entry point
   (`grep -rl "Logger\.\|Nebula\|Logger.getInstance\|log(" force-app/**/classes/`). Common: Nebula

@@ -73,7 +73,7 @@ Scan every artifact against this checklist.
 | `SeeAllData=true` | `@TestSetup` + `TestDataFactory` |
 | Coverage without assertions | Assert outcomes with `Assert` class |
 | No bulk test | 201+ records for triggers and bulk-facing services |
-| Test that passes with its code deleted | Revert the code once to watch it fail; delete the test if it stays green |
+| Test that passes with its code deleted | Revert the code once to watch it fail; rewrite the test if it stays green |
 | Permission logic tested only as admin | `runAs` a Minimum Access user with just the permission set under test |
 | Hand-rolled test doubles / `Test.isRunningTest()` | `System.StubProvider` + `Test.createStub()` |
 | Golden Hammer | Smallest correct pattern: Selector / Domain / Service / Util |

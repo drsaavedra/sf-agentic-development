@@ -1,8 +1,8 @@
 # sf-agentic-development
 
-Claude Code skills, agents and rules for Salesforce work. Point a review skill at any Apex, LWC or
-Flow to find what breaks at volume, for a non-admin user, or after deploy. For a new feature, run
-research, plan and build, in that order.
+Claude Code skills and rules for Salesforce work. Point a review skill at any Apex, LWC or Flow to
+find what breaks at volume, for a non-admin user, or after deploy. For a new feature, run research
+and plan, then build it in the session under the authoring rules.
 
 ## Why this exists
 
@@ -11,9 +11,12 @@ governor limits, bulk safety, FLS and sharing, trigger order, packaging. Those r
 much to the class you inherited as to code Claude writes today, so the checks here run against any
 code, whoever wrote it.
 
-Four choices shape the repo:
+Five choices shape the repo:
 
 - **Research, then plan, then build.** Each stage writes files you review before the next starts.
+- **The session is the developer.** No subagent builds. The session that holds the design writes
+  the code, so nothing is lost in a hand-off. Only review runs in its own context, where the
+  reviewer judges code it did not write.
 - **Load knowledge only when the task needs it.** Platform rules sit in per-skill reference packs,
   so a Flow review never loads the LWC rules.
 - **Route explicitly.** A skill's description does not fire reliably, so the rules files map each
@@ -29,19 +32,23 @@ Four choices shape the repo:
 |---|---|
 | `sf-research` | Inventory the org for the domains your prompt names (data model, security, automation, UI, integration) and write one `docs/<domain>.md` each. The agent runs it on its own when a task needs it. |
 | `sf-plan` | Turn the research into a design contract: `docs/solution-design.md`, `docs/CONTEXT.md` and one `docs/contracts/<slug>.md` per story. It asks you the open decisions one at a time. |
-| `sf-build` | Optional. Build a large multi-story contract by dispatching the developer agent per work item, then run the review skills as a gate. |
 | `reviewing-apex` | Review Apex for governor limits, trigger design, security, async, error handling and test quality. |
 | `reviewing-lwc` | Review LWC for data sourcing, template and DOM traps, events and errors, performance and Jest. |
 | `reviewing-flow` | Review Flows for entry conditions, loops and collections, fault paths, recursion and hardcoded IDs. |
 | `generating-b2b-lwc` | Write B2B/B2C Commerce storefront LWC for an LWR store. `reviewing-lwc` reviews the result. |
 
-### Agents
+### Agent
 
-| Agent | Role |
-|---|---|
-| `salesforce-developer` | Builds Apex (test first), LWC and Flows from a work brief in its own context. It validates only what changed, makes each test fail once on purpose, and reads deployed code back before trusting it. |
-| `code-reviewer` | Runs the review skills and the Code Analyzer over a finished build. It reports only on what the change touched and parks older defects separately. |
-| `architect` | Reviews a design before any code, and checks a finished build against the design contract. |
+`code-reviewer` runs the review skills and the Code Analyzer over a finished build. It reports only
+on what the change touched and parks older defects separately. It is the one agent here, because a
+review needs a context that did not write the code.
+
+Two companion agents live in their own repos and pair with this one:
+
+- [sf-tester-agent](https://github.com/drsaavedra/sf-tester-agent) checks a change in the org
+  through the Lightning UI, as each user the change affects.
+- [sf-docs-agent](https://github.com/drsaavedra/sf-docs-agent) answers from the official Salesforce
+  docs with quotes you can check.
 
 ### Rules
 
@@ -50,7 +57,7 @@ Four choices shape the repo:
 | File | Covers |
 |---|---|
 | `pipeline.md` | The research, plan and build stages, and which research doc each domain writes |
-| `authoring.md` | How Claude writes Apex, LWC, Flows and metadata: test first, validate as the gate, real API names, current docs |
+| `authoring.md` | How the session writes Apex, LWC, Flows and metadata: test first, validate the delta, read back what landed, real API names, current docs |
 | `review-routing.md` | Which review skill runs on which file. Loads only when a Salesforce file is opened |
 | `safety.md` | Deploys, git and secrets |
 
@@ -60,7 +67,7 @@ Four choices shape the repo:
 |---|---|
 | Validates, tests, the Code Analyzer and read-only org queries | A deploy to a sandbox, production, or any org that is not a scratch org |
 | A deploy to a scratch org (`isScratch: true` in `sf org list --json`), followed by a report of the alias, deploy ID and components | A destructive deploy, or a deploy to a scratch org someone else is using |
-| Local commits on a working branch, one per reviewed work item | A push, a PR, a merge, or rewriting a branch someone else has |
+| Local commits on a working branch, one per validated work item, plus one per story recording its hashes | A push, a PR, a merge, or rewriting a branch someone else has |
 
 Only the main agent deploys or commits. The full rules are `[no-deploy-without-approval]` and
 `[commit-locally-ask-before-push]` in `rules/safety.md`.
@@ -73,14 +80,14 @@ Only the main agent deploys or commits. The full rules are `[no-deploy-without-a
    the access.
 2. **Plan.** Run `/sf-plan` with the objective. It reads the research docs, asks you the open
    decisions one at a time with a recommendation each, and writes the design contract.
-3. **Build.** Build one story at a time from its `docs/contracts/<slug>.md`, or hand a large contract
-   to `/sf-build`.
+3. **Build.** The session builds one story at a time from its `docs/contracts/<slug>.md`, in a
+   fresh session per story. Then ask it to run `code-reviewer` over what changed.
 
 The agent can run research and planning on its own when a task needs them. You review the plan
 before the build: `/sf-plan` never starts the build. For ad-hoc fixes, reviews and
 single config changes, skip the pipeline and use the skills directly.
 
-If you keep a task folder per ticket, pass `task-dir: <path>` to all three skills. The findings, the
+If you keep a task folder per ticket, pass `task-dir: <path>` to both skills. The findings, the
 plan and one goal file per story then go into that folder, and the repo's `docs/` stays as it is.
 [docs/PIPELINE.md](docs/PIPELINE.md#task-folder-mode) has the layout.
 
@@ -160,42 +167,6 @@ enforces them on every change, including quick fixes that never get a full revie
 
 </details>
 
-## How the agents work together
-
-The main agent plans and writes the briefs. The developer builds, and the reviewers check on
-request. You reach for this on a large build through `/sf-build`; a story-by-story build only needs
-the review agents when you want them. The pattern comes from
-[Agentic Project Management](https://github.com/sdi2200262/agentic-project-management):
-self-contained briefs, progress tracked through summaries, dispatch in dependency order.
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant M as Main agent
-    participant D as salesforce-developer
-    participant R as code-reviewer
-    participant A as architect
-    U->>M: Feature request
-    M->>M: Plan config and write test scenarios
-    M->>D: Work brief
-    D->>D: Tests, code, validate loop
-    D-->>M: Build summary
-    M->>R: Code review (optional)
-    R-->>M: APPROVED or CHANGES REQUESTED
-    M->>A: Design or whole-build review (optional)
-    A-->>M: APPROVED or BLOCKED
-    M->>D: Fix brief (if a review fails)
-    D-->>M: Updated build summary
-    R-->>M: Re-review, new dated section
-```
-
-One example of what the reviews catch: asked to add address verification against a vendor API, the
-`architect` blocked the design before any Apex existed, because a callout per record breaks the
-100-callout limit on a 200-record load.
-
-The work-brief template, dispatch rules, commit points and four worked examples are in
-[docs/ORCHESTRATION.md](docs/ORCHESTRATION.md).
-
 ## Roadmap
 
 The aim is delivery that runs from a rigorous design contract with a person signing off only where
@@ -205,15 +176,8 @@ it matters. The gaps, in build order:
    step is a contract a machine can check.
 2. **Autonomy with escalation.** Turn the remaining confirmations into checked conditions, and stop
    only at a real gap.
-3. **A build loop that verifies itself.** Validate, fix and revalidate with a retry budget.
-4. **Durable run state,** so a long run survives a context reset.
-5. **An environment ladder.** Scratch-org deploys already run without asking. Sandboxes come next.
-   Production always keeps a person's sign-off.
-6. **A tester agent that checks the work through the UI.** Validates and unit tests prove the code,
-   not that a user can actually do the thing. A `tester` agent drives the org in Chrome and walks
-   each acceptance criterion the way a user would. It finds its way from a feature map you keep in
-   the repo: one feature file per feature, saying where the feature lives, how a user gets there and
-   what a pass looks like.
+
+Running a build across sessions, and keeping its state, is a workflow's job, not this repo's.
 
 Rationale: [docs/VISION.md](docs/VISION.md).
 
