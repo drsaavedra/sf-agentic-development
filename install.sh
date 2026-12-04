@@ -132,7 +132,8 @@ if [ "$MODE" != "--pull" ]; then
   for link in "$CONFIG_DIR"/skills/* "$CONFIG_DIR"/agents/*.md; do
     { [ -L "$link" ] && [ ! -e "$link" ]; } || continue
     case "$(readlink "$link")" in
-      "$REPO"/*) note "${link#"$CONFIG_DIR"/}" "dangling — retired from the repo, delete the link"; RC=1 ;;
+      "$REPO"/*) note "${link#"$CONFIG_DIR"/}" "dangling — retired from the repo, delete the link"
+        [ "$MODE" = "--check" ] && RC=1 ;;
     esac
   done
 fi
