@@ -127,6 +127,16 @@ for i in "${!LABELS[@]}"; do
   esac
 done
 
+# A link into this repo whose target is gone is a retired skill or agent; report it, never delete.
+if [ "$MODE" != "--pull" ]; then
+  for link in "$CONFIG_DIR"/skills/* "$CONFIG_DIR"/agents/*.md; do
+    { [ -L "$link" ] && [ ! -e "$link" ]; } || continue
+    case "$(readlink "$link")" in
+      "$REPO"/*) note "${link#"$CONFIG_DIR"/}" "dangling — retired from the repo, delete the link"; RC=1 ;;
+    esac
+  done
+fi
+
 if [ -z "$PROJECT" ] && [ "$MODE" != "--pull" ]; then
   echo
   echo "rules/ not linked — pass --project <path> to link it into a Salesforce project."

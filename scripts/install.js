@@ -358,6 +358,16 @@ async function main() {
         : action + ' ' + assistant.baseline + ' (managed block)'
     );
 
+    // Retired skills and agents: copies from an older install stay live until the user deletes them.
+    const retired = [
+      path.join(assistant.skillsDir, 'sf-build'),
+      path.join(assistant.agentsDir, 'salesforce-developer.md'),
+      path.join(assistant.agentsDir, 'architect.md'),
+    ].filter((p) => fs.existsSync(path.join(target, p)));
+    if (retired.length) {
+      console.log('\nRetired in this version; delete from your project:\n  ' + retired.join('\n  '));
+    }
+
     console.log('\nDone.');
     console.log(
       '\nAgent notes: the installed ' +
