@@ -1,6 +1,6 @@
 ---
 name: sf-plan
-description: "Salesforce design and planning. Turns sf-research's output into a verified, completeness-checked design contract before any build: docs/solution-design.md, docs/CONTEXT.md (objective, story index, dispatch table) and one docs/contracts/<slug>.md per story, or, given task-dir:, a dated plan and one goal file per story in that task folder. Makes the solution-shape and declarative-vs-code calls from its decision packs and runs sf-research first when research is missing; never re-explores the org itself and never starts the build. TRIGGER when: a change spans more than one domain (data model, security, automation, UI, integration) and has no live plan (the agent may invoke it on its own), or revising a design before a build. DO NOT TRIGGER when: a live plan exists and the task is to build (build from it, or /sf-build); a change one domain covers, such as a field, a validation rule or a fix to one class (author directly); or a question that needs no design."
+description: "Salesforce design and planning. Turns sf-research's output into a verified, completeness-checked design contract before any build: docs/solution-design.md, docs/CONTEXT.md (objective, story index, work-item table) and one docs/contracts/<slug>.md per story, or, given task-dir:, a dated plan and one goal file per story in that task folder. Makes the solution-shape and declarative-vs-code calls from its decision packs and runs sf-research first when research is missing; never re-explores the org itself and never starts the build. TRIGGER when: a change spans more than one domain (data model, security, automation, UI, integration) and has no live plan (the agent may invoke it on its own), or revising a design before a build. DO NOT TRIGGER when: a live plan exists and the task is to build (build from it); a change one domain covers, such as a field, a validation rule or a fix to one class (author directly); or a question that needs no design."
 allowed-tools: Read, Grep, Glob, Bash, AskUserQuestion, Skill
 ---
 
@@ -13,8 +13,7 @@ Output is `docs/solution-design.md` (the design), a lean `docs/CONTEXT.md`, and 
 `docs/contracts/<slug>.md` per user story (see the Output contract below). This skill is **planning
 only**: it does **not** re-explore the org or author any artifact (Apex, LWC, Flow, metadata) —
 research gathered the current state, and the **build stage** builds. End by handing off to the build
-stage — by default the user (or main agent) builds one story at a time from its contract; `/sf-build`
-is an optional orchestrated mode for large multi-story builds.
+stage — the session builds one story at a time from its contract.
 
 ## Task-folder mode — `task-dir: <path>`
 
@@ -39,8 +38,8 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    schema section instead; findings are immutable.
 3. **Outputs.** In place of the three `docs/` tiers:
    - **The plan** — `<task-dir>/plans/plan-YYYY-MM-DD-<slug>.md`. It holds everything
-     `docs/solution-design.md` would, plus the `Architect review` line, an **Out of scope** list,
-     and the dispatch table with columns `# | Goal | Work item | Metadata type | Config or code |
+     `docs/solution-design.md` would, plus an **Out of scope** list, and the
+     work-item table with columns `# | Goal | Work item | Metadata type | Config or code |
      Depends on` (`Goal` is the goal file's slug). There is no `Commit` column; the build records
      hashes in `built.md`. Frontmatter:
 
@@ -100,9 +99,9 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    naming the plan that dropped it, and never delete it. If the dropped goal was `active`, make the
    next goal in build order `active`.
 
-The hand-off changes only its paths: announce the plan and goal files, print the summary, give the
-build command exactly as `/sf-build task-dir: <path>` (or "build goal `<slug>` with
-`task-dir: <path>`" for one story in a fresh session), and stop before any build.
+The hand-off changes only its paths: announce the plan and goal files, print the summary, say how to
+build ("build goal `<slug>` with `task-dir: <path>`", one story per fresh session), and stop
+before any build.
 
 ## Prerequisite — the research docs must exist
 
@@ -162,7 +161,7 @@ Proceed to the phases only once every needed research doc is present.
 
 1. **Read the research docs and map the solution** — first check whether `docs/CONTEXT.md` (or a
    context doc the user points to) already exists. If an **already-structured spec** is present (a
-   `docs/CONTEXT.md` that carries the work-item dispatch table, from a prior `/sf-plan` run), work in
+   `docs/CONTEXT.md` that carries the work-item work-item table, from a prior `/sf-plan` run), work in
    **Revise mode** (below) — treat it as prior truth, not something to overwrite. Otherwise you'll
    write `docs/CONTEXT.md` fresh. Confirm the prerequisite research docs are present (above). Then
    **read the research docs** the feature touches — `docs/data-model.md`,
@@ -225,24 +224,24 @@ Proceed to the phases only once every needed research doc is present.
    - print a **high-level summary to the CLI**: objective, the config-vs-code work-item list, key
      design decisions, and risks — enough to review without opening the file.
    - tell the user: review the summary; open `docs/solution-design.md` and `docs/CONTEXT.md` (and the
-     relevant `docs/contracts/<slug>.md`) for full detail if doubtful; have the developer/architect
-     review the spec (a manual step); then build — by default one story at a time from its contract
-     (a fresh session per story keeps context lean), or via `/sf-build` for an orchestrated build.
-   - **do not start building yourself or invoke `/sf-build`** — stop here. The spec is meant to be
+     relevant `docs/contracts/<slug>.md`) for full detail if doubtful; have a person
+     review the spec (a manual step); then build one story at a time from its contract (a fresh
+     session per story keeps context lean).
+   - **do not start building yourself** — stop here. The spec is meant to be
      reviewed before any build, so leave the decision to proceed with the user.
 
 ## Output contract — `docs/solution-design.md` + `docs/CONTEXT.md` + `docs/contracts/<slug>.md`
 
 Write the plan in **three tiers** so each agent reads only what its work needs, not the whole design:
-the design narrative (`docs/solution-design.md`, the reasoning the architect reviews), a small shared
+the design narrative (`docs/solution-design.md`, the reasoning a reviewer reads), a small shared
 master (`docs/CONTEXT.md`, the lean index every agent reads), and one detailed contract file per user
 story (`docs/contracts/<slug>.md`) an agent scopes to when it's assigned that work. The research docs
 (`docs/data-model.md`, `docs/automation.md`, …) remain the current-state reference all three cite.
 
-### `docs/solution-design.md` — the design (the architect reviews this)
+### `docs/solution-design.md` — the design (a reviewer reads this)
 
 The planning narrative — *what* we'll build and *why*, given the research picture. Keep it the
-reasoning, not a restatement of the dispatch table. It holds:
+reasoning, not a restatement of the work-item table. It holds:
 
 - **Solution shape** — the chosen architecture (Phase 3) and why, with the alternatives considered
   and the reason they lost.
@@ -268,29 +267,22 @@ those live in the contract files and `docs/solution-design.md`. It holds:
 - **Objective** — the problem and the intended outcome, in a few lines (from the `/sf-plan` prompt).
 - **User-story index** — one entry per story: its title, kebab-case slug, and a link to
   `docs/contracts/<slug>.md`, listed in build order.
-- **Work-item dispatch table** — every work item across all stories. This is the build dispatch list
-  and the global dependency graph — the main agent's work index by default, or `/sf-build`'s dispatch
-  list in orchestrated mode:
+- **Work-item table** — every work item across all stories. This is the build's work index and the
+  global dependency graph:
 
   | # | Story | Work item | Metadata type | Config or code | Depends on | Commit |
   |---|---|---|---|---|---|---|
 
-  - **Config rows** → authored directly by the main agent (declarative metadata, inline).
-  - **Code rows** → built by `salesforce-developer` (Apex via TDD; LWC/Flow via the validate loop).
+  - `Config or code` records the declarative-vs-code call. The session builds both, under
+    `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop).
   - `Story` links to the `docs/contracts/<slug>.md` that holds the row's full detail; `Depends on`
     orders the build — a row builds only after the rows it lists, config or code.
   - `Commit` — leave empty (`—`); the build fills the short commit hash here when the row passes
     review.
 - **Doc pointers** — links to the research docs the stories build on (`docs/data-model.md`,
   `docs/automation.md`, `docs/ui-design.md`, `docs/integration-patterns.md`, `docs/security-model.md`
-  — those that apply) and to `docs/solution-design.md`. The dispatch table and contracts cite these
+  — those that apply) and to `docs/solution-design.md`. The work-item table and contracts cite these
   rather than repeating their content.
-- **`Architect review: recommended | not needed`** — one line with a one-line reason, so the build
-  knows whether to invoke the `architect` agent (the solution-design gate — design review and the
-  end-of-sprint whole-build inspection against the design contract) without having to judge it
-  itself. Recommend it when the design shows concrete complexity signals — a new or changed data
-  model, cross-object automation, callouts / async (governor-limit risk), or a multi-domain or
-  many-item build; otherwise mark it *not needed*.
 - **Design rationale** — the chosen solution shape, cross-cutting decisions, and assumptions live in
   `docs/solution-design.md`, not here; story-local decisions live in each contract file. CONTEXT
   stays the index.
@@ -298,12 +290,11 @@ those live in the contract files and `docs/solution-design.md`. It holds:
 ### `docs/contracts/<slug>.md` — one per user story (the scoped contract)
 
 Each file must be **self-contained enough that the build can cut a work brief from it without
-opening any other story** — whether the main agent works the story directly (the default, a fresh
-session per contract) or `/sf-build` dispatches it. Use the same kebab-case `<slug>` as the index
+opening any other story**, so a fresh session can build it alone. Use the same kebab-case `<slug>` as the index
 entry. It holds:
 
 - **Story** — title, objective, and acceptance criteria.
-- **Work items in detail** — for each item the story owns (matching its rows in the dispatch table),
+- **Work items in detail** — for each item the story owns (matching its rows in the work-item table),
   numbered `§1`, `§2`, …: **Schema context** (the object/field/relationship API names, pinned from
   `docs/data-model.md`),
   **Test scenarios** (concrete given/when/then — required for every code item), **Constraints**
@@ -311,12 +302,10 @@ entry. It holds:
   (exit conditions). Write each complete enough that the build rediscovers nothing.
 - **Decisions & assumptions (story-specific)** — decisions local to this story, each with its reason.
 - **Build log** — leave a stub heading; the build fills it, one line per work item: `§N <work item> — <short hash> · review passed · <date>`. This
-  is the per-story handover record; the dispatch table's `Commit` column is its index.
+  is the per-story handover record; the work-item table's `Commit` column is its index.
 
 A work brief's **Spec reference** is the story's `docs/contracts/<slug>.md` (with optional in-file
-`§N` for a work item within it). These fields align with the work-brief template in
-[`docs/ORCHESTRATION.md`](../../docs/ORCHESTRATION.md): Objective, Spec reference, Schema context,
-Test scenarios, Constraints, Dependencies, Expected outputs, Validation criteria.
+`§N` for a work item within it).
 
 ## Revise mode — when a context already exists
 
@@ -324,14 +313,14 @@ When `docs/CONTEXT.md` (or a context doc the user names) is already present, tre
 truth** and build on it — never overwrite it blind. First classify what you're starting from, then
 proceed:
 
-- **An already-structured spec** — a `docs/CONTEXT.md` with the work-item dispatch table (usually
+- **An already-structured spec** — a `docs/CONTEXT.md` with the work-item work-item table (usually
   alongside `docs/solution-design.md` and `docs/contracts/*.md`), e.g. from a prior `/sf-plan`
   session → **revise it in place** via the rules below.
 - **A context doc not yet in this structure** — a hand-written brief, a doc from another tool, or a
-  free-form `CONTEXT.md` with no dispatch table and no contract files → **adopt and structure it**:
+  free-form `CONTEXT.md` with no work-item table and no contract files → **adopt and structure it**:
   read its content as authoritative requirements and decisions, grill the gaps it leaves (schema,
   config-vs-code calls, test scenarios) like a fresh plan, then write the three-tier Output contract
-  *from* it — `docs/solution-design.md` (design), `docs/CONTEXT.md` (index + dispatch table), and the
+  *from* it — `docs/solution-design.md` (design), `docs/CONTEXT.md` (index + work-item table), and the
   `docs/contracts/<slug>.md` files — preserving its decisions and terminology rather than discarding
   or contradicting them.
 
@@ -344,7 +333,7 @@ When revising an already-structured spec:
 - **Grill the new requirement against it.** Surface where the new ask contradicts a prior decision
   or shifts a shared assumption, and resolve it with the user before writing.
 - **Revise in place, at the right tier.** Amend the affected story's `docs/contracts/<slug>.md` and
-  update its rows in the `docs/CONTEXT.md` dispatch table and index; reflect any cross-cutting change
+  update its rows in the `docs/CONTEXT.md` work-item table and index; reflect any cross-cutting change
   in `docs/solution-design.md`; add a **new** `docs/contracts/<slug>.md` (plus its index entry and
   rows) for a new story. Leave untouched what the change doesn't affect, and leave no stale rows or
   orphaned contract files behind.
