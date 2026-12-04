@@ -28,7 +28,7 @@ don't need any of it.
 
 ```
 skills/<name>/              ← authored Salesforce skills (canonical source: SKILL.md + references/)
-agents/<name>.md            ← 3 Salesforce agents (canonical source)
+agents/<name>.md            ← the code-reviewer agent (canonical source)
 rules/<topic>.md            ← the four rule files CLAUDE.md points at (canonical source)
 scripts/install.js          ← the interactive installer (npx entry point)
 install.sh                  ← maintainer installer: symlinks instead of copies
