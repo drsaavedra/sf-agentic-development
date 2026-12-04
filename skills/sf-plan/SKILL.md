@@ -304,7 +304,6 @@ entry. It holds:
 - **Build log** — leave a stub heading; the build fills it, one line per work item: `§N <work item> — <short hash> · validate passed · <date>`. This
   is the per-story handover record; the work-item table's `Commit` column is its index.
 
-
 ## Revise mode — when a context already exists
 
 When `docs/CONTEXT.md` (or a context doc the user names) is already present, treat it as **prior
