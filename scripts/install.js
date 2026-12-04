@@ -279,7 +279,8 @@ function lineUI() {
 const RETIRED = [
   ...['sf-build', 'researching-automation', 'researching-data-model', 'researching-integration-patterns',
     'researching-security-model', 'researching-ui', 'deploying-sf-metadata', 'salesforce-commerce-b2b',
-    'salesforce-code-quality'].map((n) => path.join(assistant.skillsDir, n)),
+    'salesforce-code-quality', 'salesforce-apex-quality', 'salesforce-lwc-quality', 'salesforce-flow-quality',
+    'salesforce-deployment'].map((n) => path.join(assistant.skillsDir, n)),
   ...['salesforce-developer', 'architect', 'functional-consultant', 'qa-engineer'].map((n) =>
     path.join(assistant.agentsDir, n + '.md')),
 ];
@@ -403,6 +404,7 @@ if (require.main === module) {
 
 module.exports = {
   assistant,
+  RETIRED,
   writeBaseline,
   applyDomainPacks,
   findRetired,

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { findRetired, assistant } = require('../scripts/install.js');
+const { findRetired, assistant, RETIRED } = require('../scripts/install.js');
 
 test('findRetired reports retired copies and ignores current ones', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'retired-'));
@@ -32,4 +32,14 @@ test('findRetired returns nothing for a clean project', () => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('RETIRED names nothing the repo still ships', () => {
+  const root = path.join(__dirname, '..');
+  const current = new Set([
+    ...fs.readdirSync(path.join(root, 'skills')),
+    ...fs.readdirSync(path.join(root, 'agents')),
+  ]);
+  const clash = RETIRED.map((p) => path.basename(p)).filter((n) => current.has(n));
+  assert.deepEqual(clash, []);
 });
