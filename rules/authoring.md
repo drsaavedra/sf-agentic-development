@@ -55,8 +55,8 @@ Authoring rules (always apply):
   version holds. Hard-reload an open Lightning tab after a deploy; it runs its cached bundle.
 - `[prove-each-test-can-fail]` **Prove each test can fail** — a red counts only when the failing
   line is the behavioural assertion, not setup or a control. Once green, revert the code each
-  guard covers, confirm its test goes red, and restore; do it per guard, not per suite. Delete a
-  test that stays green. Give any sweep you report a control that must match and a
+  guard covers, confirm its test goes red, and restore; do it per guard, not per suite. A test
+  that stays green is decoration: rewrite it until reverting its guard turns it red. Give any sweep you report a control that must match and a
   "checked N, failed n" count.
 - `[measure-before-fixing]` **Measure before fixing** — record the test and lint baseline before
   changing anything, so a pre-existing failure is not blamed on your change. On a governor-limit
