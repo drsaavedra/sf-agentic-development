@@ -91,9 +91,10 @@ matches nothing reads as clean.
 
 ## Output artifact
 
-Return a review report (write to the path the main agent supplies; default
-`docs/code-review-report.md`; return the section in chat if writing files is unavailable), under a
-clearly labelled section:
+Return a review report (write to the path the main agent supplies; given a `task-dir:`, default
+`<task-dir>/findings/finding-YYYY-MM-DD-code-review.md` and never write under `docs/`; otherwise
+default `docs/code-review-report.md`; return the section in chat if writing files is unavailable),
+under a clearly labelled section:
 
 ```
 ## Code Review — <subject> (<date>)
