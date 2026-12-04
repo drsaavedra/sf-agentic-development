@@ -68,7 +68,7 @@ if [ "${#LABELS[@]}" -eq 0 ]; then
 fi
 
 RC=0
-note() { printf '%-26s %s\n' "$1" "$2"; }
+note() { printf '%-31s %s\n' "$1" "$2"; }
 
 for i in "${!LABELS[@]}"; do
   NAME="${LABELS[$i]}"; SRC="${SRCS[$i]}"; DST="${DSTS[$i]}"
