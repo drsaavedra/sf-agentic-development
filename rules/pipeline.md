@@ -11,9 +11,10 @@
 > **Build:** the session is the developer. Work one story at a time — open its
 > `docs/contracts/<slug>.md` (with the research docs and `docs/solution-design.md` as context; a
 > fresh session per story keeps context lean) and build it under the rules in `authoring.md`. No
-> subagent builds; the only review subagent is `code-reviewer`. Commit each work item, then record
-> its hash in the `Commit` cell in `docs/CONTEXT.md` and the contract's Build log. That edit rides
-> in the next item's commit, and the last hash in one closing commit; never amend to fit it in.
+> subagent builds; the only review subagent is `code-reviewer`. Commit each work item once its validate
+> passes. After the story's last item, and before the session ends, record the story's hashes (the
+> `Commit` cells in `docs/CONTEXT.md` and the contract's Build log) in one bookkeeping commit; never
+> amend to fit them in.
 > In task-folder mode, the workflow that owns the folder records hashes (the goal's STEPS lines and
 > `built.md`) and moves goal status; follow its build command. The rules in `authoring.md`,
 > `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
