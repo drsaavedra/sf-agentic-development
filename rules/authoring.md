@@ -19,7 +19,13 @@ Authoring rules (always apply):
   over changed files. A payload with no Apex cannot use `NoTestRun`; validate it with
   `--test-level RunRelevantTests` and report its 0/0 as "no tests ran". Fix what they surface
   before reporting done. `sf apex run test` runs the code
-  already in the org, not your working tree, so it never proves an uncommitted change.
+  already in the org, not your working tree, so it never proves an uncommitted change. Scope
+  `--source-dir` to the dirs you touched plus any dependency the org lacks, never all of
+  `force-app`: every file under that path deploys, tracked or not, so delete a throwaway probe
+  class first. Name a test for every Apex class in the payload, since validate enforces 75%
+  coverage per payload class, and keep `RunLocalTests` for the end of the build. Before calling a
+  validate red, read the test results and per-class coverage: a delta validate recompiles
+  dependents, so an org behind your branch fails on code outside your payload.
 - `[knowledge-cutoff-guard]` **Knowledge-cutoff guard** — Salesforce ships three releases a year. If the work touches a
   platform feature, API version behavior, or limit that may post-date training — or you are not
   certain of the current syntax — fetch the official docs before authoring.
@@ -41,13 +47,6 @@ Authoring rules (always apply):
   flow or field, check whether the repo or the org already has it, and extend it in place. Keep
   the existing behaviour unless the change says otherwise; reuse the project's own logging and
   utility patterns instead of adding new ones.
-- `[validate-the-delta]` **Validate the delta, and read what it says** — scope `--source-dir` to
-  the dirs you touched plus any dependency the org lacks, never all of `force-app`. Every file
-  under that path deploys, tracked or not, so delete a throwaway probe class first. Name a test for
-  every Apex class in the payload: validate enforces 75% coverage per payload class. Keep
-  `RunLocalTests` for the end of the build. Before calling a validate red, read the test results
-  and per-class coverage: a delta validate recompiles dependents, so an org behind your branch
-  fails on code outside your payload.
 - `[read-back-what-landed]` **Read back what landed** — a deploy's success says nothing about
   what the org now runs: quick-deploy rows replay the validation, LWC bundle rows can come back
   null, and a retrieve can print "Nothing retrieved" with exit 0. A shared scratch org can also be
