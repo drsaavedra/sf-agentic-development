@@ -91,8 +91,9 @@ matches nothing reads as clean.
 
 ## Output artifact
 
-Return a review report (write to the path the main agent supplies; given a `task-dir:`, default
-`<task-dir>/findings/finding-YYYY-MM-DD-code-review.md` and never write under `docs/`; otherwise
+Return a review report (write to the path the main agent supplies; given a `task-dir:`, write each
+review as a new `<task-dir>/findings/finding-YYYY-MM-DD-code-review-<subject-slug>.md` (add `-2`,
+`-3` when the name is taken) and never write under `docs/`; otherwise
 default `docs/code-review-report.md`; return the section in chat if writing files is unavailable),
 under a clearly labelled section:
 
@@ -108,7 +109,8 @@ under a clearly labelled section:
 **CHANGES REQUESTED** routes back to the main agent, which fixes the code from your Recommended
 Actions — write them concrete enough to act on without re-reading the code. After the fix,
 re-review the same subject and append a **new dated section**; never edit earlier sections. The
-report is append-only history.
+report is append-only history. In task-dir mode findings are immutable, so a re-review is a new
+finding file instead.
 
 ## Out of scope (role boundaries)
 
