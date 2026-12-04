@@ -40,8 +40,9 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    - **The plan** — `<task-dir>/plans/plan-YYYY-MM-DD-<slug>.md`. It holds everything
      `docs/solution-design.md` would, plus an **Out of scope** list, and the
      work-item table with columns `# | Goal | Work item | Metadata type | Config or code |
-     Depends on` (`Goal` is the goal file's slug). There is no `Commit` column; the workflow that owns
-     the folder records hashes in the goal's STEPS lines and `built.md`. Frontmatter:
+     Depends on` (`Goal` is the goal file's slug). There is no `Commit` column; hashes go in the goal's
+     STEPS lines and `built.md`, written by the folder's workflow or, without one, the session
+     (see `rules/pipeline.md`). Frontmatter:
 
      ```markdown
      ---
@@ -277,8 +278,8 @@ those live in the contract files and `docs/solution-design.md`. It holds:
     `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop).
   - `Story` links to the `docs/contracts/<slug>.md` that holds the row's full detail; `Depends on`
     orders the build — a row builds only after the rows it lists, config or code.
-  - `Commit` — leave empty (`—`); the build fills the short commit hash here when the row's
-    validate passes.
+  - `Commit` — leave empty (`—`); the story's bookkeeping commit fills the short commit hash
+    here (see `rules/pipeline.md`).
 - **Doc pointers** — links to the research docs the stories build on (`docs/data-model.md`,
   `docs/automation.md`, `docs/ui-design.md`, `docs/integration-patterns.md`, `docs/security-model.md`
   — those that apply) and to `docs/solution-design.md`. The work-item table and contracts cite these
