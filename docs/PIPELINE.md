@@ -109,7 +109,8 @@ ledgers. `sf-research` writes one dated `findings/finding-YYYY-MM-DD-research-<d
 domain. `sf-plan` writes a dated `plans/plan-YYYY-MM-DD-<slug>.md` with the design and the work-item
 table, plus one `goals/<story>.md` per story. That goal is the story's contract, so nothing is
 tracked twice. The workflow that owns the folder records each commit hash in the goal's STEPS lines
-and `built.md`, and moves goal status.
+and `built.md`, and moves goal status; with no workflow, the session does it. `code-reviewer`, given
+`task-dir:`, writes each review as `findings/finding-YYYY-MM-DD-code-review-<subject-slug>.md`.
 Both research and planning read only the spec's committed requirements. Use this mode in a team
 repo, where a per-ticket plan must not rewrite the shared `docs/solution-design.md`.
 
