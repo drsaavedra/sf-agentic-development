@@ -53,9 +53,9 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    - **One goal per story** — `<task-dir>/goals/<story-slug>.md`. It carries everything a
      `docs/contracts/<slug>.md` would, so a fresh session builds the story from it alone. The first goal in
      build order is `active` unless another goal in `goals/` already is, and the rest are `next`.
-     `ticket:` is the spec's `source:` when that is a key, otherwise the task folder's name. The
-     build reads it as: Objective = OUTCOME, Spec reference = the goal's `§N`, Validation
-     criteria = that `§N`'s Validation line plus ACCEPTANCE:
+     `ticket:` is the spec's `source:` when that is a key, otherwise the task folder's name. Each
+     STEPS line points at its `§N`, whose Validation line plus ACCEPTANCE is the item's exit
+     condition:
 
      ```markdown
      ---
@@ -232,10 +232,10 @@ Proceed to the phases only once every needed research doc is present.
 
 ## Output contract — `docs/solution-design.md` + `docs/CONTEXT.md` + `docs/contracts/<slug>.md`
 
-Write the plan in **three tiers** so each agent reads only what its work needs, not the whole design:
+Write the plan in **three tiers** so a session reads only what its work needs, not the whole design:
 the design narrative (`docs/solution-design.md`, the reasoning a reviewer reads), a small shared
-master (`docs/CONTEXT.md`, the lean index every agent reads), and one detailed contract file per user
-story (`docs/contracts/<slug>.md`) an agent scopes to when it's assigned that work. The research docs
+master (`docs/CONTEXT.md`, the lean index every session reads), and one detailed contract file per
+user story (`docs/contracts/<slug>.md`) a session scopes to when it builds that story. The research docs
 (`docs/data-model.md`, `docs/automation.md`, …) remain the current-state reference all three cite.
 
 ### `docs/solution-design.md` — the design (a reviewer reads this)
@@ -255,7 +255,7 @@ reasoning, not a restatement of the work-item table. It holds:
 - **Research caveats carried forward** — any `repo-only` / `LICENSING UNCONFIRMED` flags from the
   research docs that remain live risks the build and review must respect.
 
-### `docs/CONTEXT.md` — the shared master (every agent reads this)
+### `docs/CONTEXT.md` — the shared master (every session reads this)
 
 `sf-plan` **owns this file** and writes its full structure from scratch (taking the objective from the
 `/sf-plan` prompt). `sf-research` never writes it. When a prior structured spec already exists, revise
@@ -304,8 +304,6 @@ entry. It holds:
 - **Build log** — leave a stub heading; the build fills it, one line per work item: `§N <work item> — <short hash> · review passed · <date>`. This
   is the per-story handover record; the work-item table's `Commit` column is its index.
 
-A work item's **spec reference** is the story's `docs/contracts/<slug>.md` (with optional in-file
-`§N` for a work item within it).
 
 ## Revise mode — when a context already exists
 

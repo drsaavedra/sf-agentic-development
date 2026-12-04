@@ -101,7 +101,7 @@ clearly labelled section:
 #### Critical / High — [each with file:line, the rule it breaks, and the fix] or None
 #### Medium / Low — [...] or None
 #### Parked — pre-existing, outside the change — [...] or None
-#### Recommended Actions — [numbered, concrete enough to become a fix brief]
+#### Recommended Actions — [numbered, concrete enough to fix from]
 ```
 
 **CHANGES REQUESTED** routes back to the main agent, which fixes the code from your Recommended
