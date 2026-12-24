@@ -72,7 +72,7 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      <1-3 sentences: what is true when the story is done>
 
      ## ACCEPTANCE
-     - [ ] <one checkable box per acceptance or validation criterion>
+     - [ ] <one checkable box per acceptance or validation criterion, and one per step the tests skip>
 
      ## STEPS
      1. [ ] §1 <work item> (<metadata type>, config|code)
@@ -214,6 +214,12 @@ Proceed to the phases only once every needed research doc is present.
    - every claim about existing behaviour ("unused, safe to delete", "nothing else writes this
      field") cites the grep or query that proves it — a premise carried in from the request is not
      evidence,
+   - every outside fact the design rests on (a platform limit, another system's response, another
+     repo's contract, a package or org setting) was proved with a command or a quoted doc line before
+     a work item builds on it; one you cannot prove yet is the first work item, not an assumption,
+   - every step a test path skips (a mocked callout, a stubbed permission, data the test inserts
+     itself, an install or a deploy nobody ran) is an unticked acceptance box in its story that names
+     how the real step gets checked,
    - every **code** item carries concrete given/when/then test scenarios,
    - security is addressed (permission set / FLS / sharing model — from the security decision pack),
    - the design is bulk-safe and scales as data grows (assume it will),
