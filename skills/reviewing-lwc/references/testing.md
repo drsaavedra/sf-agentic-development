@@ -17,7 +17,7 @@
   - LWC rewrites template-authored `id` values, and attribute selectors on stubs (`lightning-input[type=checkbox]`) match nothing. Query by `data-*` attribute or class, and assert the selector matched before asserting on what it found.
   - The `ShowToastEvent` stub does not export `ShowToastEventName`; listen for `lightning__showtoast`.
   - `sfdx-lwc-jest` ignores `apiVersion` in `.js-meta.xml` and cannot see the CSS cascade or layout, so an API-version bump or a styling fix is proven only in the org. A CSS-only module needs `css` in Jest's `moduleFileExtensions`.
-  - Import `createApexTestWireAdapter` above the component. Imported later, the `jest.mock` factory throws, a plain function replaces the adapter, and the `@wire` never connects.
+  - Load `createApexTestWireAdapter` with `require('@salesforce/sfdx-lwc-jest')` inside the `jest.mock` factory. Jest rejects a factory that uses a plain import from outside it, and a `mock`-prefixed alias imported below the component is not ready yet, so the `@wire` never connects.
   - `@salesforce/customPermission` is read once at module load, so a test cannot toggle it per case; give each value its own test file.
   - A stub control never shows a value the template did not assign. Set `stub.value` before dispatching `change`, or a control the code left stale goes unseen.
   - `jest -t '<pattern>'` that matches nothing exits 0 with every test skipped. Check for "N passed".

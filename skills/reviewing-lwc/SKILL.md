@@ -35,7 +35,7 @@ Scan every artifact against this checklist.
 | LWC: mutating wire data | Shallow-copy first (`{ ...data }`); wire data is frozen |
 | LWC: `JSON.parse(JSON.stringify())` copy | Shallow-copy the level you edit; never JSON round-trip |
 | LWC: `querySelector` for owned elements | `lwc:ref` + `this.refs` (not in `connectedCallback` or `for:each`) |
-| LWC: DOM access in constructor or `connectedCallback` | Move to `renderedCallback`; children don't exist earlier |
+| LWC: template query (`this.template`, `this.refs`) in constructor or `connectedCallback` | Move to `renderedCallback`; children don't exist earlier. Host access and listeners stay in `connectedCallback` |
 | LWC: connectedCallback fires twice | Guard with `if (this._initialized) return` |
 | LWC: renderedCallback mutation | Gate with `if (this._hasRendered) return`; avoid reactive mutations there |
 | LWC: `@api`/wire read too early | `@api` is `undefined` in the constructor; wire data can arrive before or after connection — react in the wired function or a getter |
