@@ -24,7 +24,7 @@ Scan every flow against this checklist.
 | Flow: loop only to filter a collection | Collection Filter element — no SOQL, no per-item element executions |
 | Flow: loop only to map/aggregate a collection | Transform element (GA Summer '24) — one element, no loop; not available in before-save flows |
 | Flow: no early exit from loop | Decision inside the loop routes out once the match/count is reached |
-| Flow: linear search loop (min/max/top-N) | Collection Sort + keep first N (it truncates the source collection in place); first match in screen/autolaunched flows → Collection Filter Criteria resource (Winter '27); before-save flows have neither: exit the loop early for a first match, but read every item for min/max |
+| Flow: linear search loop (min/max/top-N) | Collection Sort + keep first N (it truncates the source collection in place); first match in screen/autolaunched flows → Collection Filter Criteria resource (Winter '27); before-save flows have neither: sort in Get Records and store the first record; in a loop, exit early only for a first match, never for min/max/top-N |
 | Flow: DML in loop | Collect in loop via Assignment, DML outside the loop |
 | Flow: same-record update in after-save | Before-save flow — assign to `$Record`, no second save cycle |
 | Flow: recursion | Before-save first; `ISCHANGED()` / `$Record__Prior` entry conditions; Apex invocable guard |

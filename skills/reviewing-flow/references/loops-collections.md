@@ -43,7 +43,7 @@
 *Why it fails:* Looping a collection with compare-and-assign logic to find the newest record, the largest amount, or the top N is a hand-rolled search — several element executions per item, extra variables, and easy to get wrong on ties and empty collections.
 
 *Fix:*
-- In a before-save flow, which has no Collection Sort, keep the full loop: min, max and top-N need every item.
+- When the collection comes from Get Records, sort it there and store only the first record: no loop at all, and it works in a before-save flow, which has no Collection Sort. Keep a full loop only when the query cannot sort; min, max and top-N need every item.
 - Elsewhere, use a **Collection Sort** element: sort by the field (ascending/descending) and optionally keep only the first N items — min/max is "sort + keep 1", top-N is "sort + keep N", in a single element with no per-item executions.
 - Sort first, then loop, when the loop's logic depends on order (e.g., processing newest-first or enabling an early exit once past a boundary value).
 - Combine Collection Sort with Collection Filter to replace whole search loops: filter to the candidates, sort to rank them, keep N.
