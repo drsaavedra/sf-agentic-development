@@ -153,6 +153,11 @@ function loadManifest(p) {
 
 function main() {
   const args = process.argv.slice(2);
+  const unknown = args.filter((a) => a !== '--strict' && !a.startsWith('--today='));
+  if (unknown.length) {
+    console.error(`Unknown argument: ${unknown.join(' ')}. Usage: [--strict] [--today=YYYY-MM-DD]`);
+    process.exit(2);
+  }
   const strict = args.includes('--strict');
   const todayArg = (args.find((a) => a.startsWith('--today=')) || '').split('=')[1];
   const today = todayArg === undefined ? new Date() : parseDate(todayArg);

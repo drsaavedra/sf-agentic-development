@@ -38,7 +38,7 @@ test('every manifest entry is well-formed and its file exists', () => {
       assert.ok(Array.isArray(entry.sources), key + ': salesforce-docs entry needs a sources array');
       for (const s of entry.sources) {
         assert.ok(typeof s.url === 'string' && s.url.startsWith('http'), key + ': each source needs a url');
-        assert.ok(Array.isArray(s.anchors), key + ': each source needs an anchors array');
+        assert.ok(Array.isArray(s.anchors) && s.anchors.length > 0, key + ': each source needs at least one anchor, or nothing checks it');
       }
       assert.ok(
         entry.lastValidated === null || parseDate(entry.lastValidated),
@@ -142,8 +142,16 @@ test('classify notes when lessons are due, without a warning, and rejects a bad 
   }
 });
 
+const audit = (...args) =>
+  spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-references.js'), ...args], { encoding: 'utf8' });
+
 test('an invalid --today stops the audit instead of passing it', () => {
-  const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-references.js'), '--today=2028-13-45'], { encoding: 'utf8' });
-  assert.equal(r.status, 2);
-  assert.match(r.stderr, /not a YYYY-MM-DD date/);
+  assert.equal(audit('--today=2028-13-45').status, 2);
+  assert.equal(audit('--today', '2099-01-01').status, 2, 'a space instead of = must not be ignored');
+});
+
+test('the audit exits 1 once packs are stale', () => {
+  const r = audit('--today=2099-01-01');
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /STALE/);
 });

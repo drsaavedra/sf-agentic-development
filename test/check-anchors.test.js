@@ -100,3 +100,34 @@ if (!fs.existsSync(seen)) {
   assert.equal(r.status, 1);
   assert.ok(r.stdout.includes('NO PAGE') && !r.stdout.includes('NOT READ'), r.stdout);
 });
+
+test('reports a network error as not read, never as dead', () => {
+  const r = run(`for (const u of urls) console.log('0 17 ' + u + ' (.md) error: ENOTFOUND');`);
+  assert.equal(r.status, 1);
+  assert.ok(r.stdout.includes('NOT READ') && !r.stdout.includes('NO PAGE'), r.stdout);
+});
+
+test('names the new address of a page that moved', () => {
+  const r = run(`for (const u of urls) {
+  fs.writeFileSync(dir + '/moved.md', all);
+  console.log('200 99 ' + u.replace(/\\.html$/, '.md') + ' [redirected https://example.com/new] -> moved.md');
+}`);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /MOVED, update the manifest: \S+ -> https:\/\/example\.com\/new/);
+});
+
+test('ignores case, curly quotes and code marks when it compares', () => {
+  const r = run(`for (const u of urls) page(u, all.toUpperCase().replaceAll("'", '\u2019').replaceAll('ADDERROR', 'add\\\\Error'));`);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test('stops with exit 2 when the fetcher crashes or is missing', () => {
+  const crashed = run(`throw new Error('boom');`);
+  assert.equal(crashed.status, 2);
+  const env = { ...process.env, SF_DOCS_FETCH: path.join(os.tmpdir(), 'no-such-fetcher.mjs') };
+  assert.equal(spawnSync(process.execPath, [checker, pack], { encoding: 'utf8', env }).status, 2);
+});
+
+test('a prefix that matches no pack fails instead of passing on nothing', () => {
+  assert.equal(run(`for (const u of urls) page(u, all);`, ['skills/no-such-pack']).status, 1);
+});

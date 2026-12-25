@@ -43,6 +43,7 @@ const holds = (text, anchor) => {
 
 const files = new Map();
 const skipped = new Set();
+const moved = new Map();
 const fetchAll = (list) => {
   for (let i = 0; i < list.length; i += 12) {
     const run = spawnSync(process.execPath, [fetcher, '--budget', '480', ...list.slice(i, i + 12)], {
@@ -60,6 +61,8 @@ const fetchAll = (list) => {
     }
     for (const m of run.stdout.matchAll(/^200 \d+ (\S+).* -> (\S+)$/gm)) files.set(bare(m[1]), path.resolve(out[1], m[2]));
     for (const m of run.stdout.matchAll(/^not fetched \([^)]*\) (\S+)$/gm)) skipped.add(bare(m[1]));
+    for (const m of run.stdout.matchAll(/^0 \d+ (\S+) .*error:/gm)) skipped.add(bare(m[1])); // network error, not a dead page
+    for (const m of run.stdout.matchAll(/^200 \d+ (\S+) .*\[redirected (\S+)\]/gm)) moved.set(bare(m[1]), m[2]);
   }
 };
 fetchAll(urls);
@@ -84,6 +87,7 @@ for (const url of urls) {
     console.log(`${text === null ? 'NO PAGE' : 'MISSING'}  ${JSON.stringify(anchor)}  ${url}  <- ${packs.join(', ')}`);
   }
 }
+for (const u of urls) if (moved.has(bare(u))) console.log(`MOVED, update the manifest: ${u} -> ${moved.get(bare(u))}`);
 for (const u of pdfs) console.log(`PDF, check by hand: ${u}`);
 console.log(`checked ${checked} anchors on ${urls.length} pages, failed ${failed}${unread ? `, pages not read ${unread}` : ''}`);
 process.exit(failed || unread || !checked ? 1 : 0);
