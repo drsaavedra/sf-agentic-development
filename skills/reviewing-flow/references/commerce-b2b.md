@@ -46,8 +46,9 @@
   delivery logic the checkout path does not support.
 - With streamlined place order (the default for B2B LWR stores created in Summer '25 or later),
   submit leaves the cart at `PendingClosed` and the `Order` and `OrderSummary` are created later,
-  asynchronously. Flag a flow that fires on the cart leaving checkout and expects an order to exist;
-  trigger on the order record instead.
+  asynchronously. Flag a flow that fires on `PendingClosed`, or on any exit from `Checkout`, and
+  expects an order to exist; trigger on the order record instead. `Closed` is set only once the
+  order exists, unless an admin closes the cart by hand.
 - Keep delivery method names configurable/label-driven; don't hard-code `Standard`, `Dropship`, or
   `Click & Collect` in flow decisions unless the project standard requires those exact values. Source
   guest/warehouse/region/delivery settings from custom metadata or the project setting source, not

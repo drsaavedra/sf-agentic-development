@@ -420,13 +420,14 @@ Short-circuit builder-canvas behavior through `experience/clientApi`'s `isDesign
 - **Suppress loading UI on the canvas** — a cart-contents component never renders a spinner in design
   mode, and a quote accept-and-buy button is always shown/enabled in design mode so the merchant can
   see it laid out.
-- **Guard every mutation** — a write path must call a preview guard *first* so a preview render can
-  never write data. The profile component wraps `isPreviewMode` in its own private `_preventActionInPreview()` method
-  (write one, it is not an export) and calls it before touching data:
+- **Guard every mutation** — a write path must check preview *first* so a preview render can never
+  write data. Both names are boolean constants, not functions:
 
 ```js
+import { isDesignMode, isPreviewMode } from 'experience/clientApi';
+
 async handleSave() {
-    if (this._preventActionInPreview()) {
+    if (isPreviewMode || isDesignMode) {
         return; // design/preview → do not write
     }
     // ...proceed with the mutation (see data-access.md for the mutation shape)

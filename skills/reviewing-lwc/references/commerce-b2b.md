@@ -66,8 +66,9 @@
 
 ## Storefront APIs
 
-Prefer these `commerce/*` and `experience/*` modules over hand-rolled Apex. Each name below is the
-real, source-attested export surface — verify a component imports these, not an invented adapter:
+Prefer these `commerce/*` and `experience/*` modules over hand-rolled Apex. Each name below is
+exported by the source repos or documented in the Storefront APIs guide — verify a component imports
+these, not an invented adapter:
 
 - `commerce/actionApi` — the **page-context write path**: dispatch a typed action
   (`dispatchAction(this, createCartItemDeleteAction(...))`) and let the page provider re-resolve
@@ -107,18 +108,23 @@ real, source-attested export surface — verify a component imports these, not a
 
 Cross-cutting on these APIs:
 
-- Writes never go through a `@wire` (adapters are read-only), and never re-fetch after a page-context
-  dispatch — `actionApi` re-resolves every sibling expression; only an **out-of-context** component
-  (not `{!...}`-bound) issues an explicit refresh call (`refreshCartSummary`).
+- Writes never go through a `@wire` (adapters are read-only), and never re-fetch after a
+  page-context dispatch — `actionApi` re-resolves every sibling expression; only an
+  **out-of-context** component (not `{!...}`-bound) issues an explicit refresh call
+  (`refreshCartSummary`). Exception: cart-level actions (make primary, convert to secondary, clear
+  content) and changes made in a modal or import job; follow those with `cartReload()` from
+  `commerce/checkoutCartApi`, as Salesforce's own cart options component does.
 - A component bound to a cart or checkout expression (`{!Cart.*}`, `{!Checkout.*}`) must **not**
   call a cart mutation (`cartItemAdd`, `commerce/cartApi`) directly from a handler — it desyncs from
   siblings reading the same provider; dispatch through `actionApi` (cart creation has
   `createCartCreateAction`, API 67.0). A listing card bound to `{!Item}` sits outside the cart
-  provider, so a direct `cartItemAdd` is correct there.
-- Buyers can hold several carts and share them (Advanced Cart Management, Winter '27). Where the
-  store enables it (`CartConfigurationContextAdapter`, API 68.0), flag a `commerce/checkoutCartApi`
-  call or `CheckoutAdapter` wire that omits `cartId`, since it falls back to the current cart, and a
-  cart editor that ignores `collaborationLockDetail` or `currentUserAccessLevel`.
+  provider, so a direct `cartItemAdd` is correct there. - Buyers can hold several carts and share
+  them (Advanced Cart Management, Winter '27). A component that shows or edits a **specific** saved
+  or shared cart must pass its `cartId` to the `commerce/checkoutCartApi` functions that accept one
+  and to the `CheckoutAdapter` wire; without it they act on the default cart. Do not flag a plain
+  add to cart, quick order or mini cart: those target the default cart on purpose. Where sharing is
+  on (`CartConfigurationContextAdapter`, API 68.0), flag a cart editor that ignores
+  `collaborationLockDetail` or `currentUserAccessLevel`.
 - Never surface raw server error codes/text — map error code → a pre-imported label with an explicit
   default (the repos use per-component code maps and shared normalizers). Note `commerceErrors` is a
   static `{code, message}` registry, **not** a runtime normalizer — do not accept it as normalization

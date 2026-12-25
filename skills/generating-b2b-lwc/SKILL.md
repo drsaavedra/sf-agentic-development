@@ -19,7 +19,7 @@ Apply every row when generating or editing a storefront component. The Source co
 | Ship the fixed `{!...}` default string verbatim (e.g. `{!Checkout.Details}`) — a typo silently leaves the prop `undefined` | `references/data-access.md` |
 | Bind the expression **root** that matches where the component drops (`{!Cart.*}`/`{!Product.*}`/`{!Checkout.*}`/`{!Search.*}`/`{!Order.*}`…) — roots are not interchangeable | `references/data-access.md` |
 | Writes never go through a `@wire`; pick the mutation shape by context — `actionApi` dispatch (in a page-context tree) / direct imperative call (out-of-context) / checkout engine `dispatchUpdateAsync`→`dispatchCommit` / poll-and-push | `references/data-access.md` |
-| After an `actionApi` dispatch, do **not** re-fetch — the page provider re-resolves every sibling expression | `references/data-access.md` |
+| After an `actionApi` dispatch, do **not** re-fetch — the page provider re-resolves every sibling expression. Exception: cart-level actions (make primary, convert, clear) need `cartReload()` | `references/data-access.md` |
 | Clear the processing/spinner flag on **both** success and error (callbacks or `finally`); disable the trigger for the async window | `references/events-state-errors.md` |
 | Container owns data access + the `js-meta.xml` builder surface; the `*Ui` leaf is presentation-only — no `<targets>`, no `@wire`, no mutation | `references/component-structure.md` |
 | CMS-workspace (`sfdc_cms__lwc`) bundles ship `content.json` + `_meta.json` beside the LWC files; classic `lwc/` bundles ship neither — match the target packaging | `references/component-structure.md` |

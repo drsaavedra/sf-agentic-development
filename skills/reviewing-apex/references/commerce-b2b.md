@@ -29,9 +29,10 @@
   takes "the" active cart by account or owner without filtering `IsSecondary`; pass the cart ID
   instead.
 - `CartExtension` calculators are extension points only (pricing, promotions, inventory, shipping,
-  tax; cart validation at place order is `CartExtension.CheckoutPlaceOrder.validate`) — never call
-  calculator classes directly from LWCs. Do not change an existing calculator's sharing model
-  without testing it in checkout.
+  tax; cart validation at place order is `CartExtension.CheckoutPlaceOrder.validate`, which runs
+  only with the Place Order Actions API, not the older Checkout Orders API; flag DML, async Apex or
+  a second callout in it) — never call calculator classes directly from LWCs. Do not change an
+  existing calculator's sharing model without testing it in checkout.
 - In a `ConnectApi.BaseEndpointExtension` provider, flag any DML in a before or after hook, and any
   callout in an after hook other than `afterGet`: both fail the operation.
 - Payments: server-side custom gateways implement the `commercepayments.PaymentGatewayAdapter`
