@@ -122,7 +122,7 @@ function classify(manifest, files, today) {
       errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a past YYYY-MM-DD date`);
       continue;
     }
-    const age = daysBetween(today, when);
+    const age = Math.max(0, daysBetween(today, when));
     if (age > staleDays) {
       errors.push(`STALE (${age}d > ${staleDays}d): ${file} — re-ground against ${sourceList(sources)} then bump lastValidated`);
     } else {
@@ -155,7 +155,11 @@ function main() {
   const args = process.argv.slice(2);
   const strict = args.includes('--strict');
   const todayArg = (args.find((a) => a.startsWith('--today=')) || '').split('=')[1];
-  const today = todayArg ? new Date(todayArg) : new Date();
+  const today = todayArg === undefined ? new Date() : parseDate(todayArg);
+  if (!today) {
+    console.error(`--today "${todayArg}" is not a YYYY-MM-DD date`);
+    process.exit(2);
+  }
 
   const manifest = loadManifest(manifestPath);
   const files = discoverReferenceFiles(root);
@@ -183,4 +187,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { discoverReferenceFiles, classify, loadManifest, manifestPath };
+module.exports = { discoverReferenceFiles, classify, loadManifest, manifestPath, parseDate };

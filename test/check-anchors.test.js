@@ -90,3 +90,13 @@ test('a page missing on both passes is dead', () => {
   assert.equal(r.status, 1);
   assert.match(r.stdout, /NO PAGE/);
 });
+
+test('a page skipped on the first pass and gone on the second is dead, not unread', () => {
+  const r = run(`const seen = dir + '/seen';
+if (!fs.existsSync(seen)) {
+  fs.writeFileSync(seen, '');
+  for (const u of urls) console.log('not fetched (time limit) ' + u);
+}`);
+  assert.equal(r.status, 1);
+  assert.ok(r.stdout.includes('NO PAGE') && !r.stdout.includes('NOT READ'), r.stdout);
+});

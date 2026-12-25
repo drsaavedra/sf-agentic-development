@@ -52,8 +52,9 @@ Create a todo per step.
 - [ ] **6. Bump `lastValidated`** to today (`YYYY-MM-DD`) on every `salesforce-docs` entry you
   actually fetched and fact-checked this run — and only those.
 - [ ] **7. Verify clean.** `SF_DOCS_FETCH=<fetch-docs.mjs> node
-  .claude/skills/regrounding-references/check-anchors.mjs` → `failed 0` (every URL loads and every
-  anchor is on its page; it lists the PDFs, which you check by hand). `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
+  .claude/skills/regrounding-references/check-anchors.mjs` → exit 0 and `failed 0` (every URL loads
+  and every anchor is on its page; it lists the PDFs, which you check by hand). Run it again if it
+  prints `NOT READ`: those pages were skipped for time, not checked. `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
   manifest shape + classifier still green. All three must pass before you commit.
 
 ## Where to fetch each source
@@ -89,7 +90,7 @@ tracked.) Each entry:
 
 Gate outcomes you're clearing: `UNTRACKED` (no entry), `NEVER VALIDATED` (null date),
 `STALE` (`lastValidated` older than `stalenessDays`), `MISSING FILE` (entry but no file),
-`BAD BASIS` / `BAD DATE` (malformed). A `LESSONS DUE` note is not one of them: it belongs to the
+`BAD BASIS` (malformed), `BAD DATE` (malformed, impossible or in the future). A `LESSONS DUE` note is not one of them: it belongs to the
 `mining-lessons` skill and never blocks this run.
 
 ## Retiring and adding packs
