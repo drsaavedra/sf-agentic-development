@@ -89,7 +89,8 @@ tracked.) Each entry:
 
 Gate outcomes you're clearing: `UNTRACKED` (no entry), `NEVER VALIDATED` (null date),
 `STALE` (`lastValidated` older than `stalenessDays`), `MISSING FILE` (entry but no file),
-`BAD BASIS` / `BAD DATE` (malformed).
+`BAD BASIS` / `BAD DATE` (malformed). A `LESSONS DUE` note is not one of them: it belongs to the
+`mining-lessons` skill and never blocks this run.
 
 ## Retiring and adding packs
 

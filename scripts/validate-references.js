@@ -6,11 +6,11 @@
 //   - cross-checks each against scripts/reference-sources.json,
 //   - flags packs that are UNTRACKED (not classified), NEVER-VALIDATED, STALE
 //     (lastValidated older than stalenessDays), or whose manifest file is MISSING,
-//   - warns when the maintainer's own lessons were last mined more than lessonsDueDays ago,
+//   - notes (never fails) when the maintainer's own lessons were last mined over lessonsDueDays ago,
 //   - prints a re-grounding worklist and exits non-zero when the release gate trips.
 //
 // What it does NOT do: semantically fact-check the prose. Re-grounding is a maintainer step —
-// fetch each pack's `sources` via WebFetch/WebSearch, update the pack, and bump
+// fetch each pack's `sources` (see the regrounding-references skill), update the pack, and bump
 // `lastValidated`. This script tells you WHICH packs need that and against WHICH sources.
 //
 // Usage:  node scripts/validate-references.js [--strict] [--today=YYYY-MM-DD]
@@ -62,15 +62,23 @@ function walkMarkdown(dir, prefix = '') {
   return out;
 }
 
+// A real YYYY-MM-DD date as UTC midnight, or null.
+function parseDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+  const when = new Date(text + 'T00:00:00Z');
+  return Number.isNaN(when.getTime()) ? null : when;
+}
+
 function daysBetween(a, b) {
   return Math.floor((a.getTime() - b.getTime()) / 86400000);
 }
 
-// Pure classifier — returns { errors, warnings, ok } given the manifest, the discovered files,
+// Pure classifier — returns { errors, warnings, notices, ok } given the manifest, the discovered files,
 // and "today". Kept side-effect-free so it can be unit-tested.
 function classify(manifest, files, today) {
   const errors = [];
   const warnings = [];
+  const notices = [];
   const ok = [];
   const tracked = manifest.references || {};
   const staleDays = typeof manifest.stalenessDays === 'number' ? manifest.stalenessDays : 180;
@@ -103,13 +111,9 @@ function classify(manifest, files, today) {
       warnings.push(`NEVER VALIDATED: ${file} — re-ground against ${sourceList(sources)} then set lastValidated`);
       continue;
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.lastValidated)) {
-      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not YYYY-MM-DD`);
-      continue;
-    }
-    const when = new Date(entry.lastValidated + 'T00:00:00Z');
-    if (Number.isNaN(when.getTime())) {
-      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a real date`);
+    const when = parseDate(entry.lastValidated);
+    if (!when) {
+      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a YYYY-MM-DD date`);
       continue;
     }
     const age = daysBetween(today, when);
@@ -120,17 +124,17 @@ function classify(manifest, files, today) {
     }
   }
 
-  // Lessons from the maintainer's own work are due more often than a docs pass, so only warn.
-  const mined = manifest.lessonsMinedThrough;
-  if (mined !== undefined) {
-    const when = new Date(mined + 'T00:00:00Z');
-    if (Number.isNaN(when.getTime())) {
-      errors.push(`BAD DATE: lessonsMinedThrough "${mined}" is not YYYY-MM-DD`);
-    } else if (daysBetween(today, when) > (manifest.lessonsDueDays || 30)) {
-      warnings.push(`LESSONS DUE: mined through ${mined} — run the mining-lessons skill`);
+  // A separate chore from re-grounding, so it is a notice: never a warning, never a --strict failure.
+  if (manifest.lessonsMinedThrough !== undefined) {
+    const when = parseDate(manifest.lessonsMinedThrough);
+    const dueDays = manifest.lessonsDueDays ?? 30;
+    if (!when || when > today) {
+      errors.push(`BAD DATE: lessonsMinedThrough "${manifest.lessonsMinedThrough}" is not a past YYYY-MM-DD date`);
+    } else if (daysBetween(today, when) > dueDays) {
+      notices.push(`LESSONS DUE: mined through ${manifest.lessonsMinedThrough} — run the mining-lessons skill`);
     }
   }
-  return { errors, warnings, ok };
+  return { errors, warnings, notices, ok };
 }
 
 function sourceList(sources) {
@@ -149,11 +153,12 @@ function main() {
 
   const manifest = loadManifest(manifestPath);
   const files = discoverReferenceFiles(root);
-  const { errors, warnings, ok } = classify(manifest, files, today);
+  const { errors, warnings, notices, ok } = classify(manifest, files, today);
 
   for (const line of ok) console.log('  ok    ' + line);
   for (const line of warnings) console.log('  warn  ' + line);
   for (const line of errors) console.log('  FAIL  ' + line);
+  for (const line of notices) console.log('  note  ' + line);
 
   console.log(
     `\nreference packs: ${files.length} | ok: ${ok.length} | warnings: ${warnings.length} | failures: ${errors.length}`
@@ -162,7 +167,7 @@ function main() {
   const failing = errors.length > 0 || (strict && warnings.length > 0);
   if (failing) {
     console.error(
-      '\nRelease gate: re-ground the flagged packs against their tracked sources (WebFetch/WebSearch), ' +
+      '\nRelease gate: re-ground the flagged packs against their tracked sources (see the regrounding-references skill), ' +
         'update them, and bump lastValidated in scripts/reference-sources.json.'
     );
     process.exit(1);

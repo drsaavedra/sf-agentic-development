@@ -23,6 +23,7 @@ test('manifest parses and declares a positive stalenessDays', () => {
   assert.equal(typeof manifest.stalenessDays, 'number');
   assert.ok(manifest.stalenessDays > 0, 'stalenessDays must be positive');
   assert.equal(typeof manifest.references, 'object');
+  assert.match(manifest.lessonsMinedThrough, DATE_RE);
 });
 
 test('every manifest entry is well-formed and its file exists', () => {
@@ -123,10 +124,14 @@ test('classify rejects a malformed lastValidated date', () => {
   assert.ok(errors.some((e) => e.includes('BAD DATE')), 'a non-ISO date should error');
 });
 
-test('classify warns when lessons are due, stays quiet when fresh, and rejects a bad date', () => {
-  const run = (mined) =>
-    classify({ lessonsDueDays: 30, lessonsMinedThrough: mined, references: {} }, [], new Date('2026-06-30T00:00:00Z'));
-  assert.ok(run('2026-05-30').warnings.some((w) => w.includes('LESSONS DUE')), '31 days old should warn');
-  assert.equal(run('2026-05-31').warnings.length, 0, '30 days old should not warn');
-  assert.ok(run('last month').errors.some((e) => e.includes('BAD DATE')), 'a non-ISO date should error');
+test('classify notes when lessons are due, without a warning, and rejects a bad or future date', () => {
+  const run = (mined, dueDays = 30) =>
+    classify({ lessonsDueDays: dueDays, lessonsMinedThrough: mined, references: {} }, [], new Date('2026-06-30T00:00:00Z'));
+  assert.ok(run('2026-05-30').notices.some((n) => n.includes('LESSONS DUE')), '31 days old should be noted');
+  assert.equal(run('2026-05-30').warnings.length, 0, 'a notice must not trip --strict or the re-grounding gate');
+  assert.equal(run('2026-05-31').notices.length, 0, '30 days old should be quiet');
+  assert.equal(run('2026-06-29', 0).notices.length, 1, 'lessonsDueDays 0 must not fall back to the default');
+  for (const bad of ['last month', '2026-06', '2026-07-01']) {
+    assert.ok(run(bad).errors.some((e) => e.includes('BAD DATE')), bad + ' should error');
+  }
 });

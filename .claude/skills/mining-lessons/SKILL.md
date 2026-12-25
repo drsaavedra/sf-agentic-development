@@ -1,6 +1,6 @@
 ---
 name: mining-lessons
-description: "Use to carry Salesforce lessons from the maintainer's own work (ticket gotchas, retros, a rule ledger, private rules) into this repo's packs. Covers picking what is new since the last run, the bar a lesson must pass, docs and org checks, the privacy scrub for a public repo, and moving the saved date. Maintainer-only tooling for this repo, not shipped to consumers. TRIGGER when: asked to mine lessons or learnings into the skills, or `npm run validate:refs` warns LESSONS DUE. DO NOT TRIGGER when: checking packs against Salesforce docs for a release (use regrounding-references)."
+description: "Use to carry Salesforce lessons from the maintainer's own work (ticket gotchas, retros, a rule ledger, private rules) into this repo's packs. Covers picking what is new since the last run, the bar a lesson must pass, docs and org checks, the privacy scrub for a public repo, and moving the saved date. Maintainer-only tooling for this repo, not shipped to consumers. TRIGGER when: asked to mine lessons or learnings into the skills, or `npm run validate:refs` notes LESSONS DUE. DO NOT TRIGGER when: checking packs against Salesforce docs for a release (use regrounding-references)."
 ---
 
 # Mining Lessons into the Packs

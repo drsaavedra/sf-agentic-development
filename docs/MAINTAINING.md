@@ -23,7 +23,7 @@ don't need any of it.
     release-note URLs are the right source for a "removed/changed in vNN" claim (e.g.
     `WITH SECURITY_ENFORCED` removal at API v67).
 - **Lessons** (skill: `mining-lessons`) — `lessonsMinedThrough` in the manifest is the last day of my
-  own notes already carried into the packs. `npm run validate:refs` warns once it is over
+  own notes already carried into the packs. `npm run validate:refs` prints a note once it is over
   `lessonsDueDays` (30) old. The notes are private and this repo is public, so the skill takes their
   paths as input and runs a privacy check before anything is committed.
 
