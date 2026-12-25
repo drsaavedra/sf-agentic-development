@@ -75,7 +75,7 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      - [ ] <one checkable box per acceptance or validation criterion, and one per step the tests skip>
 
      ## STEPS
-     1. [ ] §1 <work item> (<metadata type>, config|code)
+     1. [ ] §1 <work item> (<metadata type>, config|code|proof)
 
      ## NOTES
      ### §1 <work item>
@@ -215,8 +215,10 @@ Proceed to the phases only once every needed research doc is present.
      field") cites the grep or query that proves it — a premise carried in from the request is not
      evidence,
    - every outside fact the design rests on (a platform limit, another system's response, another
-     repo's contract, a package or org setting) was proved with a command or a quoted doc line before
-     a work item builds on it; one you cannot prove yet is the first work item, not an assumption,
+     repo's contract, a package or org setting) cites the research doc or decision-pack line that proves it;
+     a gap goes back to `sf-research`. One that research cannot prove, or that carries a `repo-only` or
+     `LICENSING UNCONFIRMED` caveat, gets a **proof item** that every item resting on the fact lists
+     in `Depends on`. If a proof fails, the build stops and the plan is revised,
    - every step a test path skips (a mocked callout, a stubbed permission, data the test inserts
      itself, an install or a deploy nobody ran) is an unticked acceptance box in its story that names
      how the real step gets checked,
@@ -225,7 +227,8 @@ Proceed to the phases only once every needed research doc is present.
    - the design is bulk-safe and scales as data grows (assume it will),
    - no placeholders, contradictions, or unresolved questions remain — a decision the user deferred
      ("you decide") is resolved by you with the recommended option and recorded as an explicit
-     assumption, which counts as resolved.
+     assumption, which counts as resolved. An unproved outside fact is never an assumption: only its
+     proof item resolves it.
 8. **Hand off** — do this exactly (in task-folder mode, with the paths from that section):
    - announce: *"Plan generated at `docs/solution-design.md` + `docs/CONTEXT.md`."*
    - print a **high-level summary to the CLI**: objective, the config-vs-code work-item list, key
@@ -281,7 +284,9 @@ those live in the contract files and `docs/solution-design.md`. It holds:
   |---|---|---|---|---|---|---|
 
   - `Config or code` records the declarative-vs-code call. The session builds both, under
-    `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop).
+    `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop). A proof item
+    writes `proof` here and `—` for its metadata type; it ships nothing, so its `Commit` cell takes
+    the result and the date instead of a hash.
   - `Story` links to the `docs/contracts/<slug>.md` that holds the row's full detail; `Depends on`
     orders the build — a row builds only after the rows it lists, config or code.
   - `Commit` — leave empty (`—`); the story's bookkeeping commit fills the short commit hash
