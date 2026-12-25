@@ -55,8 +55,10 @@ longer than ~2 minutes must leave the request: return the result by Platform Eve
 change goes through **CDC** or a **Platform Event** when the external system can subscribe (Pub/Sub
 API), or, for a simple callout, a record-triggered Flow's Run Asynchronously path. An Apex trigger
 on a change event or platform event is still a trigger: it can't call out directly either, so it
-enqueues a Queueable with `Database.AllowsCallouts`. Enqueue one straight from the record trigger
-only when none of these fits.
+enqueues a Queueable with `Database.AllowsCallouts`. It runs as the Automated Process user by
+default, which holds no permission set of yours: set the user with `PlatformEventSubscriberConfig`
+and give that user the External Credential principal access. Enqueue a Queueable straight from the
+record trigger only when none of these fits.
 
 ## Event-driven — Platform Events vs Change Data Capture
 
@@ -101,8 +103,8 @@ only when none of these fits.
 
 - **Never hardcode** endpoints, tokens, or secrets — Named Credential + External Credential, always.
 - **No callout in a loop, and none in a trigger's sync context** — aggregate and call once; react to
-  data changes asynchronously (CDC / Platform Event / Flow async path). Bulk-safe by construction
-  (reviewed by `reviewing-apex`).
+  data changes asynchronously (CDC / Platform Event / Flow async path; an Apex event trigger still
+  enqueues a Queueable). Bulk-safe by construction (reviewed by `reviewing-apex`).
 - **Design for failure** — idempotency (safe re-invocation), error handling, and retry/recovery;
   don't commit Salesforce changes until the remote success is confirmed. Assume at-least-once
   delivery: a callout answered `503` has been observed arriving twice (resent by Salesforce or a proxy, not
