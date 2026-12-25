@@ -66,7 +66,13 @@ function walkMarkdown(dir, prefix = '') {
 function parseDate(text) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
   const when = new Date(text + 'T00:00:00Z');
-  return Number.isNaN(when.getTime()) ? null : when;
+  // The round trip rejects a day that does not exist: 2026-02-30 would roll over to March.
+  return !Number.isNaN(when.getTime()) && when.toISOString().startsWith(text) ? when : null;
+}
+
+// One day of slack: the maintainer writes a local date, which can be a day ahead of UTC.
+function inFuture(when, today) {
+  return when.getTime() - today.getTime() > 86400000;
 }
 
 function daysBetween(a, b) {
@@ -112,8 +118,8 @@ function classify(manifest, files, today) {
       continue;
     }
     const when = parseDate(entry.lastValidated);
-    if (!when) {
-      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a YYYY-MM-DD date`);
+    if (!when || inFuture(when, today)) {
+      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a past YYYY-MM-DD date`);
       continue;
     }
     const age = daysBetween(today, when);
@@ -128,7 +134,7 @@ function classify(manifest, files, today) {
   if (manifest.lessonsMinedThrough !== undefined) {
     const when = parseDate(manifest.lessonsMinedThrough);
     const dueDays = manifest.lessonsDueDays ?? 30;
-    if (!when || when > today) {
+    if (!when || inFuture(when, today)) {
       errors.push(`BAD DATE: lessonsMinedThrough "${manifest.lessonsMinedThrough}" is not a past YYYY-MM-DD date`);
     } else if (daysBetween(today, when) > dueDays) {
       notices.push(`LESSONS DUE: mined through ${manifest.lessonsMinedThrough} — run the mining-lessons skill`);
@@ -168,7 +174,7 @@ function main() {
   if (failing) {
     console.error(
       '\nRelease gate: re-ground the flagged packs against their tracked sources (see the regrounding-references skill), ' +
-        'update them, and bump lastValidated in scripts/reference-sources.json.'
+        'update them, and bump lastValidated in scripts/reference-sources.json. Fix a BAD DATE in the same file.'
     );
     process.exit(1);
   }

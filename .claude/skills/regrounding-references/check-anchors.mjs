@@ -49,15 +49,17 @@ const fetchAll = (list) => {
       encoding: 'utf8',
       maxBuffer: 1e8,
       stdio: ['ignore', 'pipe', 'inherit'],
+      timeout: 600_000, // the budget only stops new pages, so a hung one needs its own limit
     });
     const out = (run.stdout || '').match(/^fetched .*, out (.+)$/m);
-    // A broken fetcher must not read as a list of dead pages.
-    if (run.error || !out || /^BLOCKED/m.test(run.stdout)) {
+    // A broken fetcher must not read as a list of dead pages. It exits 3 when it has no browser, says so
+    // on stderr, and still prints its summary line.
+    if (run.error || run.status === 3 || !out) {
       console.error(`The fetcher failed (${run.error?.message || `exit ${run.status}`}), so no page was judged:\n${run.stdout || ''}`);
       process.exit(2);
     }
     for (const m of run.stdout.matchAll(/^200 \d+ (\S+).* -> (\S+)$/gm)) files.set(bare(m[1]), path.resolve(out[1], m[2]));
-    for (const m of run.stdout.matchAll(/^not fetched.*$/gm)) skipped.add(m[0]);
+    for (const m of run.stdout.matchAll(/^not fetched \([^)]*\) (\S+)$/gm)) skipped.add(bare(m[1]));
   }
 };
 fetchAll(urls);
@@ -66,8 +68,14 @@ fetchAll(urls.filter((u) => !files.has(bare(u)))); // a first fetch prints a dif
 
 let checked = 0;
 let failed = 0;
+let unread = 0;
 for (const url of urls) {
   const file = files.get(bare(url));
+  if (!file && skipped.has(bare(url))) {
+    unread++;
+    console.log(`NOT READ, run again: ${url}`);
+    continue;
+  }
   const text = file ? plain(fs.readFileSync(file, 'utf8')) : null;
   for (const [anchor, packs] of pages.get(url)) {
     checked++;
@@ -76,7 +84,6 @@ for (const url of urls) {
     console.log(`${text === null ? 'NO PAGE' : 'MISSING'}  ${JSON.stringify(anchor)}  ${url}  <- ${packs.join(', ')}`);
   }
 }
-for (const line of skipped) console.log(`SKIPPED by the fetcher, not a dead page: ${line}`);
 for (const u of pdfs) console.log(`PDF, check by hand: ${u}`);
-console.log(`checked ${checked} anchors on ${urls.length} pages, failed ${failed}`);
-process.exit(failed || !checked ? 1 : 0);
+console.log(`checked ${checked} anchors on ${urls.length} pages, failed ${failed}${unread ? `, pages not read ${unread}` : ''}`);
+process.exit(failed || unread || !checked ? 1 : 0);

@@ -124,6 +124,11 @@ test('classify rejects a malformed lastValidated date', () => {
   assert.ok(errors.some((e) => e.includes('BAD DATE')), 'a non-ISO date should error');
 });
 
+test('classify rejects a lastValidated in the future, which would never go stale', () => {
+  const m = { references: { 'a.md': { basis: 'salesforce-docs', lastValidated: '2027-06-17', sources: [{ url: 'https://x', anchors: ['y'] }] } } };
+  assert.ok(classify(m, ['a.md'], new Date('2026-06-17')).errors.some((e) => e.includes('BAD DATE')));
+});
+
 test('classify notes when lessons are due, without a warning, and rejects a bad or future date', () => {
   const run = (mined, dueDays = 30) =>
     classify({ lessonsDueDays: dueDays, lessonsMinedThrough: mined, references: {} }, [], new Date('2026-06-30T00:00:00Z'));
@@ -131,7 +136,8 @@ test('classify notes when lessons are due, without a warning, and rejects a bad 
   assert.equal(run('2026-05-30').warnings.length, 0, 'a notice must not trip --strict or the re-grounding gate');
   assert.equal(run('2026-05-31').notices.length, 0, '30 days old should be quiet');
   assert.equal(run('2026-06-29', 0).notices.length, 1, 'lessonsDueDays 0 must not fall back to the default');
-  for (const bad of ['last month', '2026-06', '2026-07-01']) {
+  assert.equal(run('2026-07-01').errors.length, 0, 'tomorrow in UTC can be today for the maintainer');
+  for (const bad of ['last month', '2026-06', '2026-02-30', '2026-07-02']) {
     assert.ok(run(bad).errors.some((e) => e.includes('BAD DATE')), bad + ' should error');
   }
 });

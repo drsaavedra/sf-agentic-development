@@ -13,46 +13,80 @@ const { spawnSync } = require('node:child_process');
 const root = path.join(__dirname, '..');
 const checker = path.join(root, '.claude', 'skills', 'regrounding-references', 'check-anchors.mjs');
 const pack = 'skills/reviewing-apex/references/trigger-design.md';
-const { sources } = require('../scripts/reference-sources.json').references[pack];
-const allAnchors = sources.flatMap((s) => s.anchors).join(' | ');
+const { references } = require('../scripts/reference-sources.json');
+const anchorsOf = (p) => references[p].sources.flatMap((s) => s.anchors);
+const allAnchors = [...anchorsOf(pack), ...anchorsOf('skills/reviewing-apex/SKILL.md')].join(' | ');
 
-function run(body) {
+// The stub prints what the real fetcher prints: status lines and a summary on stdout, BLOCKED on stderr.
+function run(body, packs = [pack]) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anchors-'));
   const stub = path.join(dir, 'stub.mjs');
   fs.writeFileSync(
     stub,
     `import fs from 'node:fs';
 const dir = ${JSON.stringify(dir)};
+const all = ${JSON.stringify(allAnchors)};
 const urls = process.argv.slice(4);
-const page = (text) => {
-  urls.forEach((u, i) => {
-    fs.writeFileSync(dir + '/p' + i + '.md', text);
-    console.log('200 99 ' + u.replace(/\\.html$/, '.md') + ' (cached) -> p' + i + '.md');
-  });
-  console.log('fetched ' + urls.length + ', 200 ' + urls.length + ', out ' + dir);
+const summary = () => console.log('fetched ' + urls.length + ', 200 0, unique bodies 0, out ' + dir);
+const page = (u, text) => {
+  const name = 'p' + Math.random().toString(36).slice(2) + '.md';
+  fs.writeFileSync(dir + '/' + name, text);
+  console.log('200 99 ' + u.replace(/\\.html$/, '.md') + ' (cached) -> ' + name);
 };
-${body}`
+${body}
+summary();`
   );
-  const r = spawnSync(process.execPath, [checker, pack], { encoding: 'utf8', env: { ...process.env, SF_DOCS_FETCH: stub } });
+  const r = spawnSync(process.execPath, [checker, ...packs], { encoding: 'utf8', env: { ...process.env, SF_DOCS_FETCH: stub } });
   fs.rmSync(dir, { recursive: true, force: true });
   return r;
 }
 
 test('passes when every page holds its anchors', () => {
-  const r = run(`page(${JSON.stringify(allAnchors)});`);
+  const r = run(`for (const u of urls) page(u, all);`);
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /checked [1-9]\d* anchors on \d+ pages, failed 0/);
 });
 
-test('fails and names the pack when an anchor is only part of a longer word', () => {
-  const r = run(`page(${JSON.stringify(allAnchors)}.replaceAll('addError', 'addErrorless'));`);
-  assert.equal(r.status, 1);
-  assert.ok(r.stdout.includes('MISSING') && r.stdout.includes('addError') && r.stdout.includes(pack), r.stdout);
+for (const [where, word] of [['start', 'readdError'], ['end', 'addErrorless']]) {
+  test(`fails when an anchor is only the ${where === 'start' ? 'end' : 'start'} of a longer word`, () => {
+    const r = run(`for (const u of urls) page(u, all.replaceAll('addError', '${word}'));`);
+    assert.equal(r.status, 1);
+    assert.ok(r.stdout.includes('MISSING  "addError"'), r.stdout);
+  });
+}
+
+test('names every pack that relies on a lost anchor', () => {
+  const both = ['skills/reviewing-apex/SKILL.md', pack];
+  const r = run(`for (const u of urls) page(u, all.replaceAll('addError', ''));`, both);
+  const line = r.stdout.split('\n').find((l) => l.includes('"addError"'));
+  for (const p of both) assert.ok(line.includes(p), line);
 });
 
-test('stops with the reason when the fetcher is blocked, and reports no dead page', () => {
-  const r = run(`console.log('BLOCKED: no browser'); process.exit(3);`);
+test('stops with exit 2 when the fetcher has no browser, and judges no page', () => {
+  const r = run(`console.error('BLOCKED: no browser');
+for (const u of urls) console.log('not fetched (no browser) ' + u);
+process.exitCode = 3;`);
   assert.equal(r.status, 2);
   assert.match(r.stderr, /BLOCKED: no browser/);
   assert.ok(!r.stdout.includes('NO PAGE'), r.stdout);
+});
+
+test('reports a page skipped for time as not read, never as dead', () => {
+  const r = run(`for (const u of urls) console.log('not fetched (time limit) ' + u);`);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /failed 0, pages not read [1-9]/);
+  assert.ok(!r.stdout.includes('NO PAGE'), r.stdout);
+});
+
+test('retries a page that the first pass did not print', () => {
+  const r = run(`const seen = dir + '/seen';
+if (fs.existsSync(seen)) for (const u of urls) page(u, all);
+else fs.writeFileSync(seen, '');`);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+});
+
+test('a page missing on both passes is dead', () => {
+  const r = run('');
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /NO PAGE/);
 });

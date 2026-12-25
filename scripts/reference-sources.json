@@ -711,7 +711,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
@@ -733,7 +733,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
@@ -752,7 +752,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
@@ -921,6 +921,10 @@
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_change_data_capture.pdf",
           "anchors": ["ignores sharing settings", "View All Records", "Update the UI for many users"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-trigger-config.html",
+          "anchors": ["Automated Process system user"]
         }
       ]
     },
