@@ -72,7 +72,7 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      <1-3 sentences: what is true when the story is done>
 
      ## ACCEPTANCE
-     - [ ] <one checkable box per acceptance or validation criterion, and one per step the tests skip>
+     - [ ] <one checkable box per acceptance or validation criterion, and one per real step the tests skip, naming how it gets checked>
 
      ## STEPS
      1. [ ] §1 <work item> (<metadata type>, config|code|proof)
@@ -219,9 +219,10 @@ Proceed to the phases only once every needed research doc is present.
      a gap goes back to `sf-research`. One that research cannot prove, or that carries a `repo-only` or
      `LICENSING UNCONFIRMED` caveat, gets a **proof item** that every item resting on the fact lists
      in `Depends on`. If a proof fails, the build stops and the plan is revised,
-   - every step a test path skips (a mocked callout, a stubbed permission, data the test inserts
-     itself, an install or a deploy nobody ran) is an unticked acceptance box in its story that names
-     how the real step gets checked,
+   - every real step the tests skip that could behave differently in the org (a mocked callout, a
+     permission the test bypasses, data a real process or integration should produce, a package
+     install) has an acceptance box in its story that names how it gets checked and stays unticked
+     until it is,
    - every **code** item carries concrete given/when/then test scenarios,
    - security is addressed (permission set / FLS / sharing model — from the security decision pack),
    - the design is bulk-safe and scales as data grows (assume it will),
@@ -305,7 +306,8 @@ Each file must be **self-contained enough that a fresh session can build the sto
 opening any other story**. Use the same kebab-case `<slug>` as the index
 entry. It holds:
 
-- **Story** — title, objective, and acceptance criteria.
+- **Story** — title, objective, and acceptance criteria as checkboxes, with one per real step the
+  tests skip (Phase 7).
 - **Work items in detail** — for each item the story owns (matching its rows in the work-item table),
   numbered `§1`, `§2`, …: **Schema context** (the object/field/relationship API names, pinned from
   `docs/data-model.md`),
