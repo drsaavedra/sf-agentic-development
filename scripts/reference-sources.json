@@ -348,6 +348,14 @@
       "lastValidated": "2026-12-25",
       "sources": [
         {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["with sharing", "67.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-md-removal-considerations.html",
+          "anchors": ["the installation fails because"]
+        },
+        {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-global-best-practices.html",
           "anchors": ["You can't delete a", "zero-argument constructor", "You can't add", "global static final"]
         },
@@ -589,6 +597,10 @@
       "lastValidated": "2026-12-25",
       "sources": [
         {
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfield.html",
+          "anchors": ["SubscriberControlled"]
+        },
+        {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_manage_install.htm&type=5",
           "anchors": ["Flow Builder can't open a flow that is installed from a managed package", "deactivated in favor of the newly installed version", "don't include any details about the individual flow elements"]
         },
@@ -814,6 +826,10 @@
       "basis": "salesforce-docs",
       "lastValidated": "2026-12-25",
       "sources": [
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-md-removal-considerations.html",
+          "anchors": ["the installation fails because"]
+        },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/use-packaging-add.html",
           "anchors": ["can only change from", "can't remove configuration targets", "doesn't automatically enforce managed package licensing"]
@@ -1061,6 +1077,18 @@
       "lastValidated": "2026-12-25",
       "sources": [
         {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["with sharing", "67.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfield.html",
+          "anchors": ["SubscriberControlled"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.custommetadatatypes_limitations.htm&type=5",
+          "anchors": ["you can't create another record with that name again"]
+        },
+        {
           "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html",
           "anchors": ["New field values aren't added to the subscriber orgs", "can be renamed, added, edited, or deleted by subscribers", "Certificates aren't packageable", "ExtlClntAppGlobalOauthSettings", "All attributes except Field Overrides", "Child Relationship Name, Data Type, External ID", "fields can't be added after the object is included", "You can't add fields directly to an existing package", "activate the flow during package upgrade", "All attributes except Page Layout Name"]
         },
@@ -1141,7 +1169,7 @@
           "anchors": ["#sharingrules) | ✔ | | | | | | |", "#restrictionrule) | ✔ | ✔ | ✔ | | ✔ | ✔ | |"]
         }
       ],
-      "_note": "Measured in installed orgs, not in a doc: the packaged External Client App's self-authorize policy and its reset on reinstall, the patch number of a new beta, the build without a definition file, and a version with no tag. Test.testInstall's user follows from the install-script page."
+      "_note": "Measured in installed orgs, not in a doc: the packaged External Client App's self-authorize policy and its reset on reinstall, the patch number of a new beta, the build without a definition file, and a version with no tag. Read from the CLI (2.150.6): which packages `sf package list` and `sf package1 version list` show, and how HIGHEST resolves for a patch. Test.testInstall's user follows from the install-script page."
     },
     "skills/sf-plan/references/security-decision.md": {
       "basis": "salesforce-docs",

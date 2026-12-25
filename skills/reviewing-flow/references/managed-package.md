@@ -2,8 +2,9 @@
 
 > Part of `reviewing-flow` — see SKILL.md for the always-on Quick Reference and routing. Applies only
 > when the repo builds a 1GP or 2GP managed package: `sfdx-project.json` has a `namespace`, and
-> `sf package list` shows the package type as Managed. An unlocked package can have a namespace too and
-> follows other rules; if you cannot read the Dev Hub, ask.
+> `sf package list` shows a Managed package (2GP) or `sf package1 version list`, run against the
+> packaging org, lists one (1GP). An unlocked package can have a namespace too and follows other rules;
+> if you cannot tell, ask.
 
 - **Assignment targets need the namespace prefix.** See `triggers-recursion.md`: a bare
   `$Record.Field__c` target deploys, then every save fails. Reads and start filters stay bare. An API
@@ -11,11 +12,11 @@
 - **Customers cannot open a packaged flow** unless it is a template or overridable, so they cannot see
   why it stopped them. Flag a fault path or custom error that tells the user to check the flow, and
   one with no message. The error email leaves out the element details too. Put what a customer may
-  need to tune in custom metadata, not in the flow.
+  need to tune in a setting they can edit (next point), not in the flow.
 - **An upgrade turns your flow on, even where the customer had switched it off.** A new active version
   replaces and deactivates the old one. Flag a packaged triggered flow with no off switch the customer
-  can edit (a public custom setting or a subscriber-editable custom metadata field its entry logic
-  reads). Interviews already running
+  can edit: a public custom setting, or a subscriber-editable field on a public custom metadata type.
+  Flag one that reads a missing value as "off", since a custom setting installs empty. Interviews already running
   finish on the old version, so keep whatever a paused one still needs.
 - **Do not count on shipping a flow inactive to stop it.** No doc was found that says an upgrade
   switches a running flow off. To retire one, ship an active version that does nothing (an entry

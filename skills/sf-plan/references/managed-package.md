@@ -1,9 +1,10 @@
 # Managed package decisions
 
 > Part of `sf-plan` — see SKILL.md → *Decision references*. Read this when the repo builds a managed
-> package: `sfdx-project.json` has a `namespace`, and `sf package list` shows the package type as
-> Managed. The project file does not record the type, and an unlocked package can have a namespace too
-> and follows other rules, so ask if you cannot read the Dev Hub. This covers second-generation
+> package: `sfdx-project.json` has a `namespace`, and `sf package list` shows a Managed package (2GP)
+> or `sf package1 version list`, run against the packaging org, lists one (1GP). The project file does
+> not record the type, and an unlocked package can have a namespace too and follows other rules, so ask
+> if you cannot tell. This covers second-generation
 > packages (2GP). A 1GP package differs in versioning, in what can be removed, and in what it can carry
 > (restriction rules, for one). Code-level rules live in the `managed-package.md` of each
 > `reviewing-*` skill.
@@ -19,7 +20,7 @@ Coverage Report's 2GP column. The usual surprises:
 | Design uses | What the customer gets | Plan instead |
 |---|---|---|
 | Change to a **page layout**, list view, report, dashboard, email template or remote site | New installs only. An upgrade leaves the customer's copy alone | A Lightning page, which does upgrade, or a release-note step for the admin |
-| Change to a shipped **quick action** | Only its field overrides reach existing customers; label, layout and the rest reach new installs only | A release-note step, or a new action |
+| Change to a shipped **quick action** | Only its field overrides reach existing customers; label, layout and the rest reach new installs only | A release-note step, or a new action on a Lightning page (a new action on a page layout never shows for existing customers) |
 | New value in a **global value set** | Never added by an upgrade; labels, defaults and active flags stay as they were too | A release-note step, and code that tolerates the missing value. For a field's own picklist the guide states no rule: test an upgrade |
 | **Any picklist value named in code** | Customers can rename, add, edit or delete values on a packaged field | Compare API names, and handle an unknown value |
 | **Standard-object permissions** in a permission set or group | Ignored at install | A permission set the customer's admin creates |
@@ -36,8 +37,8 @@ not plan to switch something off by shipping it inactive.
 
 **Flows are the exception.** An upgrade that carries a new active version turns the flow on, even where
 the customer had switched it off. Give each packaged automation an off switch the customer can edit,
-such as a public custom setting or a subscriber-editable custom metadata field, and have the entry
-logic read it.
+such as a public custom setting, or a subscriber-editable field on a public custom metadata type, and
+have the entry logic read it. A missing value must mean "on", since a custom setting installs empty.
 
 **Prove grants in an installed org.** A scratch org that got the source by deploy holds every
 permission; the installed package does not. Query `ObjectPermissions` in an org that installed the
@@ -78,8 +79,8 @@ a few types (non-global Apex classes, triggers, non-global Visualforce component
 channels and members, External Client App headers and settings, custom metadata records the customer
 cannot see) and only marks the rest deprecated: fields, objects, flows, LWCs, pages and permission
 sets stay in the customer's org until an admin deletes them. Never reuse the name of a deprecated
-component, because the upgrade fails wherever the old copy remains; a hard-deleted type leaves nothing
-to collide with. Retire in two versions: first relabel it "(Deprecated)"
+component, because the upgrade fails wherever the old copy remains, nor that of a deleted protected
+custom metadata record, which the platform refuses to create again. Retire in two versions: first relabel it "(Deprecated)"
 and point at the replacement, then remove it and name it in the release notes.
 
 ## Post-install script
@@ -119,8 +120,8 @@ package. Business records are created by the script, an import or an admin.
   editing the project file.
 - **Keep `ancestorVersion: HIGHEST`.** Upgrades follow the ancestry line only, so breaking it with
   `--skip-ancestor-check` strands every customer on the version you left behind.
-- **A patch version is for fixes only.** Its ancestor is a released version with the same major.minor,
-  so `HIGHEST` is wrong once a later minor exists. It cannot add or remove components, features or
+- **A patch version is for fixes only.** Its ancestor is a released version with the same major.minor;
+  `HIGHEST` still works, because for a patch the CLI resolves it to that line's released `.0`. It cannot add or remove components, features or
   dependencies, deprecate Apex or add access modifiers, and it cannot include flows. It also needs a
   passed security review and a support case to turn it on.
 - **Record where a build came from.** Pass `--tag` with the commit hash; a version made without it

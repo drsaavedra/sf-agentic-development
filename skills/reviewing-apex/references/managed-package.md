@@ -2,8 +2,9 @@
 
 > Part of `reviewing-apex` — see SKILL.md for the always-on Quick Reference and routing. Applies only
 > when the repo builds a 1GP or 2GP managed package: `sfdx-project.json` has a `namespace`, and
-> `sf package list` shows the package type as Managed. An unlocked package can have a namespace too and
-> follows other rules; if you cannot read the Dev Hub, ask.
+> `sf package list` shows a Managed package (2GP) or `sf package1 version list`, run against the
+> packaging org, lists one (1GP). An unlocked package can have a namespace too and follows other rules;
+> if you cannot tell, ask.
 
 ## `global` is permanent
 
@@ -41,7 +42,7 @@ refused too.
   name finds nothing. Prefer a compile-time token (`Order__c.SObjectType`).
 - **`Type.forName('Name')` returns null for a customer's own class** when it runs from the installed
   package in an org with no namespace. Use `Type.forName('', 'Name')` there. A customer org with its own
-  namespace needs that namespace, so let the setting hold it with the class name. Flag any plug-in or
+  namespace needs that namespace, so store namespace and class name apart and pass them as the two arguments. Flag any plug-in or
   handler lookup that uses the one-argument form.
 - **Outside the package, write the prefix.** API and CLI queries need `ns__` on custom names, so a
   query copied from a class fails in the CLI. Anonymous Apex in a customer org reaches only `global`

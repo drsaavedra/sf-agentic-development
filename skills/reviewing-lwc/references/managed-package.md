@@ -2,8 +2,9 @@
 
 > Part of `reviewing-lwc` — see SKILL.md for the always-on Quick Reference and routing. Applies only
 > when the repo builds a 1GP or 2GP managed package: `sfdx-project.json` has a `namespace`, and
-> `sf package list` shows the package type as Managed. An unlocked package can have a namespace too and
-> follows other rules; if you cannot read the Dev Hub, ask. Namespace rules for
+> `sf package list` shows a Managed package (2GP) or `sf package1 version list`, run against the
+> packaging org, lists one (1GP). An unlocked package can have a namespace too and follows other rules;
+> if you cannot tell, ask. Namespace rules for
 > `@salesforce/schema`, UI API strings and GraphQL are in `architecture-data.md`; template expressions
 > in packages are in `templates-dom.md`.
 
