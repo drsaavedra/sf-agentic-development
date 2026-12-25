@@ -56,7 +56,8 @@ test('each pack is kept or dropped on its own in every carrier skill', () => {
         const { tmp, skillDir } = copySkill(skillName);
         const label = skillName + ' with [' + selected + '], pack ' + pack.key;
         try {
-          assert.ok(readSkillMd(skillDir).includes('<!-- ' + pack.marker + ' -->'), label + ': no marked row');
+          const before = readSkillMd(skillDir).split('\n');
+          assert.ok(before.some((l) => l.includes('<!-- ' + pack.marker + ' -->')), label + ': no marked row');
           applyDomainPacks(skillDir, selected);
           const after = readSkillMd(skillDir);
           for (const f of pack.files) {
@@ -64,6 +65,10 @@ test('each pack is kept or dropped on its own in every carrier skill', () => {
             assert.equal(after.includes('references/' + f), kept, label + ': SKILL.md row');
           }
           assert.ok(!after.includes('<!-- domain:'), label + ': a marker leaked');
+          // an unselected row is removed, not blanked, which would split its table
+          const dropped = DOMAIN_PACKS.filter((p) => !selected.includes(p.key));
+          const rows = before.filter((l) => dropped.some((p) => l.includes('<!-- ' + p.marker + ' -->')));
+          assert.equal(after.split('\n').length, before.length - rows.length, label + ': line count');
         } finally {
           fs.rmSync(tmp, { recursive: true, force: true });
         }
