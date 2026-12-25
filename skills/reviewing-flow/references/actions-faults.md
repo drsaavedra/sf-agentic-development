@@ -4,12 +4,13 @@
 
 ## No fault handling
 
-*Why it fails:* Any Get Records, Create/Update/Delete Records, or Apex Action element can fail. Without a fault connector the flow throws a generic unhandled error — no recovery, no context, no logging. The user sees "An internal error occurred" and the automation stops silently.
+*Why it fails:* Any Get Records, Create/Update/Delete Records, or Apex Action element can fail. Without a fault connector the user gets a generic "An unhandled fault has occurred in this flow", the transaction rolls back (a record-triggered flow blocks the user's save), and the only trace is a fault email and a failed interview.
 
 *Fix:*
 - Every element that can fault must have a fault connector leading to a dedicated error path.
 - On the fault path: capture `{!$Flow.FaultMessage}` into a Text variable, write it to a custom log object or Platform Event, then surface a descriptive error screen (Screen Flows) or re-throw via an Apex Action (Autolaunched Flows).
-- Never leave a fault connector unconnected or wired to End without logging.
+- An empty fault path behaves as if there were none. A non-empty one on a record-triggered flow lets the save commit with no message — add a Custom Error element when the failure must block it.
+- A fault connector does not catch a governor-limit failure: the whole transaction rolls back anyway. Fix the bulk pattern; do not accept the fault path as mitigation.
 
 ## Blocking a save with a generic fault instead of Custom Error
 
@@ -28,9 +29,9 @@
 
 ## Callout or external-system action on the synchronous path
 
-*Why it fails:* Integration work (HTTP callouts, External Services, long-running actions) on a record-triggered flow's synchronous path delays the save transaction it shares — and Salesforce requires integration messaging to run asynchronously from record-triggered flows.
+*Why it fails:* A callout (HTTP Callout, External Service, external data) on a record-triggered flow's synchronous path **fails** — Salesforce blocks callouts while a record is saving. Long-running actions there delay the save transaction they share.
 
-*Fix:* Put callouts and external-system actions on the **Run Asynchronously** path (or a scheduled path when timing matters). The async path runs outside the triggering transaction — it doesn't delay or abort the save, gets fresh governor limits, and retries on failure. Wire fault handling on the async path too: its failure does not roll back the original save.
+*Fix:* Put callouts and external-system actions on the **Run Asynchronously** path (or a scheduled path when timing matters). The async path runs outside the triggering transaction — it doesn't delay or abort the save, gets fresh governor limits, and retries on failure. Wire fault handling on the async path too: its failure does not roll back the original save. If DML precedes the callout on that path, check the action's `<flowTransactionModel>`: `CurrentTransaction` (the default for actions configured in Summer '25 or earlier) fails on pending DML — use `Automatic` ("Let the flow decide").
 
 ## Roll Back Records after the error screen
 

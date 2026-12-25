@@ -31,15 +31,35 @@
     },
     "skills/reviewing-flow/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&type=5",
-          "anchors": ["record-triggered", "before-save", "ISCHANGED"]
+          "anchors": ["record-triggered", "before-save"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["ISCHANGED", "callouts to external services"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_resources_global_variables.htm&type=5",
+          "anchors": ["$Record__Prior"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_context.htm&type=5",
+          "anchors": ["system context", "without sharing"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&type=5",
+          "anchors": ["User Context–Enforces User Permissions", "68.0"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_transform.htm&type=5",
           "anchors": ["Transform element", "Collection Filter"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_sort.htm&type=5",
+          "anchors": ["directly in the selected collection variable"]
         }
       ],
       "_note": "Quick Reference summary of the reviewing-flow packs; grounded against the same canonical pages."
@@ -317,11 +337,31 @@
     },
     "skills/reviewing-flow/references/actions-faults.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault.htm&type=5",
-          "anchors": ["fault connector", "$Flow.FaultMessage", "Customize What Happens When a Flow Fails"]
+          "anchors": ["fault connector", "empty", "Customize What Happens When a Flow Fails"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault_default.htm&type=5",
+          "anchors": ["An unhandled fault has occurred in this flow"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault_examples.htm&type=5",
+          "anchors": ["$Flow.FaultMessage"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["ISCHANGED", "callouts to external services"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit_transaction.htm&type=5",
+          "anchors": ["defined fault connector path"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_transaction.htm&type=5",
+          "anchors": ["Always continue in current transaction"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_custom_error.htm&type=5",
@@ -335,47 +375,95 @@
     },
     "skills/reviewing-flow/references/architecture-config.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_prep_bestpractices.htm&type=5",
-          "anchors": ["best practices", "subflow", "Custom Metadata", "before-save"]
+          "anchors": ["best practices", "subflow"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_testing.htm&type=5",
           "anchors": ["Flow Test", "record-triggered", "assertion"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_feature_testing.htm&type=5",
+          "anchors": ["autolaunched", "Wait elements"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_test_mock_output.htm&release=264&type=5",
+          "anchors": ["Mock outputs"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_deploy_active.htm&type=5",
+          "anchors": ["flow test coverage"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/v68.0/metadata-flow.html",
+          "anchors": ["the flow is the latest version"]
         }
       ]
     },
     "skills/reviewing-flow/references/loops-collections.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_filter.htm&type=5",
-          "anchors": ["Collection Filter", "Collection Sort"]
+          "anchors": ["Collection Filter"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_sort.htm&type=5",
+          "anchors": ["directly in the selected collection variable"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_transform.htm&type=5",
-          "anchors": ["Transform element", "map", "aggregate"]
+          "anchors": ["Transform element", "map", "aggregate", "700 records"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_collection_filter_criteria.htm&release=264&type=5",
+          "anchors": ["returns a single record"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["These elements are supported"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit_transaction.htm&type=5",
-          "anchors": ["per-transaction", "SOQL queries", "DML", "elements executed"]
+          "anchors": ["per-transaction", "SOQL queries", "DML"]
         }
       ]
     },
     "skills/reviewing-flow/references/triggers-recursion.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&type=5",
-          "anchors": ["record-triggered", "before-save", "after-save", "ISCHANGED", "Run Asynchronously"]
+          "anchors": ["record-triggered", "before-save"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["ISCHANGED", "callouts to external services"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_resources_global_variables.htm&type=5",
+          "anchors": ["$Record__Prior"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_context.htm&type=5",
-          "anchors": ["system context", "without sharing", "How to Run the Flow"]
+          "anchors": ["system context", "without sharing"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&type=5",
+          "anchors": ["User Context–Enforces User Permissions", "68.0"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&type=5",
+          "anchors": ["$Record__Prior"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_error_codes.htm&release=264&type=5",
+          "anchors": ["SELF_RESCHEDULING_ASYNC_PATH"]
         }
       ]
     },

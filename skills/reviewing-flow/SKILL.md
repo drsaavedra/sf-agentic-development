@@ -24,10 +24,10 @@ Scan every flow against this checklist.
 | Flow: loop only to filter a collection | Collection Filter element — no SOQL, no per-item element executions |
 | Flow: loop only to map/aggregate a collection | Transform element (GA Summer '24) — one element, no loop |
 | Flow: no early exit from loop | Decision inside the loop routes out once the match/count is reached |
-| Flow: linear search loop (min/max/top-N) | Collection Sort + keep first N; combine with Collection Filter |
+| Flow: linear search loop (min/max/top-N) | Collection Sort + keep first N (it truncates the source collection in place); first match in screen/autolaunched flows → Collection Filter Criteria resource (Winter '27) |
 | Flow: DML in loop | Collect in loop via Assignment, DML outside the loop |
 | Flow: same-record update in after-save | Before-save flow — assign to `$Record`, no second save cycle |
-| Flow: recursion | Before-save first; `ISCHANGED()` / `$RecordPrior` entry conditions; Apex invocable guard |
+| Flow: recursion | Before-save first; `ISCHANGED()` / `$Record__Prior` entry conditions; Apex invocable guard |
 | Flow: Send Email recipient overflow | Validate and chunk to ≤ 150 recipients per action; fault connector on the action |
 | Flow: no fault connector | Fault connector on every faulting element; log `{!$Flow.FaultMessage}` |
 | Flow: blocking a save via generic fault | Custom Error element — inline/window message, rolls back the change |
@@ -40,7 +40,7 @@ Scan every flow against this checklist.
 | Flow: hardcoded IDs | Get Records by DeveloperName or Custom Metadata resource |
 | Flow: complex branching | Subflows first, then `@InvocableMethod` Apex action |
 | Flow: mixed automation | One automation strategy per object; document division; explicit trigger order for coexisting flows |
-| Flow: assumes the user's FLS/sharing applies | Record-triggered/autolaunched run in system context (record-triggered = without sharing) — set "How to Run the Flow" deliberately; enforce FLS in invocable Apex (`WITH USER_MODE`) if it matters |
+| Flow: assumes the user's FLS/sharing applies | Record-triggered = system context without sharing; screen/autolaunched inherit a system-context caller's access — set "How to Run the Flow" deliberately; enforce FLS with **User Context–Enforces User Permissions** (screen/autolaunched, API 68.0+) or invocable Apex (`WITH USER_MODE`) |
 | Flow: no flow tests | Flow Tests per decision path; Apex tests for invocables |
 | Flow: stale versions | Deactivate and delete obsolete versions after deployment |
 | Flow: unlabeled decision outcomes | Label every outcome and loop element descriptively |

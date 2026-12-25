@@ -25,8 +25,9 @@
 *Why it fails:* A Loop + Assignment chain that reshapes one collection into another (copying fields, building a target-object collection, counting, or summing) is hand-rolled data mapping — several element executions per item for work the platform now does in a single element.
 
 *Fix:*
-- Use a **Transform** element (GA Summer '24): map source collection fields to a target collection or single value in one element, including aggregations (count, sum) — no loop, no per-item executions. Since Spring '25 it can also merge multiple collections.
+- Use a **Transform** element (GA Summer '24): map source collection fields to a target collection or single value in one element, including aggregations (count, sum) — no loop, no per-item executions. Since Spring '25 it can also join two collections on key fields; keep each source under 700 records on an immediate path (1,500 on a scheduled or async path) to stay inside the CPU limit.
 - Keep the Loop only when per-item logic genuinely branches (Decisions per item) or has side effects a Transform cannot express.
+- Before-save flows have no Transform or Collection Sort (only Assignment, Decision, Get Records, Loop, Collection Filter, Custom Error and Update Records on the triggering record) — do not flag a Loop there for lacking them.
 
 ## No early exit from the loop
 
@@ -34,7 +35,7 @@
 
 *Fix:*
 - For single-match or threshold logic, add a Decision inside the loop and route the matched/threshold-met outcome to the element **after** the loop — exiting early is supported; the remaining iterations are skipped. (A loop exited early cannot be re-entered — restructure rather than jumping back in.)
-- For "first match" on orderable criteria, skip the loop entirely: Collection Sort + keep-first-item, or Collection Filter + get the first record of the result.
+- For "first match", skip the loop entirely: in screen and autolaunched flows use a **Collection Filter Criteria** resource (Winter '27) — filter plus sort, returns the first matching record. Elsewhere, Collection Filter, then Collection Sort + keep 1.
 - For counts, increment a number variable in the loop and exit once it reaches the target.
 
 ## Linear search loop instead of Collection Sort
@@ -45,6 +46,7 @@
 - Use a **Collection Sort** element: sort by the field (ascending/descending) and optionally keep only the first N items — min/max is "sort + keep 1", top-N is "sort + keep N", in a single element with no per-item executions.
 - Sort first, then loop, when the loop's logic depends on order (e.g., processing newest-first or enabling an early exit once past a boundary value).
 - Combine Collection Sort with Collection Filter to replace whole search loops: filter to the candidates, sort to rank them, keep N.
+- Collection Sort works **in place**: "keep N" drops the rest from the source collection. If a later element needs the full set, sort the Collection Filter output or a copy.
 
 ## DML inside a flow loop
 
