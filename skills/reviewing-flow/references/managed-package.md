@@ -14,7 +14,8 @@
   need to tune in custom metadata, not in the flow.
 - **An upgrade turns your flow on, even where the customer had switched it off.** A new active version
   replaces and deactivates the old one. Flag a packaged triggered flow with no off switch the customer
-  owns (a custom metadata or custom setting value its entry logic reads). Interviews already running
+  can edit (a public custom setting or a subscriber-editable custom metadata field its entry logic
+  reads). Interviews already running
   finish on the old version, so keep whatever a paused one still needs.
 - **Do not count on shipping a flow inactive to stop it.** No doc was found that says an upgrade
   switches a running flow off. To retire one, ship an active version that does nothing (an entry

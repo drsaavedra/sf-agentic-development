@@ -34,9 +34,10 @@ A property that both sides can edit (a field's help text, a validation rule's or
 *Active*) takes your change **on new installs only**, so an upgrade never overwrites the customer. Do
 not plan to switch something off by shipping it inactive.
 
-**Flows are the exception, in the customer's disfavour.** An upgrade that carries a new active version
-turns the flow on, even where the customer had switched it off. Give each packaged automation an off
-switch the customer owns, such as a custom metadata or custom setting value the entry logic reads.
+**Flows are the exception.** An upgrade that carries a new active version turns the flow on, even where
+the customer had switched it off. Give each packaged automation an off switch the customer can edit,
+such as a public custom setting or a subscriber-editable custom metadata field, and have the entry
+logic read it.
 
 **Prove grants in an installed org.** A scratch org that got the source by deploy holds every
 permission; the installed package does not. Query `ObjectPermissions` in an org that installed the
@@ -58,7 +59,7 @@ Once a promoted version ships them, these are fixed. Decide them in the plan, no
 - **A field's shape:** data type, External ID, Unique, child relationship name, and a roll-up's object,
   field and type. An object's record-name type is fixed too. Getting one wrong means a second field
   and a data migration in every customer org.
-- **What you can still add later.** An auto-number field cannot be added to an object that has shipped,
+- **What you cannot add later.** An auto-number field cannot be added to an object that has shipped,
   and a field cannot be added directly to a custom metadata type that has. The guide contradicts itself
   on a required field with a default value, so test that with a version build.
 - **`global` Apex.** It cannot be deleted, renamed or narrowed, and signatures are frozen. Default to
@@ -67,8 +68,10 @@ Once a promoted version ships them, these are fixed. Decide them in the plan, no
   properties cannot be removed.
 - **An unprotected component.** Custom labels, custom permissions, custom settings, custom metadata
   types and custom objects can be marked **protected**: customer components cannot reference them, so
-  you can delete them later without breaking an install. Choose protected unless customers must reference it. A protected
-  custom setting's data is also hidden from the customer, so it can hold a secret; a public one cannot.
+  removing one later cannot break a customer's own work. Choose protected unless customers must
+  reference it. A protected custom setting's data is also hidden from the customer, so it can hold a
+  secret; a public one cannot. The component list marks a custom metadata type as not removable at
+  all, protected or not.
 
 **Removing a component** needs a Salesforce Partner Support case first. Then the upgrade hard-deletes
 a few types (non-global Apex classes, triggers, non-global Visualforce components, platform event
