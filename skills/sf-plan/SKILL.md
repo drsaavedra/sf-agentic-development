@@ -27,9 +27,10 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    its **REQUIREMENTS > Committed** lines are the requirements. A *Not committed* line never becomes
    a story; list it in the plan under **Out of scope**. Its **OPEN QUESTIONS** are decision points
    to grill or to resolve as recorded assumptions, except one about an outside fact, which needs
-   proof (Phase 7). Read every research doc this skill names as that domain's latest finding, `<task-dir>/findings/finding-*-research-<domain>*.md` (newest date, then
-   highest `-N` suffix), where `docs/data-model.md` → `data-model`, `docs/security-model.md` →
-   `security`, `docs/automation.md` → `automation`, `docs/ui-design.md` → `ui` and
+   proof (Phase 7). Read every research doc this skill names as that domain's latest finding,
+   `<task-dir>/findings/finding-*-research-<domain>*.md` (newest date, then highest `-N` suffix),
+   where `docs/data-model.md` → `data-model`, `docs/security-model.md` → `security`,
+   `docs/automation.md` → `automation`, `docs/ui-design.md` → `ui` and
    `docs/integration-patterns.md` → `integration`. If one is missing, run `sf-research` with the same
    `task-dir:`. A `docs/CONTEXT.md` in the repo is ignored: only a live plan in `plans/` puts this
    mode into Revise mode.
@@ -53,7 +54,8 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      ```
    - **One goal per story** — `<task-dir>/goals/<story-slug>.md`. It carries everything a
      `docs/contracts/<slug>.md` would, so a fresh session builds the story from it alone. The first goal in
-     build order is `active` unless another goal in `goals/` already is, and the rest are `next`.
+     build order is `active` unless another goal in `goals/` with unticked STEPS already is, and the
+     rest are `next`.
      `ticket:` is the spec's `source:` when that is a key, otherwise the task folder's name. Each
      STEPS line points at its `§N`, whose Validation line is the item's exit condition; ACCEPTANCE is
      the whole goal's:
@@ -95,10 +97,11 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    - **Never** `docs/CONTEXT.md`, `handover.md` or anything under `docs/`.
 4. **Revise mode.** With a live plan already in `plans/`, write a **new** dated plan and set the old
    one's frontmatter to `status: superseded-by plans/<new file>`, the only edit a plan ever takes.
-   Update affected goals in place (goals are mutable), never unticking a box the build ticked; add a
+   Update affected goals in place (goals are mutable), never unticking a box the build ticked (a
+   criterion the change rewrites becomes a new, unticked box); add a
    goal for a new story as `next`; set a dropped story's goal to `status: abandoned` with a NOTES line
-   naming the plan that dropped it, and never delete it. If the dropped goal was `active`, make the
-   next goal in build order `active`.
+   naming the plan that dropped it, and never delete it. If the dropped goal was the one being built,
+   make the next goal in build order `active`.
 
 The hand-off changes only its paths: announce the plan and goal files, print the summary, say how to
 build ("build goal `<slug>` with `task-dir: <path>`", one story per fresh session), and stop
@@ -216,10 +219,12 @@ Proceed to the phases only once every needed research doc is present.
      evidence,
    - every outside fact the design rests on (a platform limit, another system's response, another
      repo's contract, a package or org setting) cites the research doc or decision-pack line that
-     proves it; send a gap to `sf-research`. A line marked `unverified`, `repo-only` or `LICENSING UNCONFIRMED`,
-     or one that itself asks for a check, is not proof. A fact still unproved is a risk, never an
-     assumption: give it an acceptance box marked **before building** in the first story of the build
-     order that can run the check, naming the command, the org and the result that would fail it,
+     proves it with a command, a response or a doc quote; send a gap to `sf-research`. A line marked
+     `unverified`, one that itself asks for a check, or any line about the org in a doc flagged
+     `repo-only` or `LICENSING UNCONFIRMED` is not proof. A fact still unproved is a risk, never an
+     assumption: give it an acceptance box marked **before building** in every unbuilt story that
+     rests on it, naming the command, the org and the result that would fail it, and order first
+     whatever the check needs,
    - every real step the tests skip that could behave differently in the org (a mocked callout, a
      permission the test bypasses, data a real process or integration should produce, a deploy or
      package install the story never runs) has an acceptance box in its story that names how it gets
@@ -263,8 +268,9 @@ reasoning, not a restatement of the work-item table. It holds:
 - **Cross-cutting decisions & assumptions** — material decisions that span stories, each with its
   reason; any decision the user deferred, resolved with the recommended option and marked
   **assumption**; in Revise mode, reversals with a short rationale (what changed and why).
-- **Research caveats carried forward** — any `repo-only` / `LICENSING UNCONFIRMED` flags from the
-  research docs that remain live risks the build and review must respect.
+- **Research caveats carried forward** — every unproved outside fact with its box, and any `repo-only` /
+  `LICENSING UNCONFIRMED` flags from the research docs that remain live risks the build and review
+  must respect.
 
 ### `docs/CONTEXT.md` — the shared master (every session reads this)
 
@@ -345,7 +351,8 @@ When revising an already-structured spec:
   update its rows in the `docs/CONTEXT.md` work-item table and index; reflect any cross-cutting change
   in `docs/solution-design.md`; add a **new** `docs/contracts/<slug>.md` (plus its index entry and
   rows) for a new story. Leave untouched what the change doesn't affect, ticked acceptance boxes
-  included, and leave no stale rows or orphaned contract files behind.
+  included; a criterion the change rewrites becomes a new, unticked box. Leave no stale rows or
+  orphaned contract files behind.
 - **Record reversals.** When the change reverses a prior decision, note what changed and why in the
   matching Decisions & assumptions section (cross-cutting in `docs/solution-design.md`, story-local in
   the contract file) — don't silently flip a documented choice.

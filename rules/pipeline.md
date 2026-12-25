@@ -10,21 +10,22 @@
 > `docs/contracts/<slug>.md` (it runs Research first if a needed doc is missing).
 > **Build:** the session is the developer. Work one story at a time — open its
 > `docs/contracts/<slug>.md` (with the research docs and `docs/solution-design.md` as context; a
-> fresh session per story keeps context lean) and build it under the rules in `authoring.md`. Check
-> any acceptance box marked **before building** first; if it fails, stop and revise the plan. No
-> subagent builds; the only review subagent is `code-reviewer`. Commit each work item once its
+> fresh session per story keeps context lean) and build it under the rules in `authoring.md`. Start
+> with any acceptance box marked **before building**: build nothing that rests on it until it passes,
+> and if it fails, stop and revise the plan. No subagent builds; the only review subagent is `code-reviewer`. Commit each work item once its
 > validate passes. When the story's items are built, run `code-reviewer` over the story and commit
 > its fixes. Then record the story's hashes, fix commits included (the `Commit` cells in
 > `docs/CONTEXT.md` and the contract's Build log), in one bookkeeping commit; never amend to fit
-> them in. Tick an acceptance box only on evidence. A story with an open box is not finished: report
-> the box and what it needs, and go on to the next story unless that one depends on it. If the session
-> must end mid-story, make the bookkeeping commit first for what it has built.
+> them in. Tick an acceptance box only on evidence, with the result and date beside it. A story with
+> an open box is not finished, so report the box and what it needs; it does not hold back the next
+> story. If the session must end mid-story, make the bookkeeping commit first for what it has built.
 > In task-folder mode, the workflow that owns the folder records hashes (the goal's STEPS lines and
 > `built.md`) and moves goal status; follow its build command. With no such command, the session
 > ticks each STEPS line with its hash, appends one `built.md` line per item (`>>`, never a
-> rewrite), and sets a finished goal `done` and the next in build order `active`; a built goal with
-> an open box stays `active` beside it. The rules in `authoring.md`, `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc edits, fixes,
-> reviews, audits, config, and ops.
+> rewrite), and sets a finished goal `done` and the next in build order `active`. A built goal with an
+> open box stays `active` too; the goal to build is the one with unticked STEPS. The rules in
+> `authoring.md`, `review-routing.md` and `safety.md` govern the build and everything else — ad-hoc
+> edits, fixes, reviews, audits, config, and ops.
 
 ---
 

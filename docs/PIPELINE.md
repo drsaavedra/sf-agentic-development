@@ -96,7 +96,9 @@ contract.
   in that contract's Build log), giving a handover an at-a-glance map of what passed and where.
 - `docs/contracts/<slug>.md` — one file per user story, holding that story's work-item detail
   (Schema context, Test scenarios, Constraints, Expected outputs, Validation criteria), complete
-  enough that a fresh session builds the story from it alone.
+  enough that a fresh session builds the story from it alone. Its acceptance criteria are checkboxes.
+  They include one for each unproved outside fact, checked before building, and one for each real
+  step the tests skip. A story with an open box is not finished.
 
 `Config or code` records the declarative-vs-code call for each item. The session builds both.
 
@@ -121,7 +123,7 @@ automated inside the skill. The flow at the end of `/sf-plan`:
 
 1. `sf-plan` announces: *"Plan generated at `docs/solution-design.md` + `docs/CONTEXT.md`."*
 2. It prints a **high-level summary to the CLI** — objective, the config-vs-code work-item list,
-   key design decisions, and risks — so the user can review without opening the file.
+   key design decisions, and risks, unproved facts included — so the user can review without opening the file.
 3. If the summary leaves the user doubtful, that is the cue to open `docs/CONTEXT.md` (and the
    relevant `docs/contracts/<slug>.md`) for the full detail, and to have a person review the spec.
 4. Only then does the build proceed, when the user says build. `sf-plan` never chains into a build
