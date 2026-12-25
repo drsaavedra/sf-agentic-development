@@ -28,15 +28,19 @@ write one into a commit, a pack or this file.
   A contested behaviour gets a probe with a control that must succeed and one that must fail, on every
   API version the pack covers. Throwaway classes in a check-only validate do this without saving
   anything to the org. For a documented claim, add its page and an anchor to the pack's `sources` in
-  the manifest, so the next re-grounding checks it.
+  the manifest, so the next re-grounding checks it. When the lesson lands in `rules/` or an
+  `expertise` pack, which the audit does not track, add the page to the docs pack that owns the topic.
 - [ ] **6. Land it.** One or two lines beside the related rule, in that file's voice. Prefer a reference
   pack (loaded on demand) over `rules/` (loaded every session).
-- [ ] **7. Scrub, with a control.** Run the maintainer's identity check over every changed file, for names
-  and for client terms, and once over a planted name, which it must catch. No list on this machine
-  means the check did not run: stop and say so.
+- [ ] **7. Scrub, with a control.** Run the maintainer's identity check (ask for its path if the
+  session does not have it) over every changed file, every commit message on the branch (`git log
+  origin/main..HEAD --format=%B`) and the PR body, for names and for client terms, and once over a
+  planted name, which it must catch. No list on this machine means the check did not run: stop and say
+  so.
 - [ ] **8. Move the date and verify.** Set `lessonsMinedThrough` to the last day every source was
-  covered to. If a filter left entries inside that window unread, the next run will not see them, so
-  either read them now or list the count and the filter in the PR. `npm run validate:refs` and `npm test` must pass. Open a PR.
+  covered to, never later than yesterday, or the rest of today is lost. If a filter left entries
+  inside that window unread, the next run will not see them, so either read them now or list the count
+  and the filter in the PR. `npm run validate:refs` and `npm test` must pass. Open a PR.
 
 ## The bar
 
@@ -68,7 +72,7 @@ It ends with what was cut and why, and the denominators: lines read, candidates,
 
 | Mistake | Why it's wrong |
 |---|---|
-| Rewriting a pack from one sample | A measured "contradiction" of the system-mode sharing rule did not reproduce: twelve writes were refused as the pack said. Probe first. |
+| Rewriting a pack from one sample | It can be wrong, and so can a probe that is too narrow. Twelve refused writes seemed to disprove one note about sharing; the note was about an owner change, which none of the twelve tried. Find out what the sample did before you test it. |
 | Loosening `rules/safety.md` because a lesson says it over-asks | It widens what an agent may do without asking. Report it; the maintainer decides. |
 | Moving the date past a source nobody opened | The next run starts after it, so those days are never looked at. |
 | Copying a lesson with its ticket key, org alias or class name | The repo is public, and GitHub keeps a force-pushed commit reachable. |

@@ -33,7 +33,9 @@ Create a todo per step.
 
 - [ ] **1. Get the worklist.** `npm run validate:refs` (add `-- --strict` to surface warnings as
   failures, `--today=YYYY-MM-DD` to preview future staleness). Every flagged line names the file and
-  its tracked `sources`. That list is your queue. Green with no flags → nothing to reground; stop.
+  its tracked `sources`. That list is your queue. Green with no flags → stop, unless a
+  Salesforce release shipped since the oldest `lastValidated`: then every `salesforce-docs` pack is the
+  queue, because the audit knows only age.
 - [ ] **2. For each flagged `salesforce-docs` pack, fetch its sources.** Read the entry's
   `sources[].url` + `anchors` in `scripts/reference-sources.json`, then retrieve each — routing per
   the table below. **`expertise` packs are skipped by the gate; never bump them on a doc cadence.**
@@ -53,8 +55,10 @@ Create a todo per step.
   actually fetched and fact-checked this run — and only those.
 - [ ] **7. Verify clean.** `SF_DOCS_FETCH=<fetch-docs.mjs> node
   .claude/skills/regrounding-references/check-anchors.mjs` → exit 0 and `failed 0` (every URL loads
-  and every anchor is on its page; it lists the PDFs, which you check by hand). Run it again if it
-  prints `NOT READ`: those pages were skipped for time, not checked. `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
+  and every anchor is on its page; it lists the PDFs: `curl` each, `pdftotext`, and grep its anchors). Run it in
+  the background, since an empty cache takes about seven minutes. Fix a `MOVED` URL. Run it again if it
+  prints `NOT READ`: those pages were not checked (time or network). Without the
+  script, open each URL yourself and say so in the PR. `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
   manifest shape + classifier still green. All three must pass before you commit.
 
 ## Where to fetch each source
