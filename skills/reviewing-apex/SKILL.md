@@ -37,7 +37,7 @@ Scan every artifact against this checklist.
 | No CRUD/FLS | `WITH USER_MODE` + `AccessLevel.USER_MODE` (the default at API v67+; check the class API version) |
 | `WITH SECURITY_ENFORCED` | Removed at API v67+ — migrate to `WITH USER_MODE` |
 | `WITH USER_MODE` traversing a parent the persona can't read | Grant object Read on every traversed object — else `No such column` |
-| `SYSTEM_MODE` write inside a `with sharing` class | Sharing still applies — private `without sharing` writer that keeps `SYSTEM_MODE`, outer class stays `with sharing`. Exception: an update of `OwnerId` alone is not checked, so check edit access first |
+| `SYSTEM_MODE` write inside a `with sharing` class | Sharing still applies — private `without sharing` writer that keeps `SYSTEM_MODE`, outer class stays `with sharing`. Exception: a write of `OwnerId` alone is not checked, so check `HasTransferAccess` first |
 | `UserRecordAccess ... RecordId IN` / `OwnerId == UserInfo.getUserId()` | `UserRecordAccess.HasEditAccess` on the row query — no 200-id cap, honours sharing (not restriction rules) |
 | Removing or renaming a shipped `@AuraEnabled` method | Keep it for a release — open tabs still call the old name |
 | Callout after uncommitted DML, an async enqueue or an email | Callout first, or move the other work to another transaction |
