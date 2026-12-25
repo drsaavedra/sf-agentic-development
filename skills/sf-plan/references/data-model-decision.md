@@ -17,23 +17,25 @@
 
 | Use… | When | Notes |
 |---|---|---|
-| **Lookup** | Loosely related; the child can exist without the parent | Independent sharing; optional or required; no roll-up summary |
+| **Lookup** | Loosely related; the child can exist without the parent | Independent sharing; optional or required; no roll-up summary, except standard pairs such as Account–Opportunity |
 | **Master-detail** | Tightly owned; the child can't exist without the parent | Child inherits parent sharing/ownership; enables roll-up summary fields; cascade delete; **max 2 per object** |
 | **Junction object** | Many-to-many | A custom object with two master-detail relationships |
 | **External lookup / indirect lookup** | Relate to data in an external object | Used with Salesforce Connect |
 
 Prefer **lookup** unless you specifically need master-detail's ownership, roll-up, or cascade —
-master-detail is harder to change later. Constraints that bite at planning time: a **standard
-object can't be the detail side**, you **can't add a master-detail relationship to an object that
-already has data** (create it as a lookup, then convert), and converting master-detail → lookup
-first requires removing any roll-up summary fields.
+master-detail is harder to change later. Constraints that bite at planning time: a **standard object
+can't be the detail side**, you **can't add a master-detail relationship to an object that already
+has data** (create it as a lookup, populate it on every record, then convert: this sets the child's
+OWD to Controlled by Parent, and the deploy permanently deletes its recycled records), and
+converting master-detail → lookup first requires removing any roll-up summary fields.
 
-**A lookup's delete option sets its lock contention.** Inserting or updating a record with a lookup
-locks the parent unless the lookup is set to *clear the value of this field* when the parent is
-deleted (Salesforce Record Locking cheat sheet); master-detail always locks the master. On high
-fan-in reference data — a category, a location, a product type that many concurrent writes share —
-the restrictive option becomes `UNABLE_TO_LOCK_ROW` under load. Choose *clear the value* unless
-deletion protection is required, and include shared-parent contention in any load test.
+**A lookup's delete option sets its lock contention.** Inserting a record with a lookup value, or
+changing that value, locks the parent unless the lookup is set to *clear the value of this field*
+when the parent is deleted (Salesforce Record Locking cheat sheet). Master-detail locks the master
+on insert, delete and reparent, and on every detail write once the master has a roll-up summary. On
+high fan-in reference data — a category, a location, a product type that many concurrent writes
+share — the restrictive option becomes `UNABLE_TO_LOCK_ROW` under load. Choose *clear the value*
+unless deletion protection is required, and include shared-parent contention in any load test.
 
 ## Where data and configuration live
 
@@ -44,7 +46,7 @@ deletion protection is required, and include shared-parent contention in any loa
 | **Custom Setting (hierarchy)** | Org/profile/user-level defaults read at runtime, cached |
 | **Custom Setting (list)** | Static reusable reference data, cached — though **CMT is the modern preference** for new work |
 | **Platform Cache** | Transient, short-lived computed/session data — never a system of record. Not for keys with no fixed set (search terms), which are evicted before reuse; `Cache.Org` is shared by every user, so never put sharing-filtered results there |
-| **Big Object** | Very high volume, append-mostly history (queried by index via SOQL or Async SOQL); no standard triggers/sharing |
+| **Big Object** | Very high volume, append-mostly history (queried by index via SOQL or Bulk API, not REST); no triggers, flows or sharing rules |
 | **External Object** | Data that stays **off-platform**, surfaced on demand via Salesforce Connect (data tiering) |
 
 Rule of thumb: app config that ships with the release → **CMT**; runtime org/user defaults →

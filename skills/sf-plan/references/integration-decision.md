@@ -13,8 +13,14 @@
   or External Services — keeping endpoints and secrets out of code and metadata.
 - Use the **extensible, customizable Named Credentials** (Winter '23+). Legacy named credentials are
   no longer enhanced — don't build new integrations on them.
-- Grant access with a **permission set**. Never put endpoints, tokens, or secrets in Apex, source, or
-  plain-text custom settings.
+- Grant access with a **permission set**. Never put endpoints, tokens, or secrets in Apex, source,
+  or plain-text custom settings.
+- **Inbound calls authenticate through an External Client App**, not a connected app (creation
+  restricted since Spring '26, support ends Summer '27). Server-to-server: client credentials or JWT
+  bearer flow; user login: web-server flow with PKCE. Never design on the username-password or
+  user-agent flows (both retire Feb 20, 2027 and are blocked in new orgs) or SOAP `login()`
+  (versions 31.0 to 64.0 retire in Summer '27). A refresh token idle for 30 days expires, so a job
+  that runs less often can't rely on one.
 
 ## The declarative-first ladder (outbound)
 
@@ -37,7 +43,7 @@ Salesforce's *Integration Patterns and Practices*.)
 | Outbound; you don't wait for completion | Remote Process Invocation — **Fire and Forget** | **Platform Event** (preferred) or async Apex callout |
 | An external system creates/reads/updates/deletes Salesforce data | **Remote Call-In** | Inbound REST / SOAP / Bulk / Pub-Sub API |
 | Keep data aligned both directions, in bulk | **Batch Data Synchronization** | Bulk API / ETL / middleware on a schedule (off-platform) |
-| The Salesforce UI must update when data changes | **UI Update Based on Data Changes** | **Platform Events / CDC** streamed over the Pub/Sub API (`empApi` in LWC) |
+| The Salesforce UI must update when data changes | **UI Update Based on Data Changes** | A **Platform Event** received by `empApi` in an LWC (over CometD). Salesforce advises against CDC for updating many users' UI |
 | Show external data without storing it | **Data Virtualization** | **Salesforce Connect + External Objects** |
 
 **A Continuation is a UX choice, not a limits fix.** Since Winter '20 every callout is excluded from
@@ -46,14 +52,15 @@ for responsiveness. It caps at 120 s and 3 callouts, and only one can be in prog
 longer than ~2 minutes must leave the request: return the result by Platform Event or a polled record.
 
 **Callouts can't run in a trigger's synchronous context.** A fire-and-forget reaction to a data
-change goes through a **Platform Event** or async Apex (Queueable), never a direct callout in the
-trigger.
+change goes through **CDC**, a **Platform Event** or, for a simple callout, a record-triggered
+Flow's Run Asynchronously path; a Queueable enqueued from the trigger only when none of these fits.
+Never a direct callout in the trigger.
 
 ## Event-driven — Platform Events vs Change Data Capture
 
 - **Platform Events** — custom-defined event messages for real-time integration between Salesforce
-  and external systems; publish and subscribe via Apex, Flow, processes, or the **Pub/Sub API**. Use
-  when *you* model the event payload (a decoupled, app-to-app business event).
+  and external systems; publish and subscribe via Apex, Flow, or the **Pub/Sub API**. Use when *you*
+  model the event payload (a decoupled, app-to-app business event).
 - **Change Data Capture (CDC)** — auto-generated change events for record create/update/delete/
   undelete, delivered on the **same Pub/Sub event bus**. Use to keep an external system in step with
   Salesforce **record changes** without defining custom events.
@@ -61,12 +68,14 @@ trigger.
   choose **Platform Events** when it's "a business event you define."
 - **Neither respects record sharing.** CDC "ignores sharing settings and sends change events for all
   records of a Salesforce object", and its subscriber needs View All Records on the object (View All
-  Data or View All Users for some objects). Every platform-event subscriber with Read on the event
-  receives every message, so a correlation id in the payload is not authorization: never put data in
-  an event that some subscriber may not see.
-- **Delivery is counted per subscriber, not per event.** For `empApi` the delivery allocation is "per
-  channel and per unique browser session", and each logged-in `empApi` user counts as one concurrent
-  client. Size by concurrent users × channels.
+  Data or View All Users for some objects). CDC does apply the subscriber's field-level security; a
+  platform event does not, so every subscriber with Read receives every message with all its fields.
+  A correlation id in the payload is not authorization: never put data in an event that some
+  subscriber may not see. An Apex trigger subscriber needs none of these permissions.
+- **Delivery is counted per subscriber, not per event.** For `empApi` the delivery allocation is
+  "per channel and per unique browser session", and each logged-in `empApi` user counts as one
+  concurrent client. Size by concurrent users × channels. Salesforce advises against `empApi` for
+  large audiences such as Experience Cloud sites: poll instead.
 - **Publish Immediately (the default) publishes even if the transaction rolls back**, so a subscriber
   can act on data that never committed. Choose Publish After Commit when the subscriber needs the
   committed record.
@@ -90,8 +99,8 @@ trigger.
 
 - **Never hardcode** endpoints, tokens, or secrets — Named Credential + External Credential, always.
 - **No callout in a loop, and none in a trigger's sync context** — aggregate and call once; react to
-  data changes asynchronously (Platform Event / Queueable). Bulk-safe by construction (reviewed by
-  `reviewing-apex`).
+  data changes asynchronously (CDC / Platform Event / Flow async path). Bulk-safe by construction
+  (reviewed by `reviewing-apex`).
 - **Design for failure** — idempotency (safe re-invocation), error handling, and retry/recovery;
   don't commit Salesforce changes until the remote success is confirmed. Assume at-least-once
   delivery: a callout answered `503` has been observed arriving twice (resent by Salesforce or a proxy, not

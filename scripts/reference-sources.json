@@ -708,85 +708,141 @@
     },
     "skills/sf-plan/references/data-model-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-20",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://resources.docs.salesforce.com/rel1/doc/en-us/static/pdf/SF_Record-Locking-Cheatsheet_web.pdf",
-          "anchors": ["Locks only occur if lookup", "clear the value of this field"]
+          "anchors": ["Locks only occur if lookup", "clear the value of this field", "Update master record ID"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_considerations.htm&type=5",
-          "anchors": ["master-detail", "junction", "lookup", "roll-up summary"]
+          "anchors": ["master-detail", "junction", "lookup", "roll-up summary", "Recycle Bin"]
         },
         {
-          "url": "https://architect.salesforce.com/well-architected/trusted/reliable",
-          "anchors": ["large data volume", "ownership skew", "data tier", "aggregation"]
+          "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&type=5",
+          "anchors": ["Accounts using the values of related opportunities"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/salesforce-large-data-volumes-bp/guide/ldv-deployments-introduction.html",
+          "anchors": ["large data volume", "tens of millions of records"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/draes/guide/draes-group-membership-data-skew.html",
+          "anchors": ["Ownership Data Skew", "10,000 records"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/big-object-impl-guide/guide/big-object.html",
+          "anchors": ["only APIs supported for big objects"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.custommetadatatypes_relationships.htm&type=5",
           "anchors": ["Entity Definition", "Field Definition", "Metadata Relationship"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/customfield.htm",
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfield.html",
           "anchors": ["MetadataRelationship", "metadataRelationshipControllingField", "referenceTo"]
         }
       ]
     },
     "skills/sf-plan/references/automation-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
-          "anchors": ["record-triggered", "before-save", "flow vs apex", "invocable"]
+          "anchors": ["record-triggered", "before-save", "automation density", "invocable", "risky pattern"]
         },
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/async-processing.html",
           "anchors": ["Queueable", "Batch", "Platform Event", "scheduled"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_considerations.htm&type=5",
-          "anchors": ["roll-up summary", "master-detail", "lookup"]
+          "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&type=5",
+          "anchors": ["Accounts using the values of related opportunities"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=001096524&type=1",
+          "anchors": ["December 31, 2025"]
         }
       ]
     },
     "skills/sf-plan/references/ui-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/get-started-introduction.html",
-          "anchors": ["Lightning Web Component", "Screen Flow", "reactive"]
+          "anchors": ["Lightning Web Component", "choose LWC"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_reactive_screen_flow_components.htm&type=5",
           "anchors": ["reactive screen", "Screen Flow", "components"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms.htm&type=5",
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_screencmp_data_table.htm&type=5",
+          "anchors": ["Edited Rows"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&type=5",
           "anchors": ["Dynamic Forms", "page layout"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_limitations.htm&type=5",
+          "anchors": ["LWC-enabled", "custom templates"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_screen_mass_quick_action_264.htm&release=264&type=5",
+          "anchors": ["mass quick action"]
         }
       ]
     },
     "skills/sf-plan/references/integration-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.integration_patterns_and_practices.meta/integration_patterns_and_practices/integ_pat_intro_overview.htm",
+          "url": "https://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns",
           "anchors": ["Request and Reply", "Fire and Forget", "Remote Call-In", "Batch Data Synchronization", "Data Virtualization"]
+        },
+        {
+          "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
+          "anchors": ["risky pattern"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/named-credentials/guide/get-started.html",
           "anchors": ["Named Credential", "External Credential", "extensible"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=sf.external_services_intro_openapi_2_3_support.htm&type=5",
-          "anchors": ["External Services", "OpenAPI 2.0", "OpenAPI 3.0"]
+          "url": "https://help.salesforce.com/s/articleView?id=platform.external_services_intro_openapi_2_3_support.htm&type=5",
+          "anchors": ["OpenAPI 2.0", "OpenAPI 3.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/platform_events_intro.htm",
-          "anchors": ["Platform Event", "Change Data Capture", "Pub/Sub API"]
+          "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-intro.html",
+          "anchors": ["Platform Event", "Pub/Sub API"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_create.htm&type=5",
+          "anchors": ["restricted as of Spring '26"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_migrate_all_connected_apps.htm&release=264&type=5",
+          "anchors": ["ending support for connected apps"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_oauth_unpw.htm&release=264&type=5",
+          "anchors": ["February 20, 2027"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_user_agent_flow_blocked.htm&release=264&type=5",
+          "anchors": ["February 20, 2027"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_api_soap_login_retirement.htm&release=264&type=5",
+          "anchors": ["31.0 through 64.0"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_ttl.htm&release=264&type=5",
+          "anchors": ["30 days"]
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/lightning.pdf",
@@ -794,37 +850,73 @@
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/platform_events.pdf",
-          "anchors": ["per unique browser session", "regardless of whether the transaction succeeds", "API request allocations are consumed"]
+          "anchors": ["per unique browser session", "regardless of whether the transaction succeeds", "API request allocations are consumed", "CometD-based Streaming API connection", "Field-level security permissions don't apply"]
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_change_data_capture.pdf",
-          "anchors": ["ignores sharing settings", "View All Records"]
+          "anchors": ["ignores sharing settings", "View All Records", "Update the UI for many users"]
         }
       ]
     },
     "skills/sf-plan/references/security-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-25",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&type=5",
-          "anchors": ["organization-wide default", "role hierarchy", "sharing rules", "manual sharing", "Apex managed sharing"]
+          "anchors": ["organization-wide default", "role hierarchy", "sharing rules", "manual sharing", "Apex managed sharing", "share groups"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_owd_about.htm&type=5",
-          "anchors": ["organization-wide default", "Private", "Controlled by Parent", "most restrictive"]
+          "anchors": ["organization-wide default", "Private", "Controlled by Parent"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_best_practices.htm&type=5",
-          "anchors": ["permission set", "profile", "recommended", "grant but not to deny"]
+          "anchors": ["permission set", "profile", "Minimum Access", "muting permission set"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups_muting.htm&type=5",
+          "anchors": ["muting"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&type=5",
-          "anchors": ["restriction rule", "scoped", "custom objects", "scoping rule"]
+          "anchors": ["restriction rule", "custom objects", "scoping rule", "two active restriction rules"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule_create.htm&type=5",
+          "anchors": ["Permission Criteria", "only one of the active rules is observed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html",
+          "anchors": ["authoritative source"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rules_guest.htm&type=5",
           "anchors": ["guest user sharing rule", "Read Only", "criteria-based"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.networks_secure_guest_user_sharing.htm&type=5",
+          "anchors": ["can't be disabled"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_experiences_conceal_pii_guests.htm&release=264&type=5",
+          "anchors": ["Guest_PersonalInfo_EPIM"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_standard_sharing_reasons.htm&release=264&type=5",
+          "anchors": ["custom sharing reason"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_sharing_retain_manual.htm&release=264&type=5",
+          "anchors": ["disabled by default"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_sharing_apex_recalc.htm&release=264&type=5",
+          "anchors": ["asynchronously"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_default_user_mode.htm&release=262&type=5",
+          "anchors": ["version 67.0"]
         }
       ]
     },
