@@ -153,8 +153,8 @@ Cross-cutting on these APIs:
   documented mixin) or `CheckoutComponentBase` (the base class Salesforce's own bundles use), both
   from `commerce/checkoutApi`, so the checkout engine runs its validation stages and aspect
   propagation. A component that extends neither will not interoperate. `stageAction()` is optional,
-  but flag a component that holds input and does not implement it: place order will not wait for its
-  validation.
+  but flag a component that holds input and does not implement it (place order will not wait for its
+  validation), and one that does not return `true` for the stages it ignores (it blocks the order).
 - Change a delivery method (and other checkout mutations) with the two-phase
   **`await this.dispatchUpdateAsync({...}); this.dispatchCommit();`** chain. Commit must never race the
   update — `dispatchCommit()` issued without first awaiting `dispatchUpdateAsync()` is a defect.
@@ -212,11 +212,12 @@ Cross-cutting on these APIs:
 
 ## Storefront performance
 
-- Annotate any storefront Apex you call as cacheable and keep custom Apex calls low per interaction;
-  avoid n+1, aggregate retrieval higher in the tree, and never fetch the same data twice. *(Not
-  attested in source; docs-backed — with 0 Apex across 470 bundles, "cacheable Apex" and "under
-  three Apex calls per interaction" are unobservable here; the repos sidestep it by not calling
-  Apex. The container-fetches-once / `*Ui`-receives-props split is loosely consistent.)*
+- Annotate any storefront Apex you call as cacheable (never `scope='global'` for account-, sharing-
+  or FLS-filtered data: that cache is shared by every visitor) and keep custom Apex calls low per
+  interaction; avoid n+1, aggregate retrieval higher in the tree, and never fetch the same data
+  twice. *(Not attested in source; docs-backed — with 0 Apex across 470 bundles, "cacheable Apex"
+  and "under three Apex calls per interaction" are unobservable here; the repos sidestep it by not
+  calling Apex. The container-fetches-once / `*Ui`-receives-props split is loosely consistent.)*
 - Serve images through platform image optimization: resolve the URL with
   `experience/resourceResolver.resolve()` first (a required precursor), then build the source map with
   `experience/picture.createImageDataMap()`. Match image byte size to on-screen area; prefer CMS

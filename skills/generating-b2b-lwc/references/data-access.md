@@ -299,9 +299,10 @@ this.dispatchCommit();
 ```
 
 A leaf that holds input also implements **`stageAction(checkoutStage)`**, returning a promise of
-`true` or `false`. The engine calls it on each stage at place order, and `false` stops the order;
-without it, an empty required field does not block anything. Compare stages by equality only, since
-they are unordered.
+`true` or `false`. The engine calls it for every stage, and `false` blocks processing, so return
+`true` for each stage the leaf has no interest in. Return `checkValidity()` on
+`CHECK_VALIDITY_UPDATE` and `reportValidity()` on `REPORT_VALIDITY_SAVE`; without them, an empty
+required field blocks nothing. Compare stages by equality only, since they are unordered.
 
 Errors are raised and cleared per-field through `dispatchUpdateErrorAsync({ groupId, type?, exception? })`,
 scoped by a `groupId` (`DbbPayment`, `DbbDeliveryMethod`, …). Free-text fields **debounce the commit**
