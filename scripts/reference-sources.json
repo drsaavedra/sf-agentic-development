@@ -152,6 +152,10 @@
         {
           "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-trigger-config.html",
           "anchors": ["Automated Process system user"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/named-credentials/guide/get-started.html",
+          "anchors": ["principals map to user permissions"]
         }
       ]
     },
@@ -190,6 +194,10 @@
         {
           "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_rus_remove_nonpublic_fields_ru.htm&release=264&type=5",
           "anchors": ["Spring '27"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/named-credentials/guide/get-started.html",
+          "anchors": ["principals map to user permissions"]
         }
       ]
     },
@@ -220,6 +228,10 @@
         {
           "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-userrecordaccess.html",
           "anchors": ["restriction rule"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-expressions-operators-understanding.html",
+          "anchors": ["locale of the context user and is case-insensitive"]
         }
       ]
     },
@@ -366,6 +378,10 @@
         {
           "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_sharecart.htm&release=264&type=5",
           "anchors": ["October 20, 2026"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/references/comm-apex-reference/CheckoutPlaceOrder.html",
+          "anchors": ["supported only with the enhanced", "No DML or Asynchronous Processing"]
         }
       ]
     },
@@ -434,6 +450,10 @@
         {
           "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/v68.0/metadata-flow.html",
           "anchors": ["the flow is the latest version"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit.htm&type=5",
+          "anchors": ["Versions per flow\t50"]
         }
       ]
     },
@@ -451,7 +471,7 @@
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_transform.htm&type=5",
-          "anchors": ["Transform element", "aggregate", "700 records"]
+          "anchors": ["Transform element", "aggregate", "700 records", "activation-triggered flows"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_collection_filter_criteria.htm&release=264&type=5",
@@ -467,7 +487,7 @@
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_data_get.htm&type=5",
-          "anchors": ["Only the first record"]
+          "anchors": ["Only the first record", "null values appear at the beginning of the list"]
         }
       ]
     },
@@ -502,6 +522,10 @@
         {
           "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_error_codes.htm&release=264&type=5",
           "anchors": ["SELF_RESCHEDULING_ASYNC_PATH"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_operators_condition.htm&type=5",
+          "anchors": ["Is Changed is not supported on async or scheduled paths"]
         }
       ]
     },
@@ -565,7 +589,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/graphql/guide/graphql-wire-lwc-namespace.html",
-          "anchors": ["automatically"]
+          "anchors": ["automatically", "aren't updated"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_rus_remove_nonpublic_fields_ru.htm&release=264&type=5",
@@ -653,7 +677,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors.html",
-          "anchors": ["pagination cursor"]
+          "anchors": ["pagination cursor", "100,000 rows"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/js-dynamic-components.html",
@@ -824,7 +848,7 @@
       "sources": [
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
-          "anchors": ["record-triggered", "before-save", "automation density", "invocable", "risky pattern"]
+          "anchors": ["record-triggered", "before-save", "automation density", "invocable", "risky pattern", "don't contain the record's prior state"]
         },
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/async-processing.html",
@@ -966,7 +990,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html",
-          "anchors": ["authoritative source"]
+          "anchors": ["#sharingrules) | ✔ | | | | | | |", "#restrictionrule) | ✔ | ✔ | ✔ | | ✔ | ✔ | |"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rules_guest.htm&type=5",
