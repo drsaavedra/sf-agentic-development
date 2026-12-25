@@ -1,8 +1,9 @@
 # Managed package Apex
 
 > Part of `reviewing-apex` — see SKILL.md for the always-on Quick Reference and routing. Applies only
-> when the repo builds a 1GP or 2GP managed package (`sfdx-project.json` has a `namespace`). Which
-> metadata reaches the customer and how versions are cut is `sf-plan`'s `managed-package.md`.
+> when the repo builds a 1GP or 2GP managed package: `sfdx-project.json` has a `namespace`, and
+> `sf package list` shows the package type as Managed. An unlocked package can have a namespace too and
+> follows other rules; if you cannot read the Dev Hub, ask.
 
 ## `global` is permanent
 

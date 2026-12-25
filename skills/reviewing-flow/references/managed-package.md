@@ -1,7 +1,9 @@
 # Managed package Flows
 
 > Part of `reviewing-flow` — see SKILL.md for the always-on Quick Reference and routing. Applies only
-> when the repo builds a managed package (`sfdx-project.json` has a `namespace`).
+> when the repo builds a 1GP or 2GP managed package: `sfdx-project.json` has a `namespace`, and
+> `sf package list` shows the package type as Managed. An unlocked package can have a namespace too and
+> follows other rules; if you cannot read the Dev Hub, ask.
 
 - **Assignment targets need the namespace prefix.** See `triggers-recursion.md`: a bare
   `$Record.Field__c` target deploys, then every save fails. Reads and start filters stay bare. An API

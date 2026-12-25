@@ -216,6 +216,7 @@ Proceed to the phases only once every needed research doc is present.
      evidence,
    - every **code** item carries concrete given/when/then test scenarios,
    - security is addressed (permission set / FLS / sharing model — from the security decision pack),
+   - in a managed package repo, the design was checked against `references/managed-package.md` and each story that ships carries its acceptance boxes, <!-- domain:isv -->
    - the design is bulk-safe and scales as data grows (assume it will),
    - no placeholders, contradictions, or unresolved questions remain — a decision the user deferred
      ("you decide") is resolved by you with the recommended option and recorded as an explicit

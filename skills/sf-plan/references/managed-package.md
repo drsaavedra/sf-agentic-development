@@ -1,9 +1,12 @@
 # Managed package decisions
 
 > Part of `sf-plan` — see SKILL.md → *Decision references*. Read this when the repo builds a managed
-> package: `sfdx-project.json` has a `namespace` and a package of type `Managed`. It covers
-> second-generation packages (2GP) and says so where 1GP differs. Unlocked packages follow other
-> rules. Code-level rules live in the `managed-package.md` of each `reviewing-*` skill.
+> package: `sfdx-project.json` has a `namespace`, and `sf package list` shows the package type as
+> Managed. The project file does not record the type, and an unlocked package can have a namespace too
+> and follows other rules, so ask if you cannot read the Dev Hub. This covers second-generation
+> packages (2GP). A 1GP package differs in versioning, in what can be removed, and in what it can carry
+> (restriction rules, for one). Code-level rules live in the `managed-package.md` of each
+> `reviewing-*` skill.
 
 A package changes two things about a design: **some of it never reaches the customer**, and **some of
 it can never be taken back**. Settle both before the first version that carries the feature.
