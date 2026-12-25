@@ -35,7 +35,7 @@
 
 *Fix:*
 - For single-match or threshold logic, add a Decision inside the loop and route the matched/threshold-met outcome to the element **after** the loop — exiting early is supported; the remaining iterations are skipped. (A loop exited early cannot be re-entered — restructure rather than jumping back in.)
-- For "first match", skip the loop entirely: in screen and autolaunched flows use a **Collection Filter Criteria** resource (Winter '27) — filter plus sort, returns the first matching record. Elsewhere, Collection Filter, then Collection Sort + keep 1.
+- For "first match", skip the loop entirely: in screen and autolaunched flows use a **Collection Filter Criteria** resource (Winter '27) — filter plus sort, returns the first matching record. In other flows, Collection Filter, then Collection Sort + keep 1. A before-save flow has no Collection Sort: keep the loop and exit early.
 - For counts, increment a number variable in the loop and exit once it reaches the target.
 
 ## Linear search loop instead of Collection Sort
