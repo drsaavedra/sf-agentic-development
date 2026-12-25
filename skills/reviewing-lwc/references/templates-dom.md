@@ -16,7 +16,9 @@
 </template>
 ```
 
-**Use `lwc:if` / `lwc:elseif` / `lwc:else` for conditional rendering.** The old `if:true` / `if:false` directives are superseded (Spring '23) — Salesforce plans to deprecate and remove them, and they are less performant — so they must not appear in new components. Use `iterator:it` only when you actually need first/last metadata.
+**Use `lwc:if` / `lwc:elseif` / `lwc:else` for conditional rendering.** The old `if:true` / `if:false` directives are no longer recommended — they may be deprecated and removed, and chained pairs are less performant — so they must not appear in new components. Use `iterator:it` only when you actually need first/last metadata.
+
+**Complex template expressions (`{a + b}`, `{items.length > 0}`) are GA in Winter '27, but not in managed packages.** Flag them in packaged components and use a getter there. Elsewhere they need `apiVersion` 66.0+; `this`, `new`, `await` and block-body arrow functions do not compile.
 
 **Wire-provisioned data is read-only (frozen).** Shallow-copy before editing — `this.editable = { ...this.record.data }` — and replace the object reference rather than mutating in place. Mutating the wire result directly throws a `TypeError` (LWC modules run in strict mode, and wire-provisioned objects are read-only) and causes unpredictable re-renders. Never deep-copy with `JSON.parse(JSON.stringify(...))` — it blocks the main thread (>50 ms on large UI API objects) and doubles memory; a shallow copy of the level you edit is enough.
 
@@ -34,3 +36,5 @@
 **`checked={false}` cannot clear a box the user ticked.** The binding is `false` before and after, so the diff changes nothing; reset `input.checked` imperatively. A re-keyed list also reuses elements with the same key, so their ticked state carries over.
 
 **Every `on*` binding must resolve to a defined method.** `onmouseleave={handleLeave}` pointing at a method that does not exist raises no error at compile, deploy, or runtime — the handler is simply never called.
+
+**`lwc:on={eventHandlers}` adds listeners dynamically.** Flag code that mutates the handlers object (assign a new object; mutation throws) or that pairs it with an `on*` attribute for the same event type (also throws).

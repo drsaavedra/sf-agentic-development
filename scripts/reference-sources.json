@@ -46,7 +46,7 @@
     },
     "skills/reviewing-lwc/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-guidelines.html",
@@ -57,7 +57,23 @@
           "anchors": ["lwc:if", "if:true"]
         },
         {
-          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/591960-global-styling-hooks",
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-directives.html",
+          "anchors": ["may be deprecated and removed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks-dom.html",
+          "anchors": ["don't exist yet"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql.html",
+          "anchors": ["uses errors instead of error"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/slds-linter/guide/use-work-with-code-analyzer.html",
+          "anchors": ["eslint:slds"]
+        },
+        {
+          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/777f5a-global-styling-hooks",
           "anchors": ["--slds-g-", "SLDS 2", "styling hooks"]
         }
       ],
@@ -375,69 +391,149 @@
     },
     "skills/reviewing-lwc/references/architecture-data.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-guidelines.html",
-          "anchors": ["Lightning Data Service", "wire", "cacheable", "GraphQL"]
+          "anchors": ["Lightning Data Service", "wire", "GraphQL"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-result-caching.html",
+          "anchors": ["cacheable"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reactivity-public.html",
-          "anchors": ["@api", "public property", "Boolean", "LWC1503"]
+          "anchors": ["@api", "public property"]
         },
         {
-          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/591960-global-styling-hooks",
-          "anchors": ["--slds-g-", "global styling hooks", "SLDS 2"]
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/js-props-boolean.html",
+          "anchors": ["Boolean"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-lightning-graphql-module.html",
+          "anchors": ["Mobile Offline"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-refreshgraphql.html",
+          "anchors": ["deprecated"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql-mutation.html",
+          "anchors": ["executeMutation"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-wire-adapters-record-ui.html",
+          "anchors": ["not for production use"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/graphql/guide/graphql-wire-lwc-namespace.html",
+          "anchors": ["automatically"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_rus_remove_nonpublic_fields_ru.htm&release=264&type=5",
+          "anchors": ["Spring '27"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_api_graphql.htm&release=264&type=5",
+          "anchors": ["Guest user access is blocked by default"]
+        },
+        {
+          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/777f5a-global-styling-hooks",
+          "anchors": ["--slds-g-", "SLDS 2", "styling hooks"]
+        },
+        {
+          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/0213f9-component-level-styling-hooks",
+          "anchors": ["developer preview"]
         }
       ]
     },
     "skills/reviewing-lwc/references/async-events-errors.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-create-dispatch.html",
-          "anchors": ["CustomEvent", "bubbles", "composed", "detail"]
+          "anchors": ["CustomEvent", "detail"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-propagation.html",
+          "anchors": ["bubbles", "composed"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-wire-service-about.html",
-          "anchors": ["refreshApex", "wire", "error", "notifyRecordUpdateAvailable"]
+          "anchors": ["refreshApex", "wire", "error", "before or after the component is connected"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-notify-record-update.html",
+          "anchors": ["notifyRecordUpdateAvailable", "recordId"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql-refresh.html",
+          "anchors": ["refresh"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-refreshview-api.html",
           "anchors": ["RefreshView", "lightning/refresh", "RefreshEvent"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/use-message-channel-intro.html",
-          "anchors": ["Lightning Message Service", "subscribe", "unsubscribe"]
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/use-message-channel-subscribe.html",
+          "anchors": ["subscribe", "unsubscribe"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-call-imperative.html",
+          "anchors": ["Map values are not serialized"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lwc_versioning.htm&release=264&type=5",
+          "anchors": ["one version at a time"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lwc_ai_tags_unsupported.htm&release=264&type=5",
+          "anchors": ["throws an error"]
         }
       ]
     },
     "skills/reviewing-lwc/references/lifecycle-performance.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks.html",
           "anchors": ["connectedCallback", "renderedCallback", "constructor", "errorCallback"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/perf-intro.html",
-          "anchors": ["lazy", "performance", "lwc:if"]
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks-dom.html",
+          "anchors": ["don't exist yet"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-wire-service-about.html",
+          "anchors": ["refreshApex", "wire", "error", "before or after the component is connected"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-table-performance.html",
+          "anchors": ["1,000 rows and 5 columns"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors.html",
+          "anchors": ["pagination cursor"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/js-dynamic-components.html",
-          "anchors": ["dynamic import", "statically analyzable"]
+          "anchors": ["dynamic import", "statically analyzable", "lightning__dynamicComponent"]
         }
       ]
     },
     "skills/reviewing-lwc/references/templates-dom.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-conditional.html",
           "anchors": ["lwc:if", "lwc:elseif", "lwc:else", "if:true"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-directives.html",
+          "anchors": ["may be deprecated and removed"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lists.html",
@@ -446,20 +542,32 @@
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-components-dom-work.html",
           "anchors": ["lwc:ref", "this.refs", "querySelector"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-components-html-expressions-considerations.html",
+          "anchors": ["managed packages", "66.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-dynamic-considerations.html",
+          "anchors": ["lwc:on", "not allowed"]
         }
       ]
     },
     "skills/reviewing-lwc/references/testing.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-jest-patterns.html",
-          "anchors": ["Jest", "flushPromises", "appendChild", "removeChild"]
+          "anchors": ["Jest", "appendChild"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-jest-create-tests.html",
+          "anchors": ["removeChild"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-wire-utility.html",
-          "anchors": ["wire-service-jest-util", "emit", "error", "LDS"]
+          "anchors": ["wire-service-jest-util", "sfdx-lwc-jest", "emit", "error", "LDS"]
         }
       ]
     },
