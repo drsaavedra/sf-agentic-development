@@ -80,8 +80,9 @@ channels and members, External Client App headers and settings, custom metadata 
 cannot see) and only marks the rest deprecated: fields, objects, flows, LWCs, pages and permission
 sets stay in the customer's org until an admin deletes them. Never reuse the name of a deprecated
 component, because the upgrade fails wherever the old copy remains, nor that of a deleted protected
-custom metadata record, which the platform refuses to create again. Retire in two versions: first relabel it "(Deprecated)"
-and point at the replacement, then remove it and name it in the release notes.
+custom metadata record, which the platform refuses to create again. Retire in two versions: first
+relabel it "(Deprecated)" and point at the replacement, then remove it and name it in the release
+notes.
 
 ## Post-install script
 
@@ -121,9 +122,10 @@ package. Business records are created by the script, an import or an admin.
 - **Keep `ancestorVersion: HIGHEST`.** Upgrades follow the ancestry line only, so breaking it with
   `--skip-ancestor-check` strands every customer on the version you left behind.
 - **A patch version is for fixes only.** Its ancestor is a released version with the same major.minor;
-  `HIGHEST` still works, because for a patch the CLI resolves it to that line's released `.0`. It cannot add or remove components, features or
-  dependencies, deprecate Apex or add access modifiers, and it cannot include flows. It also needs a
-  passed security review and a support case to turn it on.
+  `HIGHEST` still works, because for a patch the CLI resolves it to that line's released `.0`. It
+  cannot add or remove components, features or dependencies, deprecate Apex or add access modifiers,
+  and it cannot include flows. It also needs a passed security review and a support case to turn it
+  on.
 - **Record where a build came from.** Pass `--tag` with the commit hash; a version made without it
   cannot be traced to its source. The command also writes an alias into `sfdx-project.json`, so check
   the diff before you commit.

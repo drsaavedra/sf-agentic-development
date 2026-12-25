@@ -41,9 +41,9 @@ refused too.
   `Schema.getGlobalDescribe()` returns them with the prefix (`ns__Order__c`), so a lookup by the bare
   name finds nothing. Prefer a compile-time token (`Order__c.SObjectType`).
 - **`Type.forName('Name')` returns null for a customer's own class** when it runs from the installed
-  package in an org with no namespace. Use `Type.forName('', 'Name')` there. A customer org with its own
-  namespace needs that namespace, so store namespace and class name apart and pass them as the two arguments. Flag any plug-in or
-  handler lookup that uses the one-argument form.
+  package in an org with no namespace. Use `Type.forName('', 'Name')` there. A customer org with its
+  own namespace needs that namespace, so store namespace and class name apart and pass them as the two
+  arguments. Flag any plug-in or handler lookup that uses the one-argument form.
 - **Outside the package, write the prefix.** API and CLI queries need `ns__` on custom names, so a
   query copied from a class fails in the CLI. Anonymous Apex in a customer org reaches only `global`
   members, so a support step that calls a `public` method cannot work there.

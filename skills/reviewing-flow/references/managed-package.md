@@ -16,8 +16,8 @@
 - **An upgrade turns your flow on, even where the customer had switched it off.** A new active version
   replaces and deactivates the old one. Flag a packaged triggered flow with no off switch the customer
   can edit: a public custom setting, or a subscriber-editable field on a public custom metadata type.
-  Flag one that reads a missing value as "off", since a custom setting installs empty. Interviews already running
-  finish on the old version, so keep whatever a paused one still needs.
+  Flag one that reads a missing value as "off", since a custom setting installs empty. Interviews
+  already running finish on the old version, so keep whatever a paused one still needs.
 - **Do not count on shipping a flow inactive to stop it.** No doc was found that says an upgrade
   switches a running flow off. To retire one, ship an active version that does nothing (an entry
   condition that never matches, or for a screen or autolaunched flow a first Decision that ends it),
