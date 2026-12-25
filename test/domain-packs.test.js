@@ -26,9 +26,9 @@ const commerce = DOMAIN_PACKS.find((p) => p.key === 'commerce');
 const commerceFile = commerce.files[0]; // 'commerce-b2b.md'
 const commerceMarker = '<!-- ' + commerce.marker + ' -->'; // '<!-- domain:commerce -->'
 
-// Skills that genuinely carry the commerce pack: a references/<file> AND a marked SKILL.md
-// row. Verified against the repo before relying on it (sf-plan does NOT).
-const CARRIER_SKILLS = ['reviewing-apex', 'reviewing-lwc', 'reviewing-flow'];
+// Skills that genuinely carry each pack: a references/<file> AND a marked SKILL.md row.
+const REVIEWERS = ['reviewing-apex', 'reviewing-lwc', 'reviewing-flow'];
+const CARRIERS = { commerce: REVIEWERS, isv: [...REVIEWERS, 'sf-plan'] };
 
 // Copy a real skill dir into a fresh temp dir and hand both back. The caller owns
 // cleanup of `tmp` (rm -rf in a finally).
@@ -137,27 +137,38 @@ test('invariant: no <!-- domain: marker leaks for either selection', () => {
   }
 });
 
-// --- applies across every carrier skill ------------------------------------------------
+// --- applies across every pack and carrier skill ----------------------------------------
 
-test('unselected commerce pack is filtered out of every carrier skill', () => {
-  for (const skillName of CARRIER_SKILLS) {
-    const { tmp, skillDir } = copySkill(skillName);
-    try {
-      // confirm it truly carries the pack first; otherwise the assertions below are vacuous
-      assertCarriesCommerce(skillName, skillDir);
+test('every pack lists its carriers, and only they ship its files', () => {
+  assert.deepEqual(DOMAIN_PACKS.map((p) => p.key).sort(), Object.keys(CARRIERS).sort());
+  for (const pack of DOMAIN_PACKS) {
+    const shipping = fs
+      .readdirSync(path.join(root, 'skills'))
+      .filter((s) => pack.files.some((f) => fs.existsSync(refPath(path.join(root, 'skills', s), f))));
+    assert.deepEqual(shipping.sort(), [...CARRIERS[pack.key]].sort(), pack.key);
+  }
+});
 
-      applyDomainPacks(skillDir, []);
-
-      assert.ok(
-        !fs.existsSync(refPath(skillDir, commerceFile)),
-        skillName + ': references/' + commerceFile + ' must be removed'
-      );
-      assert.ok(
-        !readSkillMd(skillDir).includes('<!-- domain:'),
-        skillName + ': no domain marker may remain in SKILL.md'
-      );
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
+test('each pack is kept or dropped on its own in every carrier skill', () => {
+  for (const pack of DOMAIN_PACKS) {
+    const others = DOMAIN_PACKS.filter((p) => p !== pack).map((p) => p.key);
+    for (const skillName of CARRIERS[pack.key]) {
+      for (const [selected, kept] of [[[pack.key], true], [others, false]]) {
+        const { tmp, skillDir } = copySkill(skillName);
+        const label = skillName + ' with [' + selected + '], pack ' + pack.key;
+        try {
+          assert.ok(readSkillMd(skillDir).includes('<!-- ' + pack.marker + ' -->'), label + ': no marked row');
+          applyDomainPacks(skillDir, selected);
+          const after = readSkillMd(skillDir);
+          for (const f of pack.files) {
+            assert.equal(fs.existsSync(refPath(skillDir, f)), kept, label + ': references/' + f);
+            assert.equal(after.includes('references/' + f), kept, label + ': SKILL.md row');
+          }
+          assert.ok(!after.includes('<!-- domain:'), label + ': a marker leaked');
+        } finally {
+          fs.rmSync(tmp, { recursive: true, force: true });
+        }
+      }
     }
   }
 });
