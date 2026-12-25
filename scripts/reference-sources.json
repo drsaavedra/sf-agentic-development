@@ -4,19 +4,27 @@
   "references": {
     "skills/reviewing-apex/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
-          "anchors": ["WITH USER_MODE", "version 67.0", "WITH SECURITY_ENFORCED"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-enforce-usermode.html",
+          "anchors": ["WITH USER_MODE", "AccessLevel.USER_MODE", "WITH SYSTEM_MODE", "version 67.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_removed_withSecurityEnforced.htm&release=262&type=5",
+          "anchors": ["WITH SECURITY_ENFORCED", "removed", "version 67.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
           "anchors": ["SOQL queries", "DML statements", "callouts", "heap size"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm",
-          "anchors": ["Trigger.new", "addError", "one trigger per object"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-exceptions.html",
+          "anchors": ["Trigger.new", "addError"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+          "anchors": ["more than one trigger"]
         }
       ],
       "_note": "Quick Reference summary of the reviewing-apex packs; grounded against the same canonical pages."
@@ -65,23 +73,39 @@
     },
     "skills/reviewing-apex/references/async.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_async_overview.htm",
-          "anchors": ["Queueable", "System.Finalizer", "Batch Apex", "future method", "Database.AllowsCallouts"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-async-overview.html",
+          "anchors": ["Queueable", "Batch Apex", "future method"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_queueing_jobs.htm",
-          "anchors": ["AsyncOptions", "MaximumQueueableStackDepth", "MinimumQueueableDelayInMinutes", "one child"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-queueing-jobs.html",
+          "anchors": ["AsyncOptions", "MaximumQueueableStackDepth", "MinimumQueueableDelayInMinutes", "one child", "System.Finalizer", "Database.AllowsCallouts"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dedupe_queueable.htm",
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dedupe-queueable.html",
           "anchors": ["QueueableDuplicateSignature", "DuplicateSignature", "DuplicateMessageException"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm",
-          "anchors": ["asynchronous", "concurrent batch", "queueable", "50 million records"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
+          "anchors": ["asynchronous", "queueable", "50 million", "HTTP callout processing time"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors.html",
+          "anchors": ["Database.getCursor", "DailyApexCursorLimit"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors-versus-batch.html",
+          "anchors": ["parallel batch slot"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-transaction-finalizers.html",
+          "anchors": ["five times"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-callouts-timeouts.html",
+          "anchors": ["pending operations"]
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/lightning.pdf",
@@ -91,97 +115,177 @@
     },
     "skills/reviewing-apex/references/aura-enabled.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_AuraEnabled.htm",
-          "anchors": ["cacheable", "AuraHandledException", "@AuraEnabled"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-annotation-auraenabled.html",
+          "anchors": ["cacheable", "@AuraEnabled"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_security_sharing_chapter.htm",
-          "anchors": ["WITH USER_MODE", "with sharing", "CRUD", "FLS"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-security-sharing-chapter.html",
+          "anchors": ["WITH USER_MODE", "with sharing", "FLS"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-error-handling.html",
+          "anchors": ["AuraHandledException"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-expose-method.html",
+          "anchors": ["inner class"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-continuations-auraenabled.html",
+          "anchors": ["cacheable=true"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/secure-coding/guide/security-protect-application-from-csrf-vulnerabilities.html",
+          "anchors": ["during page load"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-install-handler.html",
+          "anchors": ["special system user", "async operation"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_rus_remove_nonpublic_fields_ru.htm&release=264&type=5",
+          "anchors": ["Spring '27"]
         }
       ]
     },
     "skills/reviewing-apex/references/data-access.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm",
-          "anchors": ["Total number of SOQL queries", "Total number of DML statements", "Total number of callouts", "heap size", "CPU time", "queryMore"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
+          "anchors": ["Total number of SOQL queries", "Total number of DML statements", "Total number of callouts", "heap size", "CPU time"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_loops_for_SOQL.htm",
-          "anchors": ["SOQL for loop", "200 records", "batches"]
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_heap_limit.htm&release=264&type=5",
+          "anchors": ["from 6 MB to 10 MB", "from 12 MB to 25 MB"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-loops-for-soql.html",
+          "anchors": ["SOQL for loop", "200 records", "batches", "queryMore"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-custom-metadata-types.html",
+          "anchors": ["first 255 characters"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-select-fields.html",
+          "anchors": ["Apex (inline and dynamic)"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-userrecordaccess.html",
+          "anchors": ["restriction rule"]
         }
       ]
     },
     "skills/reviewing-apex/references/error-handling-maintainability.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_exception_handling.htm",
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-exception-custom.html",
           "anchors": ["custom exception", "getMessage", "cause"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_transaction_control.htm",
-          "anchors": ["setSavepoint", "rollback", "Savepoint"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-transaction-control.html",
+          "anchors": ["setSavepoint", "rollback", "releaseSavepoint"]
         }
       ]
     },
     "skills/reviewing-apex/references/security.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
-          "anchors": ["WITH USER_MODE", "AccessLevel.USER_MODE", "WITH SYSTEM_MODE", "default to user mode", "version 67.0"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-enforce-usermode.html",
+          "anchors": ["WITH USER_MODE", "AccessLevel.USER_MODE", "WITH SYSTEM_MODE", "version 67.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_keywords_sharing.htm",
-          "anchors": ["with sharing", "without sharing", "inherited sharing", "default"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["with sharing", "without sharing", "inherited sharing", "user mode unless system mode"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_removed_withSecurityEnforced.htm&type=5",
-          "anchors": ["WITH SECURITY_ENFORCED", "removed", "compiler error", "version 67.0"]
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_removed_withSecurityEnforced.htm&release=262&type=5",
+          "anchors": ["WITH SECURITY_ENFORCED", "removed", "version 67.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dynamic_soql.htm",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_triggers_system_mode.htm&release=262&type=5",
+          "anchors": ["without sharing context", "version 67.0"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_default_user_mode.htm&release=262&type=5",
+          "anchors": ["overrides the calling class"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dynamic-soql.html",
           "anchors": ["Database.queryWithBinds", "escapeSingleQuotes", "bind variable"]
         }
       ]
     },
     "skills/reviewing-apex/references/testing.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing.htm",
-          "anchors": ["Test.startTest", "Test.stopTest", "@TestSetup", "SeeAllData", "runAs", "HttpCalloutMock"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-tools-start-stop-test.html",
+          "anchors": ["startTest", "stopTest"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_methods_system_assert.htm",
-          "anchors": ["Assert.areEqual", "Assert.isTrue", "Assert.fail"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-testsetup-using.html",
+          "anchors": ["@TestSetup", "SeeAllData"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_stub_api.htm",
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-tools-runas.html",
+          "anchors": ["runAs", "field-level permissions"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-restful-http-testing-dml.html",
+          "anchors": ["HttpCalloutMock", "Test.setMock"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dml-non-mix-sobjects.html",
+          "anchors": ["UserRoleId"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dml-non-mix-sobjects-test-methods.html",
+          "anchors": ["skipped during deployment"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-class-system-assert.html",
+          "anchors": ["areEqual", "isTrue", "fail"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-stub-api.html",
           "anchors": ["StubProvider", "Test.createStub"]
         }
       ]
     },
     "skills/reviewing-apex/references/trigger-design.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm",
-          "anchors": ["Trigger.new", "Trigger.oldMap", "addError", "before trigger", "after trigger", "context variables"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers.html",
+          "anchors": ["before trigger", "after trigger", "context variables"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-exceptions.html",
+          "anchors": ["Trigger.new", "addError"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+          "anchors": ["more than one trigger"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["user mode unless system mode"]
         },
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
-          "anchors": ["record-triggered", "automation density", "invocable Apex", "one automation"]
+          "anchors": ["record-triggered", "automation density", "invocable Apex"]
         }
       ]
     },
