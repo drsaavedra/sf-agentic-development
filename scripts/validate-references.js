@@ -6,6 +6,7 @@
 //   - cross-checks each against scripts/reference-sources.json,
 //   - flags packs that are UNTRACKED (not classified), NEVER-VALIDATED, STALE
 //     (lastValidated older than stalenessDays), or whose manifest file is MISSING,
+//   - warns when the maintainer's own lessons were last mined more than lessonsDueDays ago,
 //   - prints a re-grounding worklist and exits non-zero when the release gate trips.
 //
 // What it does NOT do: semantically fact-check the prose. Re-grounding is a maintainer step —
@@ -118,6 +119,17 @@ function classify(manifest, files, today) {
       ok.push(`${file} (validated ${entry.lastValidated}, ${age}d ago)`);
     }
   }
+
+  // Lessons from the maintainer's own work are due more often than a docs pass, so only warn.
+  const mined = manifest.lessonsMinedThrough;
+  if (mined !== undefined) {
+    const when = new Date(mined + 'T00:00:00Z');
+    if (Number.isNaN(when.getTime())) {
+      errors.push(`BAD DATE: lessonsMinedThrough "${mined}" is not YYYY-MM-DD`);
+    } else if (daysBetween(today, when) > (manifest.lessonsDueDays || 30)) {
+      warnings.push(`LESSONS DUE: mined through ${mined} — run the mining-lessons skill`);
+    }
+  }
   return { errors, warnings, ok };
 }
 
@@ -155,7 +167,7 @@ function main() {
     );
     process.exit(1);
   }
-  console.log('\nAll tracked reference packs are current.');
+  if (!warnings.length) console.log('\nAll tracked reference packs are current.');
 }
 
 if (require.main === module) main();

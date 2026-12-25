@@ -122,3 +122,11 @@ test('classify rejects a malformed lastValidated date', () => {
   );
   assert.ok(errors.some((e) => e.includes('BAD DATE')), 'a non-ISO date should error');
 });
+
+test('classify warns when lessons are due, stays quiet when fresh, and rejects a bad date', () => {
+  const run = (mined) =>
+    classify({ lessonsDueDays: 30, lessonsMinedThrough: mined, references: {} }, [], new Date('2026-06-30T00:00:00Z'));
+  assert.ok(run('2026-05-30').warnings.some((w) => w.includes('LESSONS DUE')), '31 days old should warn');
+  assert.equal(run('2026-05-31').warnings.length, 0, '30 days old should not warn');
+  assert.ok(run('last month').errors.some((e) => e.includes('BAD DATE')), 'a non-ISO date should error');
+});
