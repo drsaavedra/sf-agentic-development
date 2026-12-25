@@ -27,7 +27,7 @@
 *Fix:*
 - Use a **Transform** element (GA Summer '24): map source collection fields to a target collection or single value in one element, including aggregations (count, sum) — no loop, no per-item executions. Since Spring '25 it can also join two collections on key fields; keep each source under 700 records on an immediate path (1,500 on a scheduled or async path) to stay inside the CPU limit.
 - Keep the Loop only when per-item logic genuinely branches (Decisions per item) or has side effects a Transform cannot express.
-- Before-save flows have no Transform or Collection Sort (only Assignment, Decision, Get Records, Loop, Collection Filter, Custom Error and Update Records on the triggering record) — do not flag a Loop there for lacking them.
+- Transform exists only in screen, autolaunched (no trigger), activation-triggered and record-triggered flows. Before-save flows have no Transform or Collection Sort (only Assignment, Decision, Get Records, Loop, Collection Filter, Custom Error and Update Records on the triggering record) — do not flag a Loop there for lacking them.
 
 ## No early exit from the loop
 
@@ -43,7 +43,7 @@
 *Why it fails:* Looping a collection with compare-and-assign logic to find the newest record, the largest amount, or the top N is a hand-rolled search — several element executions per item, extra variables, and easy to get wrong on ties and empty collections.
 
 *Fix:*
-- When the collection comes from Get Records, sort it there and store only the first record: no loop at all, and it works in a before-save flow, which has no Collection Sort. Keep a full loop only when the query cannot sort; min, max and top-N need every item.
+- When the collection comes from Get Records, sort it there and store only the first record (for a min, also filter the sort field to Is Null = False, since blanks sort first in ascending order): no loop at all, and it works in a before-save flow, which has no Collection Sort. Keep a full loop only when the query cannot sort; min, max and top-N need every item.
 - Elsewhere, use a **Collection Sort** element: sort by the field (ascending/descending) and optionally keep only the first N items — min/max is "sort + keep 1", top-N is "sort + keep N", in a single element with no per-item executions.
 - Sort first, then loop, when the loop's logic depends on order (e.g., processing newest-first or enabling an early exit once past a boundary value).
 - Combine Collection Sort with Collection Filter to replace whole search loops: filter to the candidates, sort to rank them, keep N.
