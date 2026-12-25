@@ -26,8 +26,8 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
    (the newest, if several; if there is none, ask for the objective in one question or stop):
    its **REQUIREMENTS > Committed** lines are the requirements. A *Not committed* line never becomes
    a story; list it in the plan under **Out of scope**. Its **OPEN QUESTIONS** are decision points
-   to grill or to resolve as recorded assumptions. Read every research doc this skill names as that
-   domain's latest finding, `<task-dir>/findings/finding-*-research-<domain>*.md` (newest date, then
+   to grill or to resolve as recorded assumptions, except one about an outside fact, which needs
+   proof (Phase 7). Read every research doc this skill names as that domain's latest finding, `<task-dir>/findings/finding-*-research-<domain>*.md` (newest date, then
    highest `-N` suffix), where `docs/data-model.md` → `data-model`, `docs/security-model.md` →
    `security`, `docs/automation.md` → `automation`, `docs/ui-design.md` → `ui` and
    `docs/integration-patterns.md` → `integration`. If one is missing, run `sf-research` with the same
@@ -55,8 +55,8 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      `docs/contracts/<slug>.md` would, so a fresh session builds the story from it alone. The first goal in
      build order is `active` unless another goal in `goals/` already is, and the rest are `next`.
      `ticket:` is the spec's `source:` when that is a key, otherwise the task folder's name. Each
-     STEPS line points at its `§N`, whose Validation line plus ACCEPTANCE is the item's exit
-     condition:
+     STEPS line points at its `§N`, whose Validation line is the item's exit condition; ACCEPTANCE is
+     the whole goal's:
 
      ```markdown
      ---
@@ -72,10 +72,10 @@ task folder; only an explicit `task-dir:` turns this mode on. Four things change
      <1-3 sentences: what is true when the story is done>
 
      ## ACCEPTANCE
-     - [ ] <one checkable box per acceptance or validation criterion, and one per real step the tests skip, naming how it gets checked>
+     - [ ] <one checkable box per acceptance or validation criterion, plus the boxes Phase 7 asks for>
 
      ## STEPS
-     1. [ ] §1 <work item> (<metadata type>, config|code|proof)
+     1. [ ] §1 <work item> (<metadata type>, config|code)
 
      ## NOTES
      ### §1 <work item>
@@ -216,24 +216,24 @@ Proceed to the phases only once every needed research doc is present.
      evidence,
    - every outside fact the design rests on (a platform limit, another system's response, another
      repo's contract, a package or org setting) cites the research doc or decision-pack line that
-     proves it; a gap goes back to `sf-research`. One that research cannot prove, or that carries a
-     `repo-only` or `LICENSING UNCONFIRMED` caveat, gets a **proof item** that every item resting on
-     the fact lists in `Depends on`. If a proof fails, the build stops and the plan is revised,
+     proves it; send a gap to `sf-research`. A line marked `unverified`, `repo-only` or `LICENSING UNCONFIRMED`,
+     or one that itself asks for a check, is not proof. A fact still unproved is a risk, never an
+     assumption: give it an acceptance box marked **before building** in the first story of the build
+     order that can run the check, naming the command, the org and the result that would fail it,
    - every real step the tests skip that could behave differently in the org (a mocked callout, a
-     permission the test bypasses, data a real process or integration should produce, a package
-     install) has an acceptance box in its story that names how it gets checked and stays unticked
-     until it is,
+     permission the test bypasses, data a real process or integration should produce, a deploy or
+     package install the story never runs) has an acceptance box in its story that names how it gets
+     checked,
    - every **code** item carries concrete given/when/then test scenarios,
    - security is addressed (permission set / FLS / sharing model — from the security decision pack),
    - the design is bulk-safe and scales as data grows (assume it will),
    - no placeholders, contradictions, or unresolved questions remain — a decision the user deferred
      ("you decide") is resolved by you with the recommended option and recorded as an explicit
-     assumption, which counts as resolved. An unproved outside fact is never an assumption: only its
-     proof item resolves it.
+     assumption, which counts as resolved.
 8. **Hand off** — do this exactly (in task-folder mode, with the paths from that section):
    - announce: *"Plan generated at `docs/solution-design.md` + `docs/CONTEXT.md`."*
    - print a **high-level summary to the CLI**: objective, the config-vs-code work-item list, key
-     design decisions, and risks — enough to review without opening the file.
+     design decisions, and risks, unproved facts included — enough to review without opening the file.
    - tell the user: review the summary; open `docs/solution-design.md` and `docs/CONTEXT.md` (and the
      relevant `docs/contracts/<slug>.md`) for full detail if doubtful; have a person
      review the spec (a manual step); then build one story at a time from its contract (a fresh
@@ -285,9 +285,7 @@ those live in the contract files and `docs/solution-design.md`. It holds:
   |---|---|---|---|---|---|---|
 
   - `Config or code` records the declarative-vs-code call. The session builds both, under
-    `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop). A proof item
-    writes `proof` here and `—` for its metadata type; it ships nothing, so its `Commit` cell takes
-    the result and the date instead of a hash.
+    `rules/authoring.md` (Apex test first; LWC and Flow through the validate loop).
   - `Story` links to the `docs/contracts/<slug>.md` that holds the row's full detail; `Depends on`
     orders the build — a row builds only after the rows it lists, config or code.
   - `Commit` — leave empty (`—`); the story's bookkeeping commit fills the short commit hash
@@ -306,8 +304,8 @@ Each file must be **self-contained enough that a fresh session can build the sto
 opening any other story**. Use the same kebab-case `<slug>` as the index
 entry. It holds:
 
-- **Story** — title, objective, and acceptance criteria as checkboxes, with one per real step the
-  tests skip (Phase 7).
+- **Story** — title, objective, and acceptance criteria as checkboxes, plus the boxes Phase 7 asks
+  for.
 - **Work items in detail** — for each item the story owns (matching its rows in the work-item table),
   numbered `§1`, `§2`, …: **Schema context** (the object/field/relationship API names, pinned from
   `docs/data-model.md`),
@@ -346,8 +344,8 @@ When revising an already-structured spec:
 - **Revise in place, at the right tier.** Amend the affected story's `docs/contracts/<slug>.md` and
   update its rows in the `docs/CONTEXT.md` work-item table and index; reflect any cross-cutting change
   in `docs/solution-design.md`; add a **new** `docs/contracts/<slug>.md` (plus its index entry and
-  rows) for a new story. Leave untouched what the change doesn't affect, and leave no stale rows or
-  orphaned contract files behind.
+  rows) for a new story. Leave untouched what the change doesn't affect, ticked acceptance boxes
+  included, and leave no stale rows or orphaned contract files behind.
 - **Record reversals.** When the change reverses a prior decision, note what changed and why in the
   matching Decisions & assumptions section (cross-cutting in `docs/solution-design.md`, story-local in
   the contract file) — don't silently flip a documented choice.
