@@ -15,7 +15,8 @@ Coverage Report's 2GP column. The usual surprises:
 
 | Design uses | What the customer gets | Plan instead |
 |---|---|---|
-| Change to a **page layout**, list view, report, dashboard, email template or remote site | New installs only. An upgrade leaves the customer's copy alone | A Lightning page or quick action, which do upgrade, or a release-note step for the admin |
+| Change to a **page layout**, list view, report, dashboard, email template or remote site | New installs only. An upgrade leaves the customer's copy alone | A Lightning page, which does upgrade, or a release-note step for the admin |
+| Change to a shipped **quick action** | Only its field overrides reach existing customers; label, layout and the rest reach new installs only | A release-note step, or a new action |
 | New value in a **global value set** | Never added by an upgrade; labels, defaults and active flags stay as they were too | A release-note step, and code that tolerates the missing value. For a field's own picklist the guide states no rule: test an upgrade |
 | **Any picklist value named in code** | Customers can rename, add, edit or delete values on a packaged field | Compare API names, and handle an unknown value |
 | **Standard-object permissions** in a permission set or group | Ignored at install | A permission set the customer's admin creates |
@@ -27,8 +28,12 @@ Coverage Report's 2GP column. The usual surprises:
 | **External Client App** | The app and its packageable OAuth settings. Consumer credentials stay in the Dev Hub org, where the app has to be defined | See *Inbound access* below |
 
 A property that both sides can edit (a field's help text, a validation rule's or record type's
-*Active*, a flow's *Status*) takes your change **on new installs only**, so an upgrade never
-overwrites the customer. Do not plan to switch something off by shipping it inactive.
+*Active*) takes your change **on new installs only**, so an upgrade never overwrites the customer. Do
+not plan to switch something off by shipping it inactive.
+
+**Flows are the exception, in the customer's disfavour.** An upgrade that carries a new active version
+turns the flow on, even where the customer had switched it off. Give each packaged automation an off
+switch the customer owns, such as a custom metadata or custom setting value the entry logic reads.
 
 **Prove grants in an installed org.** A scratch org that got the source by deploy holds every
 permission; the installed package does not. Query `ObjectPermissions` in an org that installed the
@@ -47,6 +52,12 @@ policy as a post-install step, and list it again under uninstall and reinstall.
 Once a promoted version ships them, these are fixed. Decide them in the plan, not in review.
 
 - **Every API name.** Renaming is a new component, and the old one stays.
+- **A field's shape:** data type, External ID, Unique, child relationship name, and a roll-up's object,
+  field and type. An object's record-name type is fixed too. Getting one wrong means a second field
+  and a data migration in every customer org.
+- **What you can still add later.** An auto-number field cannot be added to an object that has shipped,
+  and a field cannot be added directly to a custom metadata type that has. The guide contradicts itself
+  on a required field with a default value, so test that with a version build.
 - **`global` Apex.** It cannot be deleted, renamed or narrowed, and signatures are frozen. Default to
   `public`; `global` needs a named customer use.
 - **An exposed LWC** (`isExposed` true). It cannot be unexposed, and its targets and `@api`
@@ -60,8 +71,9 @@ Once a promoted version ships them, these are fixed. Decide them in the plan, no
 a few types (non-global Apex classes, triggers, non-global Visualforce components, platform event
 channels and members, External Client App headers and settings, custom metadata records the customer
 cannot see) and only marks the rest deprecated: fields, objects, flows, LWCs, pages and permission
-sets stay in the customer's org until an admin deletes them. Never reuse a removed name, because the
-upgrade fails wherever the old copy remains. Retire in two versions: first relabel it "(Deprecated)"
+sets stay in the customer's org until an admin deletes them. Never reuse the name of a deprecated
+component, because the upgrade fails wherever the old copy remains; a hard-deleted type leaves nothing
+to collide with. Retire in two versions: first relabel it "(Deprecated)"
 and point at the replacement, then remove it and name it in the release notes.
 
 ## Post-install script
@@ -72,7 +84,9 @@ scheduling a job. Its limits shape the design:
 - **A failure aborts the install.** Catch and log anything the customer can live without.
 - It runs as a system user that stands for the package, so do not assume it holds your permission sets.
 - Callouts only from async work it starts, which runs after the install commits.
-- It cannot call a package class declared `with sharing` or `inherited sharing`.
+- It cannot call a package class that runs `with sharing` or `inherited sharing`; doing so can stop the
+  package installing. Declare what it calls `without sharing`, because from API 67.0 a class with no
+  keyword defaults to `with sharing` (whether that default also stops an install is untested).
 - It does not run in a trial org created through Trialforce.
 - `Test.testInstall` runs as the test user, not as that system user, so a passing test proves the
   logic and not the access. Only a real install proves the access.
@@ -95,7 +109,8 @@ package. Business records are created by the script, an import or an admin.
   editing the project file.
 - **Keep `ancestorVersion: HIGHEST`.** Upgrades follow the ancestry line only, so breaking it with
   `--skip-ancestor-check` strands every customer on the version you left behind.
-- **A patch version is for fixes only.** It cannot add or remove components, features or
+- **A patch version is for fixes only.** Its ancestor is a released version with the same major.minor,
+  so `HIGHEST` is wrong once a later minor exists. It cannot add or remove components, features or
   dependencies, deprecate Apex or add access modifiers, and it cannot include flows. It also needs a
   passed security review and a support case to turn it on.
 - **Record where a build came from.** Pass `--tag` with the commit hash; a version made without it

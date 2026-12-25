@@ -25,8 +25,9 @@ refused too.
   seeing it, existing callers keep working, and the annotation can never be removed. Every `global`
   method that uses a deprecated type in its signature must be deprecated as well.
 - To share `public` Apex with another package in the same namespace, use `@NamespaceAccessible`, not
-  `global`. It can be added and removed at any time, but is not allowed on `@AuraEnabled` or
-  `@InvocableMethod` methods.
+  `global`. It is not allowed on `@AuraEnabled` or `@InvocableMethod` methods. The platform lets you
+  remove it at any time, but a sibling package a customer has installed may depend on it, so check
+  those first.
 
 ## Names and the namespace
 
@@ -38,8 +39,9 @@ refused too.
   `Schema.getGlobalDescribe()` returns them with the prefix (`ns__Order__c`), so a lookup by the bare
   name finds nothing. Prefer a compile-time token (`Order__c.SObjectType`).
 - **`Type.forName('Name')` returns null for a customer's own class** when it runs from the installed
-  package. Use `Type.forName('', 'Name')`. Flag any plug-in or handler lookup that uses the
-  one-argument form.
+  package in an org with no namespace. Use `Type.forName('', 'Name')` there. A customer org with its own
+  namespace needs that namespace, so let the setting hold it with the class name. Flag any plug-in or
+  handler lookup that uses the one-argument form.
 - **Outside the package, write the prefix.** API and CLI queries need `ns__` on custom names, so a
   query copied from a class fails in the CLI. Anonymous Apex in a customer org reaches only `global`
   members, so a support step that calls a `public` method cannot work there.
@@ -51,10 +53,10 @@ refused too.
 
 Removal from 2GP source needs a Partner Support case, then deletes some types and only deprecates
 most: non-global Apex classes and triggers are hard-deleted from customer orgs, while LWCs, fields,
-objects, flows and pages stay there marked deprecated. Flag a removed name that comes back in a later
-version (the upgrade fails where the deprecated copy remains), and a customer-visible component
-removed without an earlier version that relabelled it "(Deprecated)". The full list and the two-version
-retirement are in `sf-plan`'s `managed-package.md`.
+objects, flows and pages stay there marked deprecated. Flag the name of a deprecated component that
+comes back in a later version (the upgrade fails where the old copy remains; a hard-deleted class name
+is safe to reuse), and a customer-visible component removed without an earlier version that relabelled
+it "(Deprecated)".
 
 ## Code that runs in the customer's org
 
@@ -63,10 +65,12 @@ retirement are in `sf-plan`'s `managed-package.md`.
   customer's validation rule, required field or trigger.
 - **Picklist values are the customer's to change.** They can rename, add or delete values on a
   packaged field. Flag an `if`/`switch` on a value with no fallback branch.
-- **Install scripts** (`InstallHandler`): flag a call into a class declared `with sharing` or
-  `inherited sharing` (the guide says it can stop the package installing), a synchronous callout, use of the
-  session ID, a scheduled job with no check for an existing one (the script runs on every upgrade),
-  and an uncaught exception, which aborts the install.
+- **Install scripts** (`InstallHandler`): flag a call into a class that runs `with sharing` or
+  `inherited sharing`, which can stop the package installing. From API 67.0 a class with no keyword
+  defaults to `with sharing`, so ask for an explicit `without sharing` (whether the default alone stops
+  an install is untested). Also flag a synchronous callout, use of the session ID, a scheduled job with
+  no check for an existing one (the script runs on every upgrade), and an uncaught exception, which
+  aborts the install.
 - **Limits are only partly your own.** A package that passed security review gets its own SOQL, DML
   and most other per-transaction limits. **Heap, CPU time and transaction time are shared** with the
   customer's own code and every other package. Without that review nothing is separate.

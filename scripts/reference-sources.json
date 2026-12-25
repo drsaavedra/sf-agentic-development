@@ -598,11 +598,11 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html",
-          "anchors": ["Flow Label, Description, Status"]
+          "anchors": ["activate the flow during package upgrade", "Flow Label, Description, Status"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/mdc-editable-property-definitions.html",
-          "anchors": ["developer changes are only applied to new subscriber installs"]
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-remove-md-components.html",
+          "anchors": ["| Flow | Marked as deprecated |"]
         }
       ]
     },
@@ -1062,7 +1062,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html",
-          "anchors": ["New field values aren't added to the subscriber orgs", "can be renamed, added, edited, or deleted by subscribers", "Certificates aren't packageable", "ExtlClntAppGlobalOauthSettings", "All attributes except Page Layout Name"]
+          "anchors": ["New field values aren't added to the subscriber orgs", "can be renamed, added, edited, or deleted by subscribers", "Certificates aren't packageable", "ExtlClntAppGlobalOauthSettings", "All attributes except Field Overrides", "Child Relationship Name, Data Type, External ID", "fields can't be added after the object is included", "You can't add fields directly to an existing package", "activate the flow during package upgrade", "All attributes except Page Layout Name"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/mdc-editable-property-definitions.html",

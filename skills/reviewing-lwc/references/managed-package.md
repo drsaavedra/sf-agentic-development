@@ -15,11 +15,11 @@
   default that behaves as before, because pages already saved do not set it.
 - **Removing a component leaves it behind.** An upgrade marks a removed LWC deprecated and it stays in
   the customer's org, so relabel it "(Deprecated)" in one version before removing it in another. Never
-  reuse the name.
+  reuse the name: the upgrade fails where the old copy remains.
 - **Package licences are not enforced on components.** Anyone who can open the page can use it, even
   after a trial ends. Flag a licensed feature whose Apex does not check the licence.
-- **`targetConfig` text is not namespaced for you.** An API name written there stays as typed. See
-  `reviewing-apex`'s `managed-package.md`, *Names and the namespace*.
+- **`targetConfig` text is not namespaced for you.** An API name written there stays as typed and
+  breaks in the installed package.
 - **Test it installed.** Installed code is minified, and field names arrive with the prefix, so a bare
   key read from an Apex or UI API result is `undefined` there and can work in an org without the
   namespace. After an upgrade, check in a private window: an open tab keeps the old bundle.
