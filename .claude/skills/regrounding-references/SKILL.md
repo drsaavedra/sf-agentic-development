@@ -1,6 +1,6 @@
 ---
 name: regrounding-references
-description: "Use when re-grounding this repo's skill/agent reference packs against official Salesforce docs — at a release, when a new Salesforce version may change documented behavior, or when `npm run validate:refs` flags packs as STALE / NEVER-VALIDATED / UNTRACKED / MISSING. Covers fetching each pack's tracked sources, fact-checking and retiring deprecated claims, picking up new-release best practices, and bumping lastValidated. Maintainer-only tooling for this repo — not shipped to consumers. TRIGGER when: revalidating references, grounding packs, a Salesforce release audit, or clearing validate:refs flags. DO NOT TRIGGER when: authoring/reviewing Salesforce artifacts (use the reviewing-* skills) or fetching a single doc to answer a question (plain WebFetch/WebSearch)."
+description: "Use when re-grounding this repo's skill/agent reference packs against official Salesforce docs — at a release, when a new Salesforce version may change documented behavior, or when `npm run validate:refs` flags packs as STALE / NEVER-VALIDATED / UNTRACKED / MISSING. Covers fetching each pack's tracked sources, fact-checking and retiring deprecated claims, picking up new-release best practices, and bumping lastValidated. Maintainer-only tooling for this repo — not shipped to consumers. TRIGGER when: revalidating references, grounding packs, a Salesforce release audit, or clearing validate:refs flags. DO NOT TRIGGER when: authoring/reviewing Salesforce artifacts (use the reviewing-* skills) or fetching a single doc to answer a question (the sf-docs agent)."
 ---
 
 # Re-grounding Reference Packs
@@ -25,7 +25,7 @@ Bumping a date you didn't earn silently ships stale guidance past a green gate.
 - Scheduled cadence (every `stalenessDays`, currently 180).
 
 Not for: writing/reviewing Salesforce code (use the `reviewing-*` skills), or a one-off doc
-lookup to answer a question (plain WebFetch/WebSearch).
+lookup to answer a question (the `sf-docs` agent).
 
 ## Checklist (re-runnable each release)
 

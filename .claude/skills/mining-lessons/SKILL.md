@@ -24,11 +24,11 @@ write one into a commit, a pack or this file.
 - [ ] **4. Read contradictions first.** A place where a pack says the opposite of a measurement is worth
   more than any new line, but the measurement can be the wrong side: settle it in step 5 before
   changing the pack.
-- [ ] **5. Check each survivor.** A limit, default or release-dependent claim gets a quoted doc line. A
-  contested behaviour gets a probe with a control that must succeed and one that must fail, on every
-  API version the pack covers. Add the doc page and an anchor for the claim to the pack's `sources`, so the
-  next re-grounding looks at it. Throwaway classes in a check-only validate do this without saving
-  anything to the org.
+- [ ] **5. Check each survivor.** A limit, default or release-dependent claim gets a quoted doc line.
+  A contested behaviour gets a probe with a control that must succeed and one that must fail, on every
+  API version the pack covers. Throwaway classes in a check-only validate do this without saving
+  anything to the org. For a documented claim, add its page and an anchor to the pack's `sources` in
+  the manifest, so the next re-grounding checks it.
 - [ ] **6. Land it.** One or two lines beside the related rule, in that file's voice. Prefer a reference
   pack (loaded on demand) over `rules/` (loaded every session).
 - [ ] **7. Scrub, with a control.** Run the maintainer's identity check over every changed file, for names
