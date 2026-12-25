@@ -6,7 +6,7 @@
 > buyer/catalog/pricebook context. Apply these rules *on top of* the base Flow quality rules. For the
 > Commerce data model, see the
 > [B2B/B2C Commerce Developer Guide](https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html)
-> or fetch it via WebFetch/WebSearch.
+> or fetch it with the `sf-docs` agent or WebSearch (WebFetch gets a 403).
 
 ## Entitlement and context — never bypass it
 

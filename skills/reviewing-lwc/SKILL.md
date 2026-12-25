@@ -65,7 +65,7 @@ Scan every artifact against this checklist.
 | LWC test: asserting internal state | Black-box: assert DOM and events; never add `@api` for tests |
 | LWC test: wire never emits | Append to `document.body` first; `await flushPromises()` |
 | LWC test: stale state between tests | `document.body.removeChild(element)` in `afterEach` |
-| LWC test: hand-rolled LDS mock | Derive from real UI API snapshot; use wire-service-jest-util |
+| LWC test: hand-rolled LDS mock | Derive from real UI API snapshot; emit through `sfdx-lwc-jest` |
 | LWC test: `toEqual` on DOM nodes / `clearAllMocks` with `Once` mocks | `toBe` for identity; `mockReset()` drains queued values |
 | LWC test: only 1–3 row fixtures | Add one fixture at production size |
 
