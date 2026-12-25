@@ -63,7 +63,7 @@ Scan every artifact against this checklist.
 | `System.debug` in prod | Remove; use a logging framework |
 | `@future` | Queueable + `System.Finalizer` |
 | `@future` from `@future`/Batch | Hard runtime block — chain via Queueable / Platform Event |
-| Callout from trigger context (event triggers included) | Flow async path, an external CDC / Platform Event subscriber, or a `Database.AllowsCallouts` Queueable |
+| Callout from trigger context (event triggers included) | Flow async path (record triggers only), an external CDC / Platform Event subscriber, or a `Database.AllowsCallouts` Queueable |
 | Runaway async chain | Termination condition + `MaximumQueueableStackDepth` |
 | Duplicate async jobs | `QueueableDuplicateSignature` on `AsyncOptions` |
 | Batch errors vanish | `Database.RaisesPlatformEvents` + `BatchApexErrorEvent` subscriber |
