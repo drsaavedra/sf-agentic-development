@@ -790,7 +790,8 @@
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
           "anchors": ["Priority 3", "Data Providers", "scope='global'"]
         }
-      ]
+      ],
+      "_note": "cartReload, checkoutSubmitOrder, isPreviewMode and isDesignMode are attested in forcedotcom/b2b-commerce-open-source-components, not in the guide."
     },
     "skills/generating-b2b-lwc/references/component-structure.md": {
       "basis": "expertise",
