@@ -71,10 +71,10 @@ process.exitCode = 3;`);
   assert.ok(!r.stdout.includes('NO PAGE'), r.stdout);
 });
 
-test('reports a page skipped for time as not read, never as dead', () => {
-  const r = run(`for (const u of urls) console.log('not fetched (time limit) ' + u);`);
+test('fails on one page skipped for time, as not read and never as dead', () => {
+  const r = run(`for (const u of urls) u.includes('apex-triggers.html') ? console.log('not fetched (time limit) ' + u) : page(u, all);`);
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /failed 0, pages not read [1-9]/);
+  assert.match(r.stdout, /checked [1-9]\d* anchors .*failed 0, pages not read 1$/m);
   assert.ok(!r.stdout.includes('NO PAGE'), r.stdout);
 });
 
