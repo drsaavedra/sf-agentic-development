@@ -5,8 +5,8 @@
 > Apply these rules *on top of* the base LWC quality rules. For the current API surface, see the
 > [B2B/B2C Commerce Developer Guide](https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html)
 > or fetch it via WebFetch/WebSearch — docs supplement these rules, never replace them.
-> Where a rule says *source-attested* / "across 409 bundles", the evidence base is Salesforce's two
-> public component repos: `forcedotcom/b2b-commerce-open-source-components` (372 bundles,
+> Where a rule says *source-attested* / "across 470 bundles", the evidence base is Salesforce's two
+> public component repos: `forcedotcom/b2b-commerce-open-source-components` (433 bundles,
 > authoritative) and `forcedotcom/commerce-on-lightning-components` (37 bundles, contrast); rules
 > marked *(not attested in source)* rest on official docs alone.
 
@@ -23,10 +23,9 @@
   sibling (`layoutHeaderOne`).
 - Data hierarchy (central): Experience Builder / LWR expression bindings resolved into `@api`
   properties first (optimal retrieval, SSR-capable), then client-side Storefront APIs. Custom (BFF)
-  Apex is a design smell, not a routine third option — neither repo reaches Apex anywhere across 409
-  bundles (`@salesforce/apex/*` = 0 imports), and the one indirect server reach is fully wrapped
-  behind `commerce/selfRegistrationApi`. Challenge any custom `@AuraEnabled`/BFF reach for storefront
-  data.
+  Apex is the documented third and last priority, for data that no data provider or Commerce client
+  API covers (custom objects, integration data). Neither repo imports `@salesforce/apex/*`, so
+  challenge an Apex read of cart, product, order or checkout data.
 - Expression-bound properties arrive **`undefined`** on first render and re-fire as the data tree
   fills. Treat `undefined` as "not loaded yet", never "empty" or "error" — collapsing the two flashes
   an incorrect empty state on first paint. Require a three-state guard (loading / empty / populated)
@@ -39,9 +38,9 @@
   utility across both repos and nowhere else. A storefront component reaching for `getRecord` to read
   cart/product/order data is off-pattern. *(The SOQL-cost rationale is docs-backed; the avoidance
   itself is source-proven — 0 elsewhere.)*
-- Never invoke Connect REST endpoints directly from the browser via `fetch()` / `XMLHttpRequest`
-  (both = 0 across 409 bundles) — reads and writes go through the cached `commerce/*` client APIs,
-  which add CDN and browser caching.
+- Never invoke Connect REST endpoints directly from the browser via `fetch()` / `XMLHttpRequest` (0
+  Connect calls across 470 bundles; the only `fetch` loads a static payments asset) — reads and
+  writes go through the cached `commerce/*` client APIs, which add CDN and browser caching.
 - A `*Ui` / inner presentational leaf must not declare `<targets>`/`<targetConfigs>`, hold its own
   `@wire`, or run a mutation. The container owns data access and the Experience-Builder design
   surface; the leaf is presentation-only over `@api` props. Flag a `*Ui` leaf with a builder surface,
@@ -56,9 +55,8 @@
   call (`document`, `window`, `IntersectionObserver`) behind `!import.meta.env.SSR` (or
   `globalThis.document?.` optional chaining) and tear observers down in `disconnectedCallback`. Flag
   bare DOM access in an SSR-declared component.
-- Guard every write path against Builder preview / design mode (e.g. a `_preventActionInPreview()`
-  check, or skipping spinners in design mode) so the component never mutates data on the Builder
-  canvas.
+- Guard every write path against Builder preview / design mode (`isPreviewMode` / `isDesignMode`
+  from `experience/clientApi`) so the component never mutates data on the Builder canvas.
 - Reference-code leakage (a component that looks scaffolded from a sample/reference tree): flag
   `--ref-c-*` custom-property prefixes and static theme `Map`s (the shippable form emits `--com-c-*`
   and resolves size through the dynamic theme API), and flag a malformed
@@ -72,30 +70,33 @@ Prefer these `commerce/*` and `experience/*` modules over hand-rolled Apex. Each
 real, source-attested export surface — verify a component imports these, not an invented adapter:
 
 - `commerce/actionApi` — the **page-context write path**: dispatch a typed action
-  (`dispatchAction(this, createCartItemDeleteAction(...))`) and let the page provider re-resolve every
-  sibling expression. It is not a general read API, and it is **not** imported by the
-  order/quote/subscription families (those use direct imperative calls).
+  (`dispatchAction(this, createCartItemDeleteAction(...))`) and let the page provider re-resolve
+  every sibling expression. It is not a general read API, and it is **not** imported by the
+  order-summary, quote or subscription families (those use direct imperative calls).
 - `commerce/cartApi` — cart operations (`refreshCartSummary`, `addItemToCart`) and
   `CheckoutDeliveryGroupCartItemsAdapter`. The cart surface spans **two** modules: this and
   `commerce/checkoutCartApi`. `CartStatusAdapter` is exported by **both** — same name, different
   module; check which one a component imports.
-- `commerce/checkoutCartApi` — container-less cart CRUD (`cartItemAdd`) and cart-status adapters.
-  Distinct from `commerce/checkoutApi`.
+- `commerce/checkoutCartApi` — cart CRUD (`cartItemAdd`, `cartCreate`), sharing
+  (`cartCollaboratorAdd`), cart-status adapters, `CheckoutAdapter`, and `toCommerceError`. Distinct
+  from `commerce/checkoutApi`.
 - `commerce/checkoutApi` — the in-container checkout surface: the `CheckoutComponentBase` base class
   and `postAuthorizePayment`. "Place order" is the tree-wide `dispatchFinalizeAsync()` walk across
   checkout components, not a single `checkoutApi` call.
 - `commerce/productApi` — read-only, thin adapters (1–3 bundles each). PDP data usually arrives via
   `{!Product.*}` expression binding, not these adapters.
 - `commerce/wishlistApi` — wishlist create/update/delete and item add/remove.
-- `commerce/orderApi` — only `startReOrder` is attested. Order **reads** (history, summary, items,
-  delivery groups) arrive through `{!Order.*}` expression binding, not `orderApi` — flag a component
-  that routes order reads through `orderApi`.
+- `commerce/orderApi` — `startReOrder`, guest `authorizeOrderSummaryAccess`, and read adapters
+  (`OrderAdapter`, `OrdersAdapter`, `OrderItemsAdapter`, `OrderDeliveryGroupsAdapter`). On the order
+  summary page prefer `{!Order.*}` binding; the adapters are for components outside that data
+  provider.
 - `commerce/contextApi` / `commerce/effectiveAccountApi` — real exports are `AppContextAdapter` /
   `SessionContextAdapter` (`@wire`) and the `effectiveAccount` singleton + `ManagedAccountsAdapter`.
-  There is no `getSessionContext` — use `SessionContextAdapter`.
+  For an imperative read, `getSessionContext()` and `getAppContext()` return promises.
 - `commerce/myAccountApi` — account profile and address book management.
-- `commerce/promotionApi` — scoped to `PromotionApplicableAdapter` (wired off a cart-preview payload
-  to fetch would-be promo pricing), not a general "evaluate promotions" call.
+- `commerce/promotionApi` — `getPromotionPricingCollection` (server-evaluated promotional prices for
+  several products) and `PromotionApplicableAdapter` (would-be promo pricing off a cart-preview
+  payload).
 - `commerce/activitiesApi` — record shopper activity (product view, add to cart, recommendation
   view/click); keep it wired when custom components replace standard product/recommendation UI so
   Einstein Recommendations keep working.
@@ -109,10 +110,15 @@ Cross-cutting on these APIs:
 - Writes never go through a `@wire` (adapters are read-only), and never re-fetch after a page-context
   dispatch — `actionApi` re-resolves every sibling expression; only an **out-of-context** component
   (not `{!...}`-bound) issues an explicit refresh call (`refreshCartSummary`).
-- An expression-bound component must **not** call a cart/checkout mutation API (`cartItemAdd`,
-  `commerce/cartApi`) directly from a handler — it desyncs from siblings reading the same provider
-  context; dispatch through `actionApi` instead. The one accepted direct-call exception is cart
-  **creation** (`cartCreate()`), for which no `actionApi` factory exists.
+- A component bound to a cart or checkout expression (`{!Cart.*}`, `{!Checkout.*}`) must **not**
+  call a cart mutation (`cartItemAdd`, `commerce/cartApi`) directly from a handler — it desyncs from
+  siblings reading the same provider; dispatch through `actionApi` (cart creation has
+  `createCartCreateAction`, API 67.0). A listing card bound to `{!Item}` sits outside the cart
+  provider, so a direct `cartItemAdd` is correct there.
+- Buyers can hold several carts and share them (Advanced Cart Management, Winter '27). Where the
+  store enables it (`CartConfigurationContextAdapter`, API 68.0), flag a `commerce/checkoutCartApi`
+  call or `CheckoutAdapter` wire that omits `cartId`, since it falls back to the current cart, and a
+  cart editor that ignores `collaborationLockDetail` or `currentUserAccessLevel`.
 - Never surface raw server error codes/text — map error code → a pre-imported label with an explicit
   default (the repos use per-component code maps and shared normalizers). Note `commerceErrors` is a
   static `{code, message}` registry, **not** a runtime normalizer — do not accept it as normalization
@@ -139,15 +145,15 @@ Cross-cutting on these APIs:
 
 ## Checkout components
 
-- Checkout leaves receive cart/checkout data through the `{!Checkout.Details}` **expression binding**;
-  the one real cart adapter in this area is `CheckoutDeliveryGroupCartItemsAdapter` from
-  `commerce/cartApi`. Do not wire ad-hoc cart-summary, cart-items, or checkout-information adapters to
-  read cart/checkout state — those adapter names are not real API surface; bind the expression
-  instead.
-- A custom child checkout component must **extend `CheckoutComponentBase`** from `commerce/checkoutApi`
-  (used by ~12 checkout bundles) so the checkout engine runs its form validation and aspect
-  propagation. A component that does not extend it will not interoperate — there is no validation
-  mixin to implement in its place.
+- Checkout leaves receive cart/checkout data through the `{!Checkout.Details}` **expression
+  binding**. `CartSummaryAdapter`, `CartItemsAdapter` (`commerce/cartApi`) and
+  `CheckoutInformationAdapter` (`commerce/checkoutApi`) are real, but a leaf inside the checkout
+  data provider should bind the expression; wire them only where no provider covers the component.
+- A custom child checkout component must extend **`useCheckoutComponent(LightningElement)`** (the
+  documented mixin) or `CheckoutComponentBase` (the base class Salesforce's own bundles use), both
+  from `commerce/checkoutApi`, so the checkout engine runs its validation stages and aspect
+  propagation. It must implement `stageAction()`; a component that extends neither will not
+  interoperate.
 - Change a delivery method (and other checkout mutations) with the two-phase
   **`await this.dispatchUpdateAsync({...}); this.dispatchCommit();`** chain. Commit must never race the
   update — `dispatchCommit()` issued without first awaiting `dispatchUpdateAsync()` is a defect.
@@ -168,6 +174,10 @@ Cross-cutting on these APIs:
 - Never hold payment-card values as component state — delegate to the opaque gateway element; only
   `paymentToken` / `billingDetails` cross back through its event contract. Flag a checkout leaf that
   reads or stores card fields.
+- With streamlined place order (the default for B2B LWR stores created in Summer '25 or later), a
+  PostAuth request (`postAuthorizePayment`) from a custom payment integration returns 200 without
+  calling the gateway. Flag a custom payment component that treats that response as an
+  authorization.
 - Keep delivery-method names label-driven; don't branch on literal `Standard` / `Dropship` /
   `Click & Collect` text (`Dropship`, `Click & Collect` = 0 hits across both repos — behavior derives
   from data flags, not display strings).
@@ -203,9 +213,9 @@ Cross-cutting on these APIs:
 
 - Annotate any storefront Apex you call as cacheable and keep custom Apex calls low per interaction;
   avoid n+1, aggregate retrieval higher in the tree, and never fetch the same data twice. *(Not
-  attested in source; docs-backed — with 0 Apex across 409 bundles, "cacheable Apex" and "under three
-  Apex calls per interaction" are unobservable here; the repos sidestep it by not calling Apex. The
-  container-fetches-once / `*Ui`-receives-props split is loosely consistent.)*
+  attested in source; docs-backed — with 0 Apex across 470 bundles, "cacheable Apex" and "under
+  three Apex calls per interaction" are unobservable here; the repos sidestep it by not calling
+  Apex. The container-fetches-once / `*Ui`-receives-props split is loosely consistent.)*
 - Serve images through platform image optimization: resolve the URL with
   `experience/resourceResolver.resolve()` first (a required precursor), then build the source map with
   `experience/picture.createImageDataMap()`. Match image byte size to on-screen area; prefer CMS

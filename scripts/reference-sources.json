@@ -327,11 +327,39 @@
     },
     "skills/reviewing-apex/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html",
-          "anchors": ["ConnectApi", "CartExtension", "CommerceEntitlementPolicy", "WebStore", "effectiveAccountId", "cacheable"]
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/available-extensions.html",
+          "anchors": ["Commerce_Domain_Promotions_CartCalculator", "CheckoutPlaceOrder"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/extensions.html",
+          "anchors": ["payments can't be customized with an extension"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/extension-provider-examples.html",
+          "anchors": ["DML"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["scope='global'", "Priority 3"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-dev-data-model.html",
+          "anchors": ["CommerceEntitlementPolicy", "BuyerGroupMember", "WebStore"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
+          "anchors": ["PostAuth"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-webcart.html",
+          "anchors": ["IsSecondary", "CollaborationStatus"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_sharecart.htm&release=264&type=5",
+          "anchors": ["October 20, 2026"]
         }
       ]
     },
@@ -469,11 +497,23 @@
     },
     "skills/reviewing-flow/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html",
-          "anchors": ["WebCart", "CartDeliveryGroup", "CommerceEntitlementPolicy", "effective account", "pricebook"]
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-dev-data-model.html",
+          "anchors": ["CommerceEntitlementPolicy", "BuyerGroupMember"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-data-model-cart.html",
+          "anchors": ["CartDeliveryGroup", "CartCheckoutSession"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
+          "anchors": ["PendingClosed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-webcart.html",
+          "anchors": ["IsSecondary", "CollaborationStatus"]
         }
       ]
     },
@@ -661,36 +701,60 @@
     },
     "skills/reviewing-lwc/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-07-03",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-display-lwc-apis.html",
-          "anchors": ["commerce/cartApi", "commerce/checkoutApi", "commerce/productApi", "commerce/actionApi", "Storefront APIs"]
+          "anchors": ["commerce/cartApi", "commerce/checkoutApi", "commerce/productApi", "commerce/actionApi", "Storefront APIs", "createCartCreateAction", "CartConfigurationContextAdapter"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["CheckoutComponentBase", "dispatchUpdateAsync", "dispatchCommit", "expression binding"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["Priority 3", "Data Providers"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
+          "anchors": ["PostAuth"]
         }
       ]
     },
     "skills/generating-b2b-lwc/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-07-03",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-display-lwc-apis.html",
-          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi", "CheckoutComponentBase", "dispatchUpdateAsync", "expression binding"]
+          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["Priority 3", "Data Providers"]
         }
       ],
       "_note": "Quick Reference summary of the generating-b2b-lwc packs; grounded against the Display LWC APIs guide (the storefront module + expression-binding surface). Its expertise-basis references (component-structure, events-state-errors, accessibility-and-styling) are grounded in the repo's B2B Commerce research and tracked separately below."
     },
     "skills/generating-b2b-lwc/references/data-access.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-07-03",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-display-lwc-apis.html",
-          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi", "CheckoutComponentBase", "dispatchUpdateAsync", "expression binding"]
+          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi", "commerce/cartImportApi", "commerce/buyerApi", "createCartCreateAction"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["Priority 3", "Data Providers"]
         }
       ]
     },

@@ -24,13 +24,23 @@
 - For add-to-cart, quick order, order-again, and CSV upload Apex, use `ConnectApi.CartItemInput`,
   `ConnectApi.BatchInput`, and the existing cart utility methods. Return per-line success/failure
   results, not just one aggregate status.
-- `CartExtension` calculators are extension points only (shipping, pricing, tax, inventory, validation)
-  — never call calculator classes directly from LWCs. Existing calculators may require `without
-  sharing` because Salesforce invokes them as extension points; do not change their sharing model
-  without testing the calculator in checkout.
-- Payments: server-side custom gateways implement the payment gateway adapter extension point
-  (alongside the calculator extension points). Custom payment **components** use the
-  `commerce/checkoutApi` payment functions on the LWC side.
+- A buyer can hold several open carts (`WebCart.IsSecondary`), and a cart can be shared and locked
+  by another buyer (`CollaborationStatus`, `CollaborationLockedById`, API 68.0). Flag a query that
+  takes "the" active cart by account or owner without filtering `IsSecondary`; pass the cart ID
+  instead.
+- `CartExtension` calculators are extension points only (pricing, promotions, inventory, shipping,
+  tax; cart validation at place order is `CartExtension.CheckoutPlaceOrder.validate`) — never call
+  calculator classes directly from LWCs. Do not change an existing calculator's sharing model
+  without testing it in checkout.
+- In a `ConnectApi.BaseEndpointExtension` provider, flag any DML in a before or after hook, and any
+  callout in an after hook other than `afterGet`: both fail the operation.
+- Payments: server-side custom gateways implement the `commercepayments.PaymentGatewayAdapter`
+  interface. Payments cannot be customized with a Commerce extension. Custom payment **components**
+  use the `commerce/checkoutApi` payment functions on the LWC side.
+- With streamlined place order (the default for B2B LWR stores created in Summer '25 or later), a
+  PostAuth request from a custom payment integration returns 200 and does nothing. Flag a custom
+  gateway that depends on PostAuth there; the sequence is Prepare Order, Prepare Payment, Submit
+  Order.
 
 ## Caching and the Apex call budget
 

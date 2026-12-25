@@ -421,7 +421,8 @@ Short-circuit builder-canvas behavior through `experience/clientApi`'s `isDesign
   mode, and a quote accept-and-buy button is always shown/enabled in design mode so the merchant can
   see it laid out.
 - **Guard every mutation** — a write path must call a preview guard *first* so a preview render can
-  never write data. Every profile mutation calls `_preventActionInPreview()` before touching data:
+  never write data. The profile component wraps `isPreviewMode` in its own private `_preventActionInPreview()` method
+  (write one, it is not an export) and calls it before touching data:
 
 ```js
 async handleSave() {
@@ -478,7 +479,7 @@ DOM-derived id.
 - **Never stamp `bubbles`/`composed` on every event blindly** — set them per event by how far the
   signal must travel.
 - **Never mutate during Builder preview / design mode** — guard the write path first
-  (`_preventActionInPreview()` / `isDesignMode`).
+  (`isPreviewMode` / `isDesignMode`).
 - **Never do bare DOM/browser work in an SSR-capable component** — gate it behind
   `!import.meta.env.SSR` and tear observers down in `disconnectedCallback`.
 - **Never render an unauthenticated shopper a disabled feature** where the pattern is to redirect —

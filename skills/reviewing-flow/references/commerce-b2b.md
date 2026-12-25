@@ -29,6 +29,9 @@
   (`WebCart`, `CartItem`, `CartDeliveryGroup`, `CartCheckoutSession`, `PaymentGroup`, `PaymentMethod`),
   orders (`Order`, `OrderItem`, `OrderSummary`, `OrderItemSummary`, `OrderDeliveryGroupSummary`), and
   addresses (`ContactPointAddress`).
+- A buyer can hold several open carts (`WebCart.IsSecondary`), and carts can be shared
+  (`CollaborationStatus`, API 68.0). Flag a Get Records that expects one active `WebCart` per
+  account or owner.
 - Project-specific Commerce data often extends these objects. Verify the actual field API names
   (`StockKeepingUnit`, `ProductCode`, part-number/OEM, price, stock-location, shipping fields, etc.)
   against the org before referencing them in a Get/Update — use the configured field, not an assumed
@@ -41,6 +44,10 @@
   prefer them over a record-triggered flow that writes those fields directly, which can collide with
   checkout calculations (Version Mismatch / Checkout Conflict). Use a flow only for custom address or
   delivery logic the checkout path does not support.
+- With streamlined place order (the default for B2B LWR stores created in Summer '25 or later),
+  submit leaves the cart at `PendingClosed` and the `Order` and `OrderSummary` are created later,
+  asynchronously. Flag a flow that fires on the cart leaving checkout and expects an order to exist;
+  trigger on the order record instead.
 - Keep delivery method names configurable/label-driven; don't hard-code `Standard`, `Dropship`, or
   `Click & Collect` in flow decisions unless the project standard requires those exact values. Source
   guest/warehouse/region/delivery settings from custom metadata or the project setting source, not
