@@ -206,7 +206,7 @@ traps to hold throughout:
 | `commerce/actionApi` | The imperative **page-context mutation** surface — `dispatchAction`, `dispatchActionAsync`, and a family of `create<X>Action` factories (`createCartItemAddAction`, `createCartItemDeleteAction`, `createProductQuantityUpdateAction`, `createWishlistItemAddAction`, `createCartEditAction`, …). | **Not** imported in the order-summary, quote, or subscription families — those use direct imperative calls. |
 | `commerce/dataEventApi` | Decoupled analytics/telemetry — `dispatchDataEvent` + `create<X>DataEvent` factories, search-correlation helpers. | Fired **alongside**, never instead of, a read or mutation. Never a data-fetch path. |
 | `commerce/checkoutCartApi` | Container-less cart/checkout — adapters `CartStatusAdapter`, `CartContentsAdapter`, `CartAdapter`, `CheckoutAdapter`; imperative `cartItemAdd`/`cartItemsAdd`, `cartItemUpdate`, `cartItemDelete`, `cartCreate`, `cartDelete`, `getCarts`, `cartStatusUpdate`, `checkoutLoadAsyncPoll`, `checkoutUpdate`, `checkoutReload`, `checkoutPlaceOrder`, `toCommerceError`. | `cartCreate()` outside a provider; inside one, dispatch `createCartCreateAction` (API 67.0). Buyers can hold several carts: pass `cartId`, or the call uses the current cart. |
-| `commerce/checkoutApi` | In-container checkout-engine module — `useCheckoutComponent` (the documented mixin) and `CheckoutComponentBase`, `CheckoutContainerBase`, `CheckoutError`, `CheckoutStage`, `CheckoutStatus`, `checkoutStatusIsReady`, `applyProcessShippingResult`, `postAuthorizePayment`, `isSameAvailableDeliveryMethods`. | Distinct from `checkoutCartApi` (trap 1). Base classes a leaf extends inside the engine tree. |
+| `commerce/checkoutApi` | In-container checkout-engine module — `useCheckoutComponent` (the documented mixin) and `CheckoutComponentBase`, `CheckoutContainerBase`, `CheckoutError`, `CheckoutStage`, `CheckoutStatus`, `checkoutStatusIsReady`, `applyProcessShippingResult`, `postAuthorizePayment`, `isSameAvailableDeliveryMethods`. | Distinct from `checkoutCartApi` (trap 1). Base classes a leaf extends inside the engine tree. `postAuthorizePayment` returns 200 and does nothing under streamlined place order (the default for B2B LWR stores created in Summer '25 or later), so never read that 200 as an authorization. |
 | `commerce/productApi` | **Read-only** product-data adapters — `ProductAdapter`, `ProductPricingAdapter`, `ProductInventoryLevelsAdapter`, `ProductChildrenAdapter`, `ProductRecommendationsAdapter`, `ProductTaxAdapter`, `ProductSearchAdapter`, `ProductSearchSuggestionAdapter`, `ProductPricingCollectionAdapter`, `ProductCategoryPathAdapter`. | Spread thin — each adapter serves only one to three bundles. PDP data usually arrives via `{!Product.*}` binding instead. |
 | `commerce/cartApi` | A second, distinct cart module — `CartStatusAdapter` (a different export from the `checkoutCartApi` one — trap 2), `addItemToCart`, `refreshCartSummary`, `CheckoutDeliveryGroupCartItemsAdapter`. | `refreshCartSummary()` is the explicit cart-refresh call after an out-of-context mutation. |
 | `commerce/cartImportApi` | CSV cart import (API 68.0) — `uploadContentVersion`, `fetchMapperConfig`, `startImportJob`, `fetchImportJobResults`, `cancelImportJob`. | Asynchronous; results come back as row-level errors. |
@@ -296,6 +296,11 @@ set-or-clear error* chain:
 await this.dispatchUpdateAsync({ ... });
 this.dispatchCommit();
 ```
+
+A leaf that holds input also implements **`stageAction(checkoutStage)`**, returning a promise of
+`true` or `false`. The engine calls it on each stage at place order, and `false` stops the order;
+without it, an empty required field does not block anything. Compare stages by equality only, since
+they are unordered.
 
 Errors are raised and cleared per-field through `dispatchUpdateErrorAsync({ groupId, type?, exception? })`,
 scoped by a `groupId` (`DbbPayment`, `DbbDeliveryMethod`, …). Free-text fields **debounce the commit**

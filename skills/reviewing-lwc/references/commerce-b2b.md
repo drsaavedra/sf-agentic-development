@@ -152,8 +152,9 @@ Cross-cutting on these APIs:
 - A custom child checkout component must extend **`useCheckoutComponent(LightningElement)`** (the
   documented mixin) or `CheckoutComponentBase` (the base class Salesforce's own bundles use), both
   from `commerce/checkoutApi`, so the checkout engine runs its validation stages and aspect
-  propagation. It must implement `stageAction()`; a component that extends neither will not
-  interoperate.
+  propagation. A component that extends neither will not interoperate. `stageAction()` is optional,
+  but flag a component that holds input and does not implement it: place order will not wait for its
+  validation.
 - Change a delivery method (and other checkout mutations) with the two-phase
   **`await this.dispatchUpdateAsync({...}); this.dispatchCommit();`** chain. Commit must never race the
   update — `dispatchCommit()` issued without first awaiting `dispatchUpdateAsync()` is a defect.
