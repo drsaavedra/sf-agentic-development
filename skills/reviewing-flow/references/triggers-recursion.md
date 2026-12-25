@@ -26,7 +26,7 @@
 - Otherwise, use entry conditions that evaluate false on the re-triggered invocation: `ISCHANGED()` / `$Record` vs `$Record__Prior` comparisons on the gating fields (the field was already set to the target value).
 - Structure the flow so the field it writes is not included in its own trigger condition.
 - When declarative entry conditions are insufficient, route the update through an Apex invocable action that applies an Apex-level recursion guard (`Set<Id>` of processed records).
-- Put the change check in the flow's entry conditions, not on the path: Is Changed works on neither asynchronous nor scheduled paths. A flow with a scheduled path cannot use `$Record__Prior` in its entry formula either, so there use the Is Changed operator or "Only when a record is updated to meet the condition requirements". An async path whose save starts the same path again fails with `SELF_RESCHEDULING_ASYNC_PATH` (`MAX_DEPTH_IN_FLOW_EXECUTION` before Winter '27).
+- Put the change check in the flow's entry conditions, not on the path: Is Changed works on neither asynchronous nor scheduled paths. A flow with a scheduled path cannot use `$Record__Prior` in its entry formula either, so there use "Only when a record is updated to meet the condition requirements". Do not gate it on Is Changed: the criteria are evaluated again on every update, so the next unrelated edit makes them false and cancels the pending path. An async path whose save starts the same path again fails with `SELF_RESCHEDULING_ASYNC_PATH` (`MAX_DEPTH_IN_FLOW_EXECUTION` before Winter '27).
 
 ## Mixed automation on the same object
 
