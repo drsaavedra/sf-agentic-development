@@ -18,6 +18,11 @@ if (!fs.existsSync(fetcher)) {
 
 const { references } = JSON.parse(fs.readFileSync(path.join(root, 'scripts', 'reference-sources.json'), 'utf8'));
 const prefixes = process.argv.slice(2);
+const unmatched = prefixes.filter((p) => !Object.keys(references).some((k) => k.startsWith(p)));
+if (unmatched.length) {
+  console.error(`No pack starts with: ${unmatched.join(', ')}`);
+  process.exit(2);
+}
 const pages = new Map(); // url -> Map(anchor -> packs that rely on it)
 for (const [pack, entry] of Object.entries(references)) {
   if (prefixes.length && !prefixes.some((p) => pack.startsWith(p))) continue;
@@ -50,6 +55,7 @@ const fetchAll = (list) => {
       encoding: 'utf8',
       maxBuffer: 1e8,
       stdio: ['ignore', 'pipe', 'inherit'],
+      env: { ...process.env, SF_DOCS_CACHE_HOURS: '24' }, // the second pass reads what the first one cached
       timeout: 600_000, // the budget only stops new pages, so a hung one needs its own limit
     });
     const out = (run.stdout || '').match(/^fetched .*, out (.+)$/m);
@@ -62,7 +68,8 @@ const fetchAll = (list) => {
     for (const m of run.stdout.matchAll(/^200 \d+ (\S+).* -> (\S+)$/gm)) files.set(bare(m[1]), path.resolve(out[1], m[2]));
     for (const m of run.stdout.matchAll(/^not fetched \([^)]*\) (\S+)$/gm)) skipped.add(bare(m[1]));
     for (const m of run.stdout.matchAll(/^0 \d+ (\S+) .*error:/gm)) skipped.add(bare(m[1])); // network error, not a dead page
-    for (const m of run.stdout.matchAll(/^200 \d+ (\S+) .*\[redirected (\S+)\]/gm)) moved.set(bare(m[1]), m[2]);
+    for (const m of run.stdout.matchAll(/^(?:429|5\d\d) \d+ (\S+)/gm)) skipped.add(bare(m[1])); // throttled or down
+    for (const m of run.stdout.matchAll(/^200 \d+ (\S+) .*\[redirected (\S+)\].* -> /gm)) moved.set(bare(m[1]), m[2]);
   }
 };
 fetchAll(urls);

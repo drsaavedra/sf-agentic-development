@@ -36,7 +36,7 @@ Create a todo per step.
   its tracked `sources`. That list is your queue. Green with no flags → stop, unless a
   Salesforce release shipped since the oldest `lastValidated`: then every `salesforce-docs` pack is the
   queue, because the audit knows only age.
-- [ ] **2. For each flagged `salesforce-docs` pack, fetch its sources.** Read the entry's
+- [ ] **2. For each `salesforce-docs` pack in the queue, fetch its sources.** Read the entry's
   `sources[].url` + `anchors` in `scripts/reference-sources.json`, then retrieve each — routing per
   the table below. **`expertise` packs are skipped by the gate; never bump them on a doc cadence.**
 - [ ] **3. Fact-check every claim in the pack against the live doc.** For each claim, exactly one

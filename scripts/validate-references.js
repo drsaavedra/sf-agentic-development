@@ -187,7 +187,7 @@ function main() {
     );
     process.exit(1);
   }
-  if (!warnings.length) console.log('\nAll tracked reference packs are current.');
+  if (!warnings.length) console.log('\nNo tracked pack is past its age limit. After a Salesforce release, re-check them all anyway.');
 }
 
 if (require.main === module) main();

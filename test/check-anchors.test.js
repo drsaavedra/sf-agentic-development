@@ -116,8 +116,12 @@ test('names the new address of a page that moved', () => {
   assert.match(r.stdout, /MOVED, update the manifest: \S+ -> https:\/\/example\.com\/new/);
 });
 
-test('ignores case, curly quotes and code marks when it compares', () => {
-  const r = run(`for (const u of urls) page(u, all.toUpperCase().replaceAll("'", '\u2019').replaceAll('ADDERROR', 'add\\\\Error'));`);
+test('ignores case, curly quotes, no-break spaces and code marks when it compares', () => {
+  const p = 'skills/sf-plan/references/automation-decision.md';
+  const text = anchorsOf(p).join(' | ');
+  assert.ok(text.includes("'"), 'this pack must track an anchor with an apostrophe');
+  const shown = text.toUpperCase().replaceAll("'", '\u2019').replaceAll(' ', '\u00a0').replaceAll('QUEUEABLE', '`QUEUEABLE`');
+  const r = run(`for (const u of urls) page(u, ${JSON.stringify(shown)});`, [p]);
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
@@ -125,9 +129,28 @@ test('stops with exit 2 when the fetcher crashes or is missing', () => {
   const crashed = run(`throw new Error('boom');`);
   assert.equal(crashed.status, 2);
   const env = { ...process.env, SF_DOCS_FETCH: path.join(os.tmpdir(), 'no-such-fetcher.mjs') };
-  assert.equal(spawnSync(process.execPath, [checker, pack], { encoding: 'utf8', env }).status, 2);
+  const missing = spawnSync(process.execPath, [checker, pack], { encoding: 'utf8', env });
+  assert.equal(missing.status, 2);
+  assert.match(missing.stderr, /No fetcher at .*Set SF_DOCS_FETCH/);
 });
 
-test('a prefix that matches no pack fails instead of passing on nothing', () => {
-  assert.equal(run(`for (const u of urls) page(u, all);`, ['skills/no-such-pack']).status, 1);
+test('a misspelled pack stops the run, even beside a good one', () => {
+  const r = run(`for (const u of urls) page(u, all);`, [pack, 'skills/no-such-pack']);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /No pack starts with: skills\/no-such-pack/);
+});
+
+test('reports a throttled or failing site as not read', () => {
+  const r = run(`urls.forEach((u, i) => console.log((i % 2 ? '429' : '503') + ' 20 ' + u));`);
+  assert.ok(r.stdout.includes('NOT READ') && !r.stdout.includes('NO PAGE'), r.stdout);
+});
+
+test('a redirect the fetcher refused is dead, not moved', () => {
+  const r = run(`for (const u of urls) console.log('200 99 ' + u + ' [redirected https://example.com/] not saved: landed on another page');`);
+  assert.equal(r.status, 1);
+  assert.ok(r.stdout.includes('NO PAGE') && !r.stdout.includes('MOVED'), r.stdout);
+});
+
+test('a pack with no docs source checks nothing, so it does not pass', () => {
+  assert.equal(run(`for (const u of urls) page(u, all);`, ['skills/sf-research/SKILL.md']).status, 1);
 });
