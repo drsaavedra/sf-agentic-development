@@ -22,11 +22,12 @@ write one into a commit, a pack or this file.
 - [ ] **3. Mine with one read-only agent per source group.** Give each the bar below and the report
   shape. Agents propose; the main session edits.
 - [ ] **4. Read contradictions first.** A place where a pack says the opposite of a measurement is worth
-  more than any new line, and is wrong half the time in the other direction: settle it in step 5
-  before changing the pack.
+  more than any new line, but the measurement can be the wrong side: settle it in step 5 before
+  changing the pack.
 - [ ] **5. Check each survivor.** A limit, default or release-dependent claim gets a quoted doc line. A
   contested behaviour gets a probe with a control that must succeed and one that must fail, on every
-  API version the pack covers. Throwaway classes in a check-only validate do this without saving
+  API version the pack covers. Add the doc page and an anchor for the claim to the pack's `sources`, so the
+  next re-grounding looks at it. Throwaway classes in a check-only validate do this without saving
   anything to the org.
 - [ ] **6. Land it.** One or two lines beside the related rule, in that file's voice. Prefer a reference
   pack (loaded on demand) over `rules/` (loaded every session).
@@ -34,7 +35,8 @@ write one into a commit, a pack or this file.
   and for client terms, and once over a planted name, which it must catch. No list on this machine
   means the check did not run: stop and say so.
 - [ ] **8. Move the date and verify.** Set `lessonsMinedThrough` to the last day every source was
-  covered to. Entries a script filter left unread are named in the PR, with the count. `npm run validate:refs` and `npm test` must pass. Open a PR.
+  covered to. If a filter left entries inside that window unread, the next run will not see them, so
+  either read them now or list the count and the filter in the PR. `npm run validate:refs` and `npm test` must pass. Open a PR.
 
 ## The bar
 
@@ -68,5 +70,5 @@ It ends with what was cut and why, and the denominators: lines read, candidates,
 |---|---|
 | Rewriting a pack from one sample | A measured "contradiction" of the system-mode sharing rule did not reproduce: twelve writes were refused as the pack said. Probe first. |
 | Loosening `rules/safety.md` because a lesson says it over-asks | It widens what an agent may do without asking. Report it; the maintainer decides. |
-| Moving the date after reading some of the sources | The unread days are never looked at again. |
+| Moving the date past a source nobody opened | The next run starts after it, so those days are never looked at. |
 | Copying a lesson with its ticket key, org alias or class name | The repo is public, and GitHub keeps a force-pushed commit reachable. |
