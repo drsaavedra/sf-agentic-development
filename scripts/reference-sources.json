@@ -148,6 +148,10 @@
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/lightning.pdf",
           "anchors": ["no longer offer an advantage", "only one continuation in progress", "three callouts"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-trigger-config.html",
+          "anchors": ["Automated Process system user"]
         }
       ]
     },
@@ -460,6 +464,10 @@
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit_transaction.htm&type=5",
           "anchors": ["per-transaction", "SOQL queries", "DML statements"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_data_get.htm&type=5",
+          "anchors": ["Only the first record"]
         }
       ]
     },
@@ -715,7 +723,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
-          "anchors": ["Priority 3", "Data Providers"]
+          "anchors": ["Priority 3", "Data Providers", "scope='global'"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
@@ -733,7 +741,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
@@ -752,11 +760,11 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction", "CHECK_VALIDITY_UPDATE", "REPORT_VALIDITY_SAVE"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
-          "anchors": ["Priority 3", "Data Providers"]
+          "anchors": ["Priority 3", "Data Providers", "scope='global'"]
         }
       ]
     },
