@@ -51,18 +51,27 @@ Create a todo per step.
   entry always move together.
 - [ ] **6. Bump `lastValidated`** to today (`YYYY-MM-DD`) on every `salesforce-docs` entry you
   actually fetched and fact-checked this run — and only those.
-- [ ] **7. Verify clean.** `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
-  manifest shape + classifier still green. Both must pass before you commit.
+- [ ] **7. Verify clean.** `SF_DOCS_FETCH=<fetch-docs.mjs> node
+  .claude/skills/regrounding-references/check-anchors.mjs` → `failed 0` (every URL loads and every
+  anchor is on its page; it lists the PDFs, which you check by hand). `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
+  manifest shape + classifier still green. All three must pass before you commit.
 
 ## Where to fetch each source
 
-Fetch with WebFetch/WebSearch; route by URL shape:
+Use the [`sf-docs` agent](https://github.com/drsaavedra/sf-docs-agent) or its `fetch-docs.mjs` script,
+which reads every site below (`--terms` to locate, `--api <version>` for a release, `--quote` to copy a
+line). It cannot read a pack file, so an agent that compares a pack with the docs runs the script itself.
+Without it, route by URL shape:
 
 | Source URL | How to fetch |
 |---|---|
 | `developer.salesforce.com/docs/…` (any path — `platform/…` and `atlas.en-us.*` both answer 403 to WebFetch) | The guide's PDF at `https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/<guide>.pdf` (e.g. `api_meta`, `api_ui`, `lightning`, `platform_events`, `salesforce_apex_developer_guide`), converted to text and grepped for the anchors; WebSearch for the LWC guide, which is not mirrored |
 | `help.salesforce.com/s/articleView…` | WebFetch; if it returns a shell, WebSearch the article title for the indexed body |
 | `lightningdesignsystem.com/…` | WebFetch |
+
+**Release notes need `&release=<n>` in the URL.** Without it Help serves the newest edition, which can be the
+next release's preview. Winter '27 is 264 and each release adds 2. Read the page's own title before you
+quote it, because a few pages serve the preview text whatever the parameter says.
 
 ## Manifest entry reference (`scripts/reference-sources.json`)
 
@@ -97,7 +106,8 @@ Gate outcomes you're clearing: `UNTRACKED` (no entry), `NEVER VALIDATED` (null d
 | Mistake | Why it's wrong |
 |---|---|
 | Bumping `lastValidated` without fetching | The gate trusts the date — this ships stale guidance past a green check. The whole point of the run defeated. |
-| Direct-fetching any `developer.salesforce.com/docs` page | It answers 403. Use the PDF mirror, or WebSearch for the unmirrored LWC guide. |
+| WebFetch on any `developer.salesforce.com/docs` page | It answers 403. Use the `sf-docs` script, else the PDF mirror. |
+| Quoting a release note with no `release` parameter | It can be the next release's preview, so the pack ships a change orgs do not have. |
 | Softening a retired feature to "legacy" instead of deleting | Step 3 says cut deprecated claims. Stale guidance kept as prose still misleads. |
 | Deleting a `.md` but leaving its manifest entry (or vice-versa) | Trips `MISSING FILE` / `UNTRACKED`. File and entry move together. |
 | Bumping an `expertise` entry on the doc cadence | Expertise packs have no doc source and are skipped by the gate — there's nothing to reground. |
