@@ -13,8 +13,9 @@ A storefront LWC gets cart, product, search, order and checkout data — reads a
 import `@salesforce/apex/*` for any of it.**
 
 Apex is for data that no data provider or Commerce client API covers: custom objects and integration
-data. Then make fewer than three calls, and annotate the read `@AuraEnabled(cacheable=true,
-scope='global')`, or `cacheable=true` alone when it runs in the user's context.
+data. Then make fewer than three calls, and annotate the read `@AuraEnabled(cacheable=true)`. Add
+`scope='global'` only when the result is identical for every visitor: it is cached on the CDN and
+shared, so account-, sharing- or FLS-filtered data would reach other buyers.
 
 ## The data-access ladder — climb in order, stop at the first rung that fits
 

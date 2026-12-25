@@ -44,9 +44,10 @@
 
 ## Caching and the Apex call budget
 
-- Annotate storefront Apex reads with `@AuraEnabled(cacheable=true, scope='global')` to enable CDN and
-  browser caching where the response is CDN-safe; use `cacheable=true` alone when CDN caching is
-  inappropriate. Tailor custom (BFF) Apex to the specific pages that use it.
+- Annotate storefront Apex reads with `@AuraEnabled(cacheable=true)`. Add `scope='global'`, which
+  caches on the CDN for everyone, only when the result is identical for every visitor. Flag it on
+  any account-, sharing- or FLS-filtered read: one buyer's data would reach another. Tailor custom
+  (BFF) Apex to the specific pages that use it.
 - Limit custom Apex calls to fewer than three per interaction; aggregate or batch related data into a
   single call rather than multiple requests. Prefer Platform Cache over direct database access and
   minimize SOQL by batching.
