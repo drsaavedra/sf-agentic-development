@@ -25,10 +25,10 @@ Authoring rules (always apply):
   since validate enforces 75% coverage per payload class, and keep `RunLocalTests` for the end of
   the build. Pass whole classes to `--tests` (`Class.method` runs nothing), and put every changed
   class and test in the payload, since one you leave out runs the org's old copy. Before calling a
-  validate red, read every failure and the per-class coverage with `sf project deploy report
-  --job-id <id> --json`: the validate's own output names only the first failing test. A delta
-  validate can recompile dependents, so an org behind your branch fails on code outside your
-  payload.
+  validate red, read every failure and the per-class coverage. The failed validate's JSON lists the
+  failures without coverage or stack traces; `sf project deploy report --job-id <id> --json` has
+  both. A delta validate can recompile dependents, so an org behind your branch fails on code
+  outside your payload.
 - `[knowledge-cutoff-guard]` **Knowledge-cutoff guard** — Salesforce ships three releases a year. If
   the work touches a platform feature, API version behavior, or limit that may post-date training —
   or you are not certain of the current syntax — fetch the official docs before authoring.
@@ -59,10 +59,9 @@ Authoring rules (always apply):
   your branch. Before reasoning from org behaviour, read the component back through the Tooling API
   (`ApexClass.Body`, `LightningComponentResource.Source`) and match a string only your version
   holds. Hard-reload an open Lightning tab after a deploy; it runs its cached bundle. If it still
-  shows the old component, check a private window before calling the change missing. A new checkout
-  or login reports every org component as a `SourceConflictError`: diff the org's copy against your
-  base branch, ignoring the final newline, and pass `--ignore-conflicts` only when nothing there is
-  someone else's.
+  shows the old component, check a private window before calling the change missing. On a new
+  checkout or login a `SourceConflictError` can be false: diff the org's copy against your base
+  branch, and pass `--ignore-conflicts` only when nothing there is someone else's.
 - `[prove-each-test-can-fail]` **Prove each test can fail** — a red counts only when the failing
   line is the behavioural assertion, not setup or a control. Once green, revert the code each
   guard covers, confirm its test goes red, and restore; do it per guard, not per suite. A test

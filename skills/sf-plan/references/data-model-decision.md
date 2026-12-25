@@ -12,9 +12,9 @@
   standard one would distort its semantics, reporting, or sharing.
 - Don't duplicate a standard object's purpose, and prefer **picklists + record types** over spawning
   new objects for "type" variations.
-- **Decimal places limit display, not storage.** A Number(12,0) field stores 5.5 from the UI and
-  Apex and shows 6. If the requirement is whole numbers only, round in a before-save flow or reject
-  with a validation rule.
+- **Decimal places limit display, not storage.** A Number(12,0) field was measured storing 5.5 from
+  Apex and showing 6, although Help describes the value as rounded. If the requirement is whole
+  numbers only, round in a before-save flow or reject with a validation rule.
 
 ## Relationships
 
