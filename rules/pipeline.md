@@ -16,7 +16,8 @@
 > its fixes. Then record the story's hashes, fix commits included (the `Commit` cells in
 > `docs/CONTEXT.md` and the contract's Build log), in one bookkeeping commit; never amend to fit
 > them in. Tick an acceptance box only on evidence. A story with an open box is not finished: report
-> the box and what it needs, such as an install or a person. If the session must end mid-story, make that commit first for what it has built.
+> the box and what it needs, such as an install or a person. If the session must end mid-story, make
+> the bookkeeping commit first for what it has built.
 > In task-folder mode, the workflow that owns the folder records hashes (the goal's STEPS lines and
 > `built.md`) and moves goal status; follow its build command. With no such command, the session
 > ticks each STEPS line with its hash, appends one `built.md` line per item (`>>`, never a

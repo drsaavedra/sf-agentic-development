@@ -215,10 +215,10 @@ Proceed to the phases only once every needed research doc is present.
      field") cites the grep or query that proves it — a premise carried in from the request is not
      evidence,
    - every outside fact the design rests on (a platform limit, another system's response, another
-     repo's contract, a package or org setting) cites the research doc or decision-pack line that proves it;
-     a gap goes back to `sf-research`. One that research cannot prove, or that carries a `repo-only` or
-     `LICENSING UNCONFIRMED` caveat, gets a **proof item** that every item resting on the fact lists
-     in `Depends on`. If a proof fails, the build stops and the plan is revised,
+     repo's contract, a package or org setting) cites the research doc or decision-pack line that
+     proves it; a gap goes back to `sf-research`. One that research cannot prove, or that carries a
+     `repo-only` or `LICENSING UNCONFIRMED` caveat, gets a **proof item** that every item resting on
+     the fact lists in `Depends on`. If a proof fails, the build stops and the plan is revised,
    - every real step the tests skip that could behave differently in the org (a mocked callout, a
      permission the test bypasses, data a real process or integration should produce, a package
      install) has an acceptance box in its story that names how it gets checked and stays unticked
