@@ -39,6 +39,9 @@ interactivity Screen Flow's standard components don't cover.
 - Pin the **placement** during planning: a record page, an app/home page (Lightning App Builder /
   FlexiPage), a utility-bar item, a quick action, or an Experience Cloud page. Placement shapes the
   component contract — record context vs none, target objects.
+- A **utility-bar** item cannot carry a component visibility rule (the deploy is refused), so every
+  user of the app sees it. Gate the content inside the component, or place it on a record or app
+  page.
 - For a full **Experience Cloud site/storefront app** (multi-page SPA), that is a different
   architecture — plan it as a dedicated site build, not a single LWC.
 

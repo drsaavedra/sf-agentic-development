@@ -15,7 +15,7 @@
 
 *Why it fails:* An after-save flow that updates its own triggering record issues a second DML, which re-runs the entire save cycle (triggers, before-save flows, the works) — substantially slower (official guidance cites up to ~10×) and the root of most flow recursion.
 
-*Fix:* Move same-record field updates to a **before-save** flow and assign directly to `$Record` — the in-flight save persists the change with no extra DML, no re-entry, and recursion is structurally impossible.
+*Fix:* Move same-record field updates to a **before-save** flow and assign directly to `$Record` — the in-flight save persists the change with no extra DML, no re-entry, and recursion is structurally impossible. In a namespaced package the assignment target needs the prefix (`$Record.ns__Field__c`): the bare name deploys, then every save fails with `INVALID_FIELD_FOR_INSERT_UPDATE`. Reads and start filters stay bare.
 
 ## Flow recursion
 

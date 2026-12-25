@@ -19,6 +19,7 @@
 - Guard clauses for null or empty inputs at the top of public methods.
 - Return empty collections instead of `null`.
 - Use `String.isBlank()`, safe navigation (`?.`), and null coalescing (`??`).
+- `cond ? someId : ''` is typed `Id`, so the empty branch throws `StringException: Invalid id`. Use an `if`, or cast the Id to String.
 - Never dereference `map.get(key)` inline unless presence is guaranteed.
 
 ## Maintainability

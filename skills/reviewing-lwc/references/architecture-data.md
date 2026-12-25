@@ -32,6 +32,8 @@
 
 Prefer LDS over Apex for plain record CRUD — the framework manages cache and FLS for you. Same rule for metadata: use UI API wire adapters (`getObjectInfo`, `getPicklistValues`, list-view adapters) instead of Apex describe calls.
 
+**Record forms and pickers keep state that Jest stubs hide.** On `lightning-record-edit-form`, a value typed or set in code survives a `record-id` change and would be saved onto the new record, so write each such field again after the new `onload`. `lightning-input-field` also fires `change` while a saved record loads, so compare with the loaded values before calling the form unsaved. Never write `lightning-record-picker`'s `value` inside its own `change` handler: on a clear, the picker locks on "Loading".
+
 **`@wire` needs a `cacheable=true` method; mutations go imperative.** Wiring to Apex only works when the method is cacheable, and cacheable methods must be read-only (no DML). Never `@wire` a save — call mutating, non-cacheable Apex (or GraphQL `executeMutation`) imperatively from an event handler, then refresh the wired data (`refreshApex` / `notifyRecordUpdateAvailable` / the GraphQL `refresh`). Reaching for `@wire` on a method that writes is the tell.
 
 **An imperative call to a `cacheable=true` method is cached too.** Repeated identical parameters are served from the client-side Lightning cache, so measure before building a client memo or a server cache — identify requests by Apex class and method, not by counting `/aura` POSTs.

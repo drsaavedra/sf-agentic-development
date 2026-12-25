@@ -58,7 +58,10 @@ Prefer extending these over spawning new objects for "type" variations.
   `force-app/**/objects/<Obj>/recordTypes/`. List active record types on the target objects.
 - **Picklist values in use** — describe `fields[].picklistValues[]` for each picklist/multipicklist.
   A "type"/"category" variation often belongs as a picklist value or record type, not a new object —
-  capture what already exists so `sf-plan` can choose reuse.
+  capture what already exists so `sf-plan` can choose reuse. Capture values **per record type**:
+  describe lists the whole value set, and DML refuses a value the record type excludes. When a plan
+  adds a value to a picklist, search `<controllingField>` for that field: each dependent field needs
+  the new value mapped.
 
 ## What to hand to the doc
 

@@ -20,6 +20,10 @@
   permission set** removes a permission inside its own permission set group, and does not touch the
   same permission granted elsewhere. To *narrow* what sharing already granted, use a **restriction
   rule** (below).
+- **In a managed package, plan the grants the subscriber must create.** Sharing rules have no 2GP
+  support in the Metadata Coverage Report. Packaged permission sets do not carry standard-object
+  permissions, so plan a subscriber-side permission set as a post-install step, and check
+  `ObjectPermissions` in an installed org, not a scratch org.
 
 ## The record-access ladder — lock down, then widen
 
