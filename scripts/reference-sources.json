@@ -72,7 +72,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-guidelines.html",
-          "anchors": ["Lightning Data Service", "wire", "GraphQL"]
+          "anchors": ["Lightning Data Service", "GraphQL"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-conditional.html",
@@ -119,7 +119,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-queueing-jobs.html",
-          "anchors": ["AsyncOptions", "MaximumQueueableStackDepth", "MinimumQueueableDelayInMinutes", "one child", "System.Finalizer", "Database.AllowsCallouts"]
+          "anchors": ["AsyncOptions", "MaximumQueueableStackDepth", "getMinimumQueueableDelayInMinutes", "one child", "System.Finalizer", "Database.AllowsCallouts"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dedupe-queueable.html",
@@ -161,7 +161,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-security-sharing-chapter.html",
-          "anchors": ["WITH USER_MODE", "with sharing", "FLS"]
+          "anchors": ["WITH USER_MODE", "with sharing", "field-level security"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-error-handling.html",
@@ -225,7 +225,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-exception-custom.html",
-          "anchors": ["custom exception", "getMessage", "cause"]
+          "anchors": ["custom exception", "getMessage"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-transaction-control.html",
@@ -293,7 +293,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-class-system-assert.html",
-          "anchors": ["areEqual", "isTrue", "fail"]
+          "anchors": ["areEqual", "isTrue(condition", "fail(msg)"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-stub-api.html",
@@ -341,7 +341,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/extension-provider-examples.html",
-          "anchors": ["DML"]
+          "anchors": ["not supported in before and after hook"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
@@ -371,7 +371,7 @@
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault.htm&type=5",
-          "anchors": ["fault connector", "empty", "Customize What Happens When a Flow Fails"]
+          "anchors": ["fault connectors", "fault path is empty", "Customize What Happens When a Flow Fails"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault_default.htm&type=5",
@@ -413,7 +413,7 @@
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_testing.htm&type=5",
-          "anchors": ["Flow Test", "record-triggered", "assertion"]
+          "anchors": ["Flow Test", "record-triggered", "assertions"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_feature_testing.htm&type=5",
@@ -447,7 +447,7 @@
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_transform.htm&type=5",
-          "anchors": ["Transform element", "map", "aggregate", "700 records"]
+          "anchors": ["Transform element", "aggregate", "700 records"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_collection_filter_criteria.htm&release=264&type=5",
@@ -459,7 +459,7 @@
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit_transaction.htm&type=5",
-          "anchors": ["per-transaction", "SOQL queries", "DML"]
+          "anchors": ["per-transaction", "SOQL queries", "DML statements"]
         }
       ]
     },
@@ -525,7 +525,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-guidelines.html",
-          "anchors": ["Lightning Data Service", "wire", "GraphQL"]
+          "anchors": ["Lightning Data Service", "GraphQL"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-result-caching.html",
@@ -583,7 +583,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-create-dispatch.html",
-          "anchors": ["CustomEvent", "detail"]
+          "anchors": ["CustomEvent", "detail property"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-propagation.html",
@@ -591,7 +591,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-wire-service-about.html",
-          "anchors": ["refreshApex", "wire", "error", "before or after the component is connected"]
+          "anchors": ["refreshApex", "before or after the component is connected"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-notify-record-update.html",
@@ -637,7 +637,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-wire-service-about.html",
-          "anchors": ["refreshApex", "wire", "error", "before or after the component is connected"]
+          "anchors": ["refreshApex", "before or after the component is connected"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-table-performance.html",
@@ -667,7 +667,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lists.html",
-          "anchors": ["for:each", "key", "iterator"]
+          "anchors": ["for:each", "key directive", "iterator"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-components-dom-work.html",
@@ -689,7 +689,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-jest-patterns.html",
-          "anchors": ["Jest", "appendChild"]
+          "anchors": ["appendChild"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-jest-create-tests.html",
@@ -697,7 +697,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-wire-utility.html",
-          "anchors": ["wire-service-jest-util", "sfdx-lwc-jest", "emit", "error", "LDS"]
+          "anchors": ["wire-service-jest-util", "sfdx-lwc-jest", "emit()", "LDS wire adapter"]
         }
       ]
     },
@@ -820,7 +820,7 @@
         },
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/async-processing.html",
-          "anchors": ["Queueable", "Batch", "Platform Event", "scheduled"]
+          "anchors": ["Queueable", "Batch Apex", "Platform Event", "scheduled"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&type=5",
@@ -838,7 +838,7 @@
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/get-started-introduction.html",
-          "anchors": ["Lightning Web Component", "choose LWC"]
+          "anchors": ["Lightning web components", "choose LWC"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_reactive_screen_flow_components.htm&type=5",
@@ -942,7 +942,7 @@
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups_muting.htm&type=5",
-          "anchors": ["muting"]
+          "anchors": ["affects only users assigned to the permission set group"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&type=5",
