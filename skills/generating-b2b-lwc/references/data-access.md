@@ -115,9 +115,10 @@ declared `type="String"` in the meta file, but the setter receives the resolved 
 | `{!Marketing.Subscriptions...}` | Marketing / communication consent | `Marketing.Subscriptions`, `Marketing.Subscriptions.communications` |
 | `{!recordId}` | Standard record-page id (only non-commerce root) | `recordId` |
 
-Also attested as single-bundle roots with the same `String`-typed JSON-binding shape: `{!QuoteSummary}`,
-`{!OrderSummary}`, `{!OrderLineItem}`, `{!Markets.*}` (country picker), `{!NavMenu.MenuItems}` (links
-list), `{!I18n.Countries}` (address card), `{!ShopperAgentContext.Details}` (side-panel manager).
+Also attested as single-bundle roots with the same `String`-declared binding shape:
+`{!QuoteSummary}`, `{!OrderSummary}`, `{!OrderLineItem}`, `{!Markets.*}` (country picker),
+`{!NavMenu.MenuItems}` (links list), `{!I18n.Countries}` (address card),
+`{!ShopperAgentContext.Details}` (side-panel manager).
 
 ### Worked `js-meta.xml` examples
 
@@ -356,20 +357,11 @@ Container JS — guard `undefined`, pass down:
 import { LightningElement, api } from 'lwc';
 
 export default class ExampleProductContainer extends LightningElement {
-    _product;
-
-    @api
-    get product() {
-        return this._product;
-    }
-    set product(value) {
-        // Expression-bound: `value` is the resolved object, and is `undefined` on first render.
-        this._product = value;
-    }
+    // Expression-bound: the resolved object, `undefined` on first render ("not loaded yet").
+    @api product;
 
     get hasProduct() {
-        // "loaded" is a defined object, not merely truthy input — undefined means "not loaded yet".
-        return !!this._product;
+        return !!this.product;
     }
 }
 ```

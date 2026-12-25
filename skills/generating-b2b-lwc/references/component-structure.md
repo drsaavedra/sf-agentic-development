@@ -90,7 +90,7 @@ container. The leaf declares **no `<targets>`** — it is either `isExposed="tru
 independently. A `*Ui` that holds its own `@wire` or mutates data is a **defect**, not a shortcut:
 the whole point of the split is that the leaf is pure presentation and independently testable.
 
-A worked container skeleton (setter parse + undefined guard + pass-down) is in
+A worked container skeleton (undefined guard + pass-down) is in
 `references/data-access.md`; do not duplicate it — the deep points here are ownership, meta
 conventions per half, and when to add tiers.
 
