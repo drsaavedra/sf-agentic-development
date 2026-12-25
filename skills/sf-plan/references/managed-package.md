@@ -91,8 +91,12 @@ scheduling a job. Its limits shape the design:
 - It runs as a system user that stands for the package, so do not assume it holds your permission sets.
 - Callouts only from async work it starts, which runs after the install commits.
 - It cannot call a package class that runs `with sharing` or `inherited sharing`; doing so can stop the
-  package installing. Declare what it calls `without sharing`, because from API 67.0 a class with no
-  keyword defaults to `with sharing` (whether that default also stops an install is untested).
+  package installing. Put its work in a small class that only the script calls, declared
+  `without sharing`. **Never change the sharing of a class that controllers, invocables or other code
+  also use:** that drops record security for every user.
+- From API 67.0 a class with no keyword defaults to `with sharing`, and queries and DML default to user
+  mode. State the sharing and the access mode on the install path. What the system user may access,
+  and whether the default keyword alone stops an install, are untested: prove both with a real install.
 - It does not run in a trial org created through Trialforce.
 - `Test.testInstall` runs as the test user, not as that system user, so a passing test proves the
   logic and not the access. Only a real install proves the access.

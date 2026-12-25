@@ -68,8 +68,10 @@ it "(Deprecated)".
   packaged field. Flag an `if`/`switch` on a value with no fallback branch.
 - **Install scripts** (`InstallHandler`): flag a call into a class that runs `with sharing` or
   `inherited sharing`, which can stop the package installing. From API 67.0 a class with no keyword
-  defaults to `with sharing`, so ask for an explicit `without sharing` (whether the default alone stops
-  an install is untested). Also flag a synchronous callout, use of the session ID, a scheduled job with
+  defaults to `with sharing` and its queries and DML to user mode, so ask for both to be stated
+  (whether the defaults alone stop an install is untested). The fix is a small class that only the
+  script calls, declared `without sharing`; flag a shared service whose sharing was changed for the
+  script. Also flag a synchronous callout, use of the session ID, a scheduled job with
   no check for an existing one (the script runs on every upgrade), and an uncaught exception, which
   aborts the install.
 - **Limits are only partly your own.** A package that passed security review gets its own SOQL, DML
