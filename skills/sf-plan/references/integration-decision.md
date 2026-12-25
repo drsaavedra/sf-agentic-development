@@ -52,9 +52,11 @@ for responsiveness. It caps at 120 s and 3 callouts, and only one can be in prog
 longer than ~2 minutes must leave the request: return the result by Platform Event or a polled record.
 
 **Callouts can't run in a trigger's synchronous context.** A fire-and-forget reaction to a data
-change goes through **CDC**, a **Platform Event** or, for a simple callout, a record-triggered
-Flow's Run Asynchronously path; a Queueable enqueued from the trigger only when none of these fits.
-Never a direct callout in the trigger.
+change goes through **CDC** or a **Platform Event** when the external system can subscribe (Pub/Sub
+API), or, for a simple callout, a record-triggered Flow's Run Asynchronously path. An Apex trigger
+on a change event or platform event is still a trigger: it can't call out directly either, so it
+enqueues a Queueable with `Database.AllowsCallouts`. Enqueue one straight from the record trigger
+only when none of these fits.
 
 ## Event-driven — Platform Events vs Change Data Capture
 

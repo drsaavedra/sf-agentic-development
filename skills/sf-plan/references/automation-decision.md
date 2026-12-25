@@ -52,7 +52,7 @@ orchestration; invocable Apex does the heavy lifting it calls.
 | Fire-and-forget, decoupled integration | Platform Event |
 | Light work after a record change commits (email, simple callout) | Record-triggered Flow, **Run Asynchronously** path |
 | N days before or after a date on the record | Record-triggered Flow, **scheduled path** (reschedules itself when the date changes) |
-| Heavy or high-volume work after a record change | **Change Data Capture** with an Apex trigger on the change event (five objects by default). A Queueable enqueued from a trigger only when CDC isn't viable |
+| Heavy or high-volume work after a record change | **Change Data Capture** with an Apex trigger on the change event (five objects by default; for a callout, that trigger enqueues a Queueable). A Queueable enqueued from the record trigger only when CDC isn't viable |
 
 ## Guardrails
 
