@@ -72,7 +72,7 @@ It ends with what was cut and why, and the denominators: lines read, candidates,
 
 | Mistake | Why it's wrong |
 |---|---|
-| Rewriting a pack from one sample | It can be wrong, and so can a probe that is too narrow. Twelve refused writes seemed to disprove one note about sharing; the note was about an owner change, which none of the twelve tried. Find out what the sample did before you test it. |
+| Rewriting a pack from one sample | It can be wrong, and so can a probe that is too narrow. A note said a system-mode write gets past sharing: its own case was refused in 96 test writes, but an owner-only update, which the first probe never tried, went through. |
 | Loosening `rules/safety.md` because a lesson says it over-asks | It widens what an agent may do without asking. Report it; the maintainer decides. |
 | Moving the date past a source nobody opened | The next run starts after it, so those days are never looked at. |
 | Copying a lesson with its ticket key, org alias or class name | The repo is public, and GitHub keeps a force-pushed commit reachable. |
