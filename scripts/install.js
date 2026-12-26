@@ -75,6 +75,7 @@ function writeBaseline(dest, rendered) {
 // a future domain, append an entry here — no other installer logic changes.
 const DOMAIN_PACKS = [
   { key: 'commerce', label: 'B2B Commerce', marker: 'domain:commerce', files: ['commerce-b2b.md'] },
+  { key: 'isv', label: 'Managed packages (ISV)', marker: 'domain:isv', files: ['managed-package.md'] },
 ];
 
 // A pack applies to a skill if the skill's references/ contains any of the pack's files.

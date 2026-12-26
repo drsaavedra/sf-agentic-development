@@ -83,6 +83,7 @@ Load a reference file when either applies:
 | Lifecycle hooks, `errorCallback`, timers, lazy loading, third-party libraries, large lists/datatables, lint baseline | `references/lifecycle-performance.md` |
 | Jest tests (`__tests__/*.test.js`) | `references/testing.md` |
 | B2B Commerce storefront LWC — Storefront APIs, checkout adapters, product/search/quick-order, storefront caching & performance | `references/commerce-b2b.md` | <!-- domain:commerce -->
+| Managed package components — `isExposed`, `@api` and target permanence, removal, licence checks | `references/managed-package.md` | <!-- domain:isv -->
 
 A component usually spans several domains — read every file that applies before delivering the review.
 

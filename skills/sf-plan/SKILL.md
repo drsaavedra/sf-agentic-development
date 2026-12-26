@@ -231,6 +231,7 @@ Proceed to the phases only once every needed research doc is present.
      checked,
    - every **code** item carries concrete given/when/then test scenarios,
    - security is addressed (permission set / FLS / sharing model — from the security decision pack),
+   - in a managed package repo, the design was checked against `references/managed-package.md` and each story that ships carries its acceptance boxes, <!-- domain:isv -->
    - the design is bulk-safe and scales as data grows (assume it will),
    - no placeholders, contradictions, or unresolved questions remain — a decision the user deferred
      ("you decide") is resolved by you with the recommended option and recorded as an explicit
@@ -374,6 +375,7 @@ them up front:
 - `references/security-decision.md` — the access model: org-wide default, the record-access ladder
   (role hierarchy / sharing rules / manual / Apex managed sharing), restriction rules, permission
   sets vs profiles, FLS, and Experience Cloud / guest access.
+- `references/managed-package.md` — when the repo builds a managed package: what does not reach the customer or upgrade, what can never be changed after release, install scripts, versions, and the acceptance boxes a package story needs. <!-- domain:isv -->
 
 These are curated decision criteria, kept current against official Salesforce documentation by the
 repo maintainer (re-validated each release). Decide from them; if a pack looks out of date or

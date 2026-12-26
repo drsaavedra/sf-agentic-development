@@ -136,10 +136,13 @@ Call a review skill by name and point it at existing code:
 
 Reviews run as a separate pass, on request or at the end of a build, not after every edit.
 
-Some domains need rules a general review would not know. Those ship as optional packs inside the
-review skills and load only when the code belongs to that domain. B2B Commerce
-(`references/commerce-b2b.md` in all three) is the only one today. The installer asks whether to
-include it.
+Some domains need rules a general review would not know. Those ship as optional packs and load only
+when the work belongs to that domain. The installer asks which to include:
+
+| Pack | Where | Covers |
+|---|---|---|
+| B2B Commerce | `references/commerce-b2b.md` in the three review skills | Storefront APIs, buyer context, checkout, caching |
+| Managed packages (ISV) | `references/managed-package.md` in the three review skills and `sf-plan` | What does not reach a customer org, what a release makes permanent, install scripts, versions |
 
 ## Setup
 

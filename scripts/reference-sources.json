@@ -343,6 +343,69 @@
         }
       ]
     },
+    "skills/reviewing-apex/references/managed-package.md": {
+      "basis": "salesforce-docs",
+      "lastValidated": "2026-12-25",
+      "sources": [
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["with sharing", "67.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-md-removal-considerations.html",
+          "anchors": ["the installation fails because"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-global-best-practices.html",
+          "anchors": ["You can't delete a", "zero-argument constructor", "You can't add", "global static final"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-annotation-deprecated.html",
+          "anchors": ["New subscribers can't see the deprecated elements", "must also be deprecated"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-annotation-namespaceaccessible.html",
+          "anchors": ["use the same namespace", "at any time"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dynamic-global-describe.html",
+          "anchors": ["always prefixed with the namespace"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-type.html",
+          "anchors": ["in an organization with no defined namespace"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
+          "anchors": ["The total heap size", "The maximum CPU time", "non-certified packages"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-userinfo.html",
+          "anchors": ["isCurrentUserLicensed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg1-dev/guide/resolving-test-failures.html",
+          "anchors": ["validation rule, required field, or trigger"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/pd-apex-post-install-script.html",
+          "anchors": ["the install/upgrade is aborted", "can't access Session IDs", "inherit sharing"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-remove-md-components.html",
+          "anchors": ["Hard deleted", "Marked as deprecated"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html",
+          "anchors": ["can be renamed, added, edited, or deleted by subscribers"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_packaging.htm&type=5",
+          "anchors": ["only if the associated method is marked global"]
+        }
+      ],
+      "_note": "Measured, not in a doc: names inside text are not rewritten, NamespacePrefix in a namespaced scratch org, and the reach of anonymous Apex."
+    },
     "skills/reviewing-apex/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
       "lastValidated": "2026-12-25",
@@ -526,6 +589,32 @@
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_operators_condition.htm&type=5",
           "anchors": ["Is Changed is not supported on async or scheduled paths"]
+        }
+      ]
+    },
+    "skills/reviewing-flow/references/managed-package.md": {
+      "basis": "salesforce-docs",
+      "lastValidated": "2026-12-25",
+      "sources": [
+        {
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfield.html",
+          "anchors": ["SubscriberControlled"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_manage_install.htm&type=5",
+          "anchors": ["Flow Builder can't open a flow that is installed from a managed package", "deactivated in favor of the newly installed version", "don't include any details about the individual flow elements"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_packaging.htm&type=5",
+          "anchors": ["the latest version is packaged", "You can't include flows in package patches", "only if the associated method is marked global"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html",
+          "anchors": ["activate the flow during package upgrade", "Flow Label, Description, Status"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-remove-md-components.html",
+          "anchors": ["| Flow | Marked as deprecated |"]
         }
       ]
     },
@@ -730,6 +819,28 @@
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-wire-utility.html",
           "anchors": ["wire-service-jest-util", "sfdx-lwc-jest", "emit()", "LDS wire adapter"]
+        }
+      ]
+    },
+    "skills/reviewing-lwc/references/managed-package.md": {
+      "basis": "salesforce-docs",
+      "lastValidated": "2026-12-25",
+      "sources": [
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-md-removal-considerations.html",
+          "anchors": ["the installation fails because"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/use-packaging-add.html",
+          "anchors": ["can only change from", "can't remove configuration targets", "doesn't automatically enforce managed package licensing"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/debug-debug-mode.html",
+          "anchors": ["minified"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-remove-md-components.html",
+          "anchors": ["Lightning Web Component"]
         }
       ]
     },
@@ -961,6 +1072,105 @@
         }
       ]
     },
+    "skills/sf-plan/references/managed-package.md": {
+      "basis": "salesforce-docs",
+      "lastValidated": "2026-12-25",
+      "sources": [
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["with sharing", "67.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfield.html",
+          "anchors": ["SubscriberControlled"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.custommetadatatypes_limitations.htm&type=5",
+          "anchors": ["you can't create another record with that name again"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html",
+          "anchors": ["New field values aren't added to the subscriber orgs", "can be renamed, added, edited, or deleted by subscribers", "Certificates aren't packageable", "ExtlClntAppGlobalOauthSettings", "All attributes except Field Overrides", "Child Relationship Name, Data Type, External ID", "fields can't be added after the object is included", "You can't add fields directly to an existing package", "activate the flow during package upgrade", "All attributes except Page Layout Name"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/mdc-editable-property-definitions.html",
+          "anchors": ["developer changes are only applied to new subscriber installs"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/pd-distribution-perm-sets-profile-settings.html",
+          "anchors": ["Do they include standard object permissions?", "Do they include user permissions?"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/pd-packaging-permission-set-groups.html",
+          "anchors": ["all object permissions for standard objects are ignored"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-profiles.html",
+          "anchors": ["applied only to existing profiles"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/pd-packaging-protected-components.html",
+          "anchors": ["can't be linked to or referenced", "Custom permissions"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-protect-ip.html",
+          "anchors": ["All data for the custom setting is hidden from the subscriber"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-remove-md-components.html",
+          "anchors": ["Hard deleted", "Marked as deprecated", "Partner Support"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-md-removal-considerations.html",
+          "anchors": ["the installation fails because"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/pd-apex-post-install-script.html",
+          "anchors": ["the install/upgrade is aborted", "special system user", "Trialforce", "inherit sharing"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-get-ready-promote.html",
+          "anchors": ["only scratch orgs and sandboxes", "can't reverse the promotion"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-code-coverage.html",
+          "anchors": ["75%", "--skip-validation"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-create-patch-version.html",
+          "anchors": ["Add package components", "Patch versioning is available"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/dev2gp-version-guidance.html",
+          "anchors": ["you can't continue to create package versions"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-package-ancestor-intro.html",
+          "anchors": ["no longer have an upgrade path"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-config-ancestors.html",
+          "anchors": ["HIGHEST", "--skip-ancestor-check"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/pkg2-dev/guide/push-upgrade-intro-2gp.html",
+          "anchors": ["passed the AgentExchange security review"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-code-analyzer-scan.html",
+          "anchors": ["Code Analyzer"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_packaging.htm&type=5",
+          "anchors": ["You can't include flows in package patches"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html",
+          "anchors": ["#sharingrules) | ✔ | | | | | | |", "#restrictionrule) | ✔ | ✔ | ✔ | | ✔ | ✔ | |"]
+        }
+      ],
+      "_note": "Measured in installed orgs, not in a doc: the packaged External Client App's self-authorize policy and its reset on reinstall, the patch number of a new beta, the build without a definition file, and a version with no tag. Read from the CLI (2.150.6): which packages `sf package list` and `sf package1 version list` show, and how HIGHEST resolves for a patch. Test.testInstall's user follows from the install-script page."
+    },
     "skills/sf-plan/references/security-decision.md": {
       "basis": "salesforce-docs",
       "lastValidated": "2026-12-25",
@@ -991,7 +1201,7 @@
         },
         {
           "url": "https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html",
-          "anchors": ["#sharingrules) | ✔ | | | | | | |", "#restrictionrule) | ✔ | ✔ | ✔ | | ✔ | ✔ | |"]
+          "anchors": ["#restrictionrule) | ✔ | ✔ | ✔ | | ✔ | ✔ | |"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rules_guest.htm&type=5",

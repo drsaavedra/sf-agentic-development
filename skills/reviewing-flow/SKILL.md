@@ -59,6 +59,7 @@ Load a reference file when either applies:
 | Send Email, callouts/external services, fault connectors, Custom Error, async paths | `references/actions-faults.md` |
 | Hardcoded IDs, complexity / subflow / Apex extraction, flow tests, naming, versioning | `references/architecture-config.md` |
 | B2B Commerce automation — buyer entitlement / effective-account / catalog / pricebook context, Commerce-object record-triggered flows, checkout-owned state | `references/commerce-b2b.md` | <!-- domain:commerce -->
+| Managed package flows — namespace prefixes, upgrades and active versions, retiring a flow, what customers can see | `references/managed-package.md` | <!-- domain:isv -->
 
 A flow usually spans several domains — read every file that applies before delivering the review.
 

@@ -96,6 +96,7 @@ Load a reference file when either applies:
 | try/catch, null safety, magic strings/numbers, debug logging, deep nesting | `references/error-handling-maintainability.md` |
 | Test classes (`*Test.cls` / `*_Test.cls`) | `references/testing.md` |
 | B2B Commerce storefront — ConnectApi, CartExtension calculators, cacheable storefront reads, Commerce-object SOQL, buyer/entitlement test data | `references/commerce-b2b.md` | <!-- domain:commerce -->
+| Managed package code — `global` and `@Deprecated`, namespace prefixes, install scripts, tests and limits in a customer org, licence checks | `references/managed-package.md` | <!-- domain:isv -->
 
 A class usually spans several domains — read every file that applies before delivering the review.
 
