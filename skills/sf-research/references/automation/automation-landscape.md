@@ -16,7 +16,7 @@ For every object the feature will touch, inventory all automation — declarativ
   them first.
 - **Validation rules** — `force-app/**/objects/<Object>/validationRules/`. List active rules; they
   fire on save and can conflict with new automation.
-- **Roll-up summary fields** — on master-detail parents; note them (they recompute on child DML).
+- **Roll-up summary fields** — on master-detail parents and a few standard pairs such as Account–Opportunity; note them (they recompute on child DML).
 - **Apex triggers** — `force-app/**/triggers/*.trigger` filtered to the object
   (`grep -rl "trigger .* on <Object>" force-app/**/triggers/`). Note the events (before/after
   insert/update/delete) each handles.

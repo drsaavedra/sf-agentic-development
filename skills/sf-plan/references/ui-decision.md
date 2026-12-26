@@ -7,10 +7,13 @@
 ## The UI ladder
 
 1. **Page layout / Dynamic Forms.** Standard record view/edit — field placement, sections,
-   visibility rules — no code. Start here for "show or edit fields on a record."
+   visibility rules — no code. Start here for "show or edit fields on a record." Dynamic Forms isn't
+   available on Products, Events, Tasks or Notes, or on a page with a custom template: use the page
+   layout there.
 2. **Screen Flow.** Guided, multi-step processes — wizards, cross-object data capture, conditional
    branching, record collection. Admin-maintainable, no code. Screen Flows now support reactive
-   components and can embed LWCs, so their reach is wider than many assume.
+   components and can embed LWCs, so their reach is wider than many assume. Since Winter '27 a mass
+   quick action on a list view or related list can launch one with the selected record IDs.
 3. **Lightning Web Component (LWC).** Custom interactivity, performance-sensitive UI, reusable
    building blocks, custom rendering, and UX a Screen Flow can't deliver.
 
@@ -21,7 +24,7 @@ lacks a specific documented capability (increasingly rare).
 
 | Default to a Screen Flow when… | Choose an LWC when… |
 |---|---|
-| A linear or branching wizard / guided process | Rich client-side interactivity (inline edit, live filter, drag) |
+| A linear or branching wizard / guided process, including a Data Table with editable text, number or checkbox cells | Rich client-side interactivity (live filter, drag, inline edit of picklists, dates or lookups) |
 | Capturing or updating records step by step | Custom rendering — e.g. a datatable with row-level actions/buttons |
 | An admin should own and edit the screens | Reusable across pages/apps, or embedded in another component |
 | Standard input components are enough | Performance-sensitive views, or large/complex data on screen |
@@ -36,6 +39,9 @@ interactivity Screen Flow's standard components don't cover.
 - Pin the **placement** during planning: a record page, an app/home page (Lightning App Builder /
   FlexiPage), a utility-bar item, a quick action, or an Experience Cloud page. Placement shapes the
   component contract — record context vs none, target objects.
+- A **utility-bar** item cannot carry a component visibility rule (the deploy is refused), so every
+  user of the app sees it. Gate the content inside the component, or place it on a record or app
+  page.
 - For a full **Experience Cloud site/storefront app** (multi-page SPA), that is a different
   architecture — plan it as a dedicated site build, not a single LWC.
 

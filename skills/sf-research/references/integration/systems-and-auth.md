@@ -26,14 +26,18 @@ This is the surprise to surface early — Salesforce must match what the system 
   to the **External Credential** (authentication protocol) behind a **Named Credential**.
 - **Per-user vs named-principal** — does each Salesforce user authenticate individually, or does the
   integration use one service principal? Affects the External Credential's principal type.
-- For **inbound** (system → Salesforce), the auth is a Connected App / External Client App + OAuth —
-  note it — the Connected App / External Client App is configured directly at build time.
+- For **inbound** (system → Salesforce), the auth is an External Client App + OAuth, configured at
+  build time. Note existing connected apps too: new ones can't be created since Spring '26 without
+  Salesforce Support.
 
 ## Existing credentials — don't rebuild plumbing
 
-- **Named Credentials already configured** — search `force-app/**/namedCredentials/` (and
-  `sf org list metadata --metadata-type NamedCredential`) for one whose endpoint points at an in-scope
-  system; that's a reuse candidate. You're looking for the in-scope systems' plumbing, not a full list.
+- **Named Credentials already configured** — search `force-app/**/namedCredentials/` (and `sf org
+  list metadata --metadata-type NamedCredential`) for one whose endpoint points at an in-scope
+  system; that's a reuse candidate. You're looking for the in-scope systems' plumbing, not a full
+  list.
+- **A blank `Endpoint` is not "no URL set".** SOQL and the Tooling API return null for a modern
+  Named Credential; read its metadata to see the real URL.
 - **External Credentials** — `force-app/**/externalCredentials/`. Note the auth protocol/principals
   already set up.
 - **Legacy named credentials** — distinguish the modern extensible Named Credentials (Winter '23+)
@@ -46,7 +50,10 @@ This is the surprise to surface early — Salesforce must match what the system 
 - **Where do secrets live today?** — confirm they're in External Credentials / protected CMDT, never
   in Apex/source/plain custom settings. Flag any hardcoded endpoint or secret found
   (`grep -rniE "https?://|api[_-]?key|secret|token" force-app/**/classes/`).
-- **Certificates** — `force-app/**/certs/` or `certificates/` for mTLS. Note what exists.
+- **Certificates** — `force-app/**/certs/` or `certificates/` for mTLS and JWT signing. Note what
+  exists in the **target** org: metadata can name a certificate the org never had, and one copied
+  into a sandbox from production has been seen unable to sign (`Data Not Available`), so mint one
+  there.
 - **IP allowlisting** — does the remote system require Salesforce egress IPs to be allowlisted?
   Ask the system owner; record it as a deployment dependency.
 

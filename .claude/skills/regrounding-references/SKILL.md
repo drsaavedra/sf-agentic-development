@@ -1,6 +1,6 @@
 ---
 name: regrounding-references
-description: "Use when re-grounding this repo's skill/agent reference packs against official Salesforce docs — at a release, when a new Salesforce version may change documented behavior, or when `npm run validate:refs` flags packs as STALE / NEVER-VALIDATED / UNTRACKED / MISSING. Covers fetching each pack's tracked sources, fact-checking and retiring deprecated claims, picking up new-release best practices, and bumping lastValidated. Maintainer-only tooling for this repo — not shipped to consumers. TRIGGER when: revalidating references, grounding packs, a Salesforce release audit, or clearing validate:refs flags. DO NOT TRIGGER when: authoring/reviewing Salesforce artifacts (use the reviewing-* skills) or fetching a single doc to answer a question (plain WebFetch/WebSearch)."
+description: "Use when re-grounding this repo's skill/agent reference packs against official Salesforce docs — at a release, when a new Salesforce version may change documented behavior, or when `npm run validate:refs` flags packs as STALE / NEVER-VALIDATED / UNTRACKED / MISSING. Covers fetching each pack's tracked sources, fact-checking and retiring deprecated claims, picking up new-release best practices, and bumping lastValidated. Maintainer-only tooling for this repo — not shipped to consumers. TRIGGER when: revalidating references, grounding packs, a Salesforce release audit, or clearing validate:refs flags. DO NOT TRIGGER when: authoring/reviewing Salesforce artifacts (use the reviewing-* skills) or fetching a single doc to answer a question (the sf-docs agent)."
 ---
 
 # Re-grounding Reference Packs
@@ -25,7 +25,7 @@ Bumping a date you didn't earn silently ships stale guidance past a green gate.
 - Scheduled cadence (every `stalenessDays`, currently 180).
 
 Not for: writing/reviewing Salesforce code (use the `reviewing-*` skills), or a one-off doc
-lookup to answer a question (plain WebFetch/WebSearch).
+lookup to answer a question (the `sf-docs` agent).
 
 ## Checklist (re-runnable each release)
 
@@ -33,8 +33,10 @@ Create a todo per step.
 
 - [ ] **1. Get the worklist.** `npm run validate:refs` (add `-- --strict` to surface warnings as
   failures, `--today=YYYY-MM-DD` to preview future staleness). Every flagged line names the file and
-  its tracked `sources`. That list is your queue. Green with no flags → nothing to reground; stop.
-- [ ] **2. For each flagged `salesforce-docs` pack, fetch its sources.** Read the entry's
+  its tracked `sources`. That list is your queue. Green with no flags → stop, unless a
+  Salesforce release shipped since the oldest `lastValidated`: then every `salesforce-docs` pack is the
+  queue, because the audit knows only age.
+- [ ] **2. For each `salesforce-docs` pack in the queue, fetch its sources.** Read the entry's
   `sources[].url` + `anchors` in `scripts/reference-sources.json`, then retrieve each — routing per
   the table below. **`expertise` packs are skipped by the gate; never bump them on a doc cadence.**
 - [ ] **3. Fact-check every claim in the pack against the live doc.** For each claim, exactly one
@@ -51,18 +53,30 @@ Create a todo per step.
   entry always move together.
 - [ ] **6. Bump `lastValidated`** to today (`YYYY-MM-DD`) on every `salesforce-docs` entry you
   actually fetched and fact-checked this run — and only those.
-- [ ] **7. Verify clean.** `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
-  manifest shape + classifier still green. Both must pass before you commit.
+- [ ] **7. Verify clean.** `SF_DOCS_FETCH=<fetch-docs.mjs> node
+  .claude/skills/regrounding-references/check-anchors.mjs` → exit 0 and `failed 0` (every URL loads
+  and every anchor is on its page; it lists the PDFs: `curl` each, `pdftotext`, and grep its anchors). Run it in
+  the background, since an empty cache takes about seven minutes. Fix a `MOVED` URL. Run it again if it
+  prints `NOT READ`: those pages were not checked (time or network). Without the
+  script, open each URL yourself and say so in the PR. `npm run validate:refs` → `warnings: 0 | failures: 0`, and `npm test` →
+  manifest shape + classifier still green. All three must pass before you commit.
 
 ## Where to fetch each source
 
-Fetch with WebFetch/WebSearch; route by URL shape:
+Use the [`sf-docs` agent](https://github.com/drsaavedra/sf-docs-agent) or its `fetch-docs.mjs` script,
+which reads every site below (`--terms` to locate, `--api <version>` for a release, `--quote` to copy a
+line). It cannot read a pack file, so an agent that compares a pack with the docs runs the script itself.
+Without it, route by URL shape:
 
 | Source URL | How to fetch |
 |---|---|
 | `developer.salesforce.com/docs/…` (any path — `platform/…` and `atlas.en-us.*` both answer 403 to WebFetch) | The guide's PDF at `https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/<guide>.pdf` (e.g. `api_meta`, `api_ui`, `lightning`, `platform_events`, `salesforce_apex_developer_guide`), converted to text and grepped for the anchors; WebSearch for the LWC guide, which is not mirrored |
 | `help.salesforce.com/s/articleView…` | WebFetch; if it returns a shell, WebSearch the article title for the indexed body |
 | `lightningdesignsystem.com/…` | WebFetch |
+
+**Release notes need `&release=<n>` in the URL.** Without it Help serves the newest edition, which can be the
+next release's preview. Winter '27 is 264 and each release adds 2. Read the page's own title before you
+quote it, because a few pages serve the preview text whatever the parameter says.
 
 ## Manifest entry reference (`scripts/reference-sources.json`)
 
@@ -80,7 +94,8 @@ tracked.) Each entry:
 
 Gate outcomes you're clearing: `UNTRACKED` (no entry), `NEVER VALIDATED` (null date),
 `STALE` (`lastValidated` older than `stalenessDays`), `MISSING FILE` (entry but no file),
-`BAD BASIS` / `BAD DATE` (malformed).
+`BAD BASIS` (malformed), `BAD DATE` (malformed, impossible or in the future). A `LESSONS DUE` note is not one of them: it belongs to the
+`mining-lessons` skill and never blocks this run.
 
 ## Retiring and adding packs
 
@@ -97,7 +112,8 @@ Gate outcomes you're clearing: `UNTRACKED` (no entry), `NEVER VALIDATED` (null d
 | Mistake | Why it's wrong |
 |---|---|
 | Bumping `lastValidated` without fetching | The gate trusts the date — this ships stale guidance past a green check. The whole point of the run defeated. |
-| Direct-fetching any `developer.salesforce.com/docs` page | It answers 403. Use the PDF mirror, or WebSearch for the unmirrored LWC guide. |
+| WebFetch on any `developer.salesforce.com/docs` page | It answers 403. Use the `sf-docs` script, else the PDF mirror. |
+| Quoting a release note with no `release` parameter | It can be the next release's preview, so the pack ships a change orgs do not have. |
 | Softening a retired feature to "legacy" instead of deleting | Step 3 says cut deprecated claims. Stale guidance kept as prose still misleads. |
 | Deleting a `.md` but leaving its manifest entry (or vice-versa) | Trips `MISSING FILE` / `UNTRACKED`. File and entry move together. |
 | Bumping an `expertise` entry on the doc cadence | Expertise packs have no doc source and are skipped by the gate — there's nothing to reground. |

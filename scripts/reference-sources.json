@@ -1,55 +1,101 @@
 {
-  "_comment": "Maintainer manifest for skill/agent reference packs AND each skill's own SKILL.md body (the Quick Reference carries the same release-sensitive claims, so it is audited too). Tracks which are grounded in official Salesforce docs, the sources they were grounded against, and when each was last re-validated. Run `npm run validate:refs` each release; re-ground flagged entries by fetching their sources (WebFetch/WebSearch), update the file, and bump lastValidated. URLs here are audit TARGETS — the grounding pass confirms each one resolves and repairs it if Salesforce moved or retired the page. developer.salesforce.com pages answer 403 to WebFetch, so fetch the same guide as a PDF from resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/<guide>.pdf (WebSearch for the unmirrored LWC guide). Pure process/orchestration skills (sf-plan) are basis 'expertise' — workflow, not platform facts. See docs/MAINTAINING.md.",
+  "_comment": "Maintainer manifest for skill/agent reference packs AND each skill's own SKILL.md body (the Quick Reference carries the same release-sensitive claims, so it is audited too). Tracks which are grounded in official Salesforce docs, the sources they were grounded against, and when each was last re-validated. Re-check every salesforce-docs entry after a release, and between releases the entries `npm run validate:refs` flags, by fetching their sources (see the regrounding-references skill), update the file, and bump lastValidated. URLs here are audit TARGETS — the grounding pass confirms each one resolves and repairs it if Salesforce moved or retired the page. developer.salesforce.com pages answer 403 to WebFetch, so fetch them with the sf-docs agent's script; `.claude/skills/regrounding-references/check-anchors.mjs` checks every url and anchor here. `lessonsMinedThrough` is the last day the mining-lessons skill covered; the audit prints a note once it is more than `lessonsDueDays` old. Pure process/orchestration skills (sf-plan) are basis 'expertise' — workflow, not platform facts. See docs/MAINTAINING.md.",
   "stalenessDays": 180,
+  "lessonsMinedThrough": "2026-12-24",
+  "lessonsDueDays": 30,
   "references": {
     "skills/reviewing-apex/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
-          "anchors": ["WITH USER_MODE", "version 67.0", "WITH SECURITY_ENFORCED"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-enforce-usermode.html",
+          "anchors": ["WITH USER_MODE", "AccessLevel.USER_MODE", "WITH SYSTEM_MODE", "version 67.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_removed_withSecurityEnforced.htm&release=262&type=5",
+          "anchors": ["WITH SECURITY_ENFORCED", "removed", "version 67.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
           "anchors": ["SOQL queries", "DML statements", "callouts", "heap size"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm",
-          "anchors": ["Trigger.new", "addError", "one trigger per object"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-exceptions.html",
+          "anchors": ["Trigger.new", "addError"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+          "anchors": ["more than one trigger"]
         }
       ],
       "_note": "Quick Reference summary of the reviewing-apex packs; grounded against the same canonical pages."
     },
     "skills/reviewing-flow/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&type=5",
-          "anchors": ["record-triggered", "before-save", "ISCHANGED"]
+          "anchors": ["record-triggered", "before-save"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["ISCHANGED", "callouts to external services"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_resources_global_variables.htm&type=5",
+          "anchors": ["$Record__Prior"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_context.htm&type=5",
+          "anchors": ["system context", "without sharing"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&type=5",
+          "anchors": ["User Context–Enforces User Permissions", "68.0"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_transform.htm&type=5",
           "anchors": ["Transform element", "Collection Filter"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_sort.htm&type=5",
+          "anchors": ["directly in the selected collection variable"]
         }
       ],
       "_note": "Quick Reference summary of the reviewing-flow packs; grounded against the same canonical pages."
     },
     "skills/reviewing-lwc/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-guidelines.html",
-          "anchors": ["Lightning Data Service", "wire", "GraphQL"]
+          "anchors": ["Lightning Data Service", "GraphQL"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-conditional.html",
           "anchors": ["lwc:if", "if:true"]
         },
         {
-          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/591960-global-styling-hooks",
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-directives.html",
+          "anchors": ["may be deprecated and removed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks-dom.html",
+          "anchors": ["don't exist yet"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql.html",
+          "anchors": ["uses errors instead of error"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/slds-linter/guide/use-work-with-code-analyzer.html",
+          "anchors": ["eslint:slds"]
+        },
+        {
+          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/777f5a-global-styling-hooks",
           "anchors": ["--slds-g-", "SLDS 2", "styling hooks"]
         }
       ],
@@ -65,143 +111,307 @@
     },
     "skills/reviewing-apex/references/async.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_async_overview.htm",
-          "anchors": ["Queueable", "System.Finalizer", "Batch Apex", "future method", "Database.AllowsCallouts"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-async-overview.html",
+          "anchors": ["Queueable", "Batch Apex", "future method"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_queueing_jobs.htm",
-          "anchors": ["AsyncOptions", "MaximumQueueableStackDepth", "MinimumQueueableDelayInMinutes", "one child"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-queueing-jobs.html",
+          "anchors": ["AsyncOptions", "MaximumQueueableStackDepth", "getMinimumQueueableDelayInMinutes", "one child", "System.Finalizer", "Database.AllowsCallouts"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dedupe_queueable.htm",
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dedupe-queueable.html",
           "anchors": ["QueueableDuplicateSignature", "DuplicateSignature", "DuplicateMessageException"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm",
-          "anchors": ["asynchronous", "concurrent batch", "queueable", "50 million records"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
+          "anchors": ["asynchronous", "queueable", "50 million", "HTTP callout processing time"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors.html",
+          "anchors": ["Database.getCursor", "DailyApexCursorLimit"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors-versus-batch.html",
+          "anchors": ["parallel batch slot"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-transaction-finalizers.html",
+          "anchors": ["five times"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-callouts-timeouts.html",
+          "anchors": ["pending operations"]
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/lightning.pdf",
           "anchors": ["no longer offer an advantage", "only one continuation in progress", "three callouts"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-trigger-config.html",
+          "anchors": ["Automated Process system user"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/named-credentials/guide/get-started.html",
+          "anchors": ["principals map to user permissions"]
         }
       ]
     },
     "skills/reviewing-apex/references/aura-enabled.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_AuraEnabled.htm",
-          "anchors": ["cacheable", "AuraHandledException", "@AuraEnabled"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-annotation-auraenabled.html",
+          "anchors": ["cacheable", "@AuraEnabled"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_security_sharing_chapter.htm",
-          "anchors": ["WITH USER_MODE", "with sharing", "CRUD", "FLS"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-security-sharing-chapter.html",
+          "anchors": ["WITH USER_MODE", "with sharing", "field-level security"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-error-handling.html",
+          "anchors": ["AuraHandledException"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-expose-method.html",
+          "anchors": ["inner class"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-continuations-auraenabled.html",
+          "anchors": ["cacheable=true"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/secure-coding/guide/security-protect-application-from-csrf-vulnerabilities.html",
+          "anchors": ["during page load"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-install-handler.html",
+          "anchors": ["special system user", "async operation"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_rus_remove_nonpublic_fields_ru.htm&release=264&type=5",
+          "anchors": ["Spring '27"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/named-credentials/guide/get-started.html",
+          "anchors": ["principals map to user permissions"]
         }
       ]
     },
     "skills/reviewing-apex/references/data-access.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm",
-          "anchors": ["Total number of SOQL queries", "Total number of DML statements", "Total number of callouts", "heap size", "CPU time", "queryMore"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html",
+          "anchors": ["Total number of SOQL queries", "Total number of DML statements", "Total number of callouts", "heap size", "CPU time"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_loops_for_SOQL.htm",
-          "anchors": ["SOQL for loop", "200 records", "batches"]
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_heap_limit.htm&release=264&type=5",
+          "anchors": ["from 6 MB to 10 MB", "from 12 MB to 25 MB"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-loops-for-soql.html",
+          "anchors": ["SOQL for loop", "200 records", "batches", "queryMore"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-custom-metadata-types.html",
+          "anchors": ["first 255 characters"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-select-fields.html",
+          "anchors": ["Apex (inline and dynamic)"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-userrecordaccess.html",
+          "anchors": ["restriction rule"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-expressions-operators-understanding.html",
+          "anchors": ["locale of the context user and is case-insensitive"]
         }
       ]
     },
     "skills/reviewing-apex/references/error-handling-maintainability.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_exception_handling.htm",
-          "anchors": ["custom exception", "getMessage", "cause"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-exception-custom.html",
+          "anchors": ["custom exception", "getMessage"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_transaction_control.htm",
-          "anchors": ["setSavepoint", "rollback", "Savepoint"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-transaction-control.html",
+          "anchors": ["setSavepoint", "rollback", "releaseSavepoint"]
         }
       ]
     },
     "skills/reviewing-apex/references/security.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm",
-          "anchors": ["WITH USER_MODE", "AccessLevel.USER_MODE", "WITH SYSTEM_MODE", "default to user mode", "version 67.0"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-enforce-usermode.html",
+          "anchors": ["WITH USER_MODE", "AccessLevel.USER_MODE", "WITH SYSTEM_MODE", "version 67.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_keywords_sharing.htm",
-          "anchors": ["with sharing", "without sharing", "inherited sharing", "default"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["with sharing", "without sharing", "inherited sharing", "user mode unless system mode"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_removed_withSecurityEnforced.htm&type=5",
-          "anchors": ["WITH SECURITY_ENFORCED", "removed", "compiler error", "version 67.0"]
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_removed_withSecurityEnforced.htm&release=262&type=5",
+          "anchors": ["WITH SECURITY_ENFORCED", "removed", "version 67.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dynamic_soql.htm",
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_triggers_system_mode.htm&release=262&type=5",
+          "anchors": ["without sharing context", "version 67.0"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_default_user_mode.htm&release=262&type=5",
+          "anchors": ["overrides the calling class"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dynamic-soql.html",
           "anchors": ["Database.queryWithBinds", "escapeSingleQuotes", "bind variable"]
         }
       ]
     },
     "skills/reviewing-apex/references/testing.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing.htm",
-          "anchors": ["Test.startTest", "Test.stopTest", "@TestSetup", "SeeAllData", "runAs", "HttpCalloutMock"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-tools-start-stop-test.html",
+          "anchors": ["startTest", "stopTest"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_methods_system_assert.htm",
-          "anchors": ["Assert.areEqual", "Assert.isTrue", "Assert.fail"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-testsetup-using.html",
+          "anchors": ["@TestSetup", "SeeAllData"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_stub_api.htm",
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-tools-runas.html",
+          "anchors": ["runAs", "field-level permissions"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-restful-http-testing-dml.html",
+          "anchors": ["HttpCalloutMock", "Test.setMock"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dml-non-mix-sobjects.html",
+          "anchors": ["UserRoleId"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-dml-non-mix-sobjects-test-methods.html",
+          "anchors": ["skipped during deployment"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-class-system-assert.html",
+          "anchors": ["areEqual", "isTrue(condition", "fail(msg)"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-stub-api.html",
           "anchors": ["StubProvider", "Test.createStub"]
         }
       ]
     },
     "skills/reviewing-apex/references/trigger-design.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm",
-          "anchors": ["Trigger.new", "Trigger.oldMap", "addError", "before trigger", "after trigger", "context variables"]
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers.html",
+          "anchors": ["before trigger", "after trigger", "context variables"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-exceptions.html",
+          "anchors": ["Trigger.new", "addError"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-triggers-order-of-execution.html",
+          "anchors": ["more than one trigger"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-classes-keywords-sharing.html",
+          "anchors": ["user mode unless system mode"]
         },
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
-          "anchors": ["record-triggered", "automation density", "invocable Apex", "one automation"]
+          "anchors": ["record-triggered", "automation density", "invocable Apex"]
         }
       ]
     },
     "skills/reviewing-apex/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html",
-          "anchors": ["ConnectApi", "CartExtension", "CommerceEntitlementPolicy", "WebStore", "effectiveAccountId", "cacheable"]
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/available-extensions.html",
+          "anchors": ["Commerce_Domain_Promotions_CartCalculator", "CheckoutPlaceOrder"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/extensions.html",
+          "anchors": ["payments can't be customized with an extension"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/extension-provider-examples.html",
+          "anchors": ["not supported in before and after hook"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["scope='global'", "Priority 3"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-dev-data-model.html",
+          "anchors": ["CommerceEntitlementPolicy", "BuyerGroupMember", "WebStore"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
+          "anchors": ["PostAuth"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-webcart.html",
+          "anchors": ["IsSecondary", "CollaborationStatus"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_comm_sharecart.htm&release=264&type=5",
+          "anchors": ["October 20, 2026"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/references/comm-apex-reference/CheckoutPlaceOrder.html",
+          "anchors": ["supported only with the enhanced", "No DML or Asynchronous Processing"]
         }
       ]
     },
     "skills/reviewing-flow/references/actions-faults.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault.htm&type=5",
-          "anchors": ["fault connector", "$Flow.FaultMessage", "Customize What Happens When a Flow Fails"]
+          "anchors": ["fault connectors", "fault path is empty", "Customize What Happens When a Flow Fails"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault_default.htm&type=5",
+          "anchors": ["An unhandled fault has occurred in this flow"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_logic_fault_examples.htm&type=5",
+          "anchors": ["$Flow.FaultMessage"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["ISCHANGED", "callouts to external services"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit_transaction.htm&type=5",
+          "anchors": ["defined fault connector path"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_transaction.htm&type=5",
+          "anchors": ["Always continue in current transaction"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_custom_error.htm&type=5",
@@ -215,184 +425,373 @@
     },
     "skills/reviewing-flow/references/architecture-config.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_prep_bestpractices.htm&type=5",
-          "anchors": ["best practices", "subflow", "Custom Metadata", "before-save"]
+          "anchors": ["best practices", "subflow"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_testing.htm&type=5",
-          "anchors": ["Flow Test", "record-triggered", "assertion"]
+          "anchors": ["Flow Test", "record-triggered", "assertions"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_feature_testing.htm&type=5",
+          "anchors": ["autolaunched", "Wait elements"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_test_mock_output.htm&release=264&type=5",
+          "anchors": ["Mock outputs"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_deploy_active.htm&type=5",
+          "anchors": ["flow test coverage"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/v68.0/metadata-flow.html",
+          "anchors": ["the flow is the latest version"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit.htm&type=5",
+          "anchors": ["Versions per flow\t50"]
         }
       ]
     },
     "skills/reviewing-flow/references/loops-collections.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_filter.htm&type=5",
-          "anchors": ["Collection Filter", "Collection Sort"]
+          "anchors": ["Collection Filter"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_sort.htm&type=5",
+          "anchors": ["directly in the selected collection variable"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_transform.htm&type=5",
-          "anchors": ["Transform element", "map", "aggregate"]
+          "anchors": ["Transform element", "aggregate", "700 records", "activation-triggered flows"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_collection_filter_criteria.htm&release=264&type=5",
+          "anchors": ["returns a single record"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["These elements are supported"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_limit_transaction.htm&type=5",
-          "anchors": ["per-transaction", "SOQL queries", "DML", "elements executed"]
+          "anchors": ["per-transaction", "SOQL queries", "DML statements"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_data_get.htm&type=5",
+          "anchors": ["Only the first record", "null values appear at the beginning of the list"]
         }
       ]
     },
     "skills/reviewing-flow/references/triggers-recursion.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&type=5",
-          "anchors": ["record-triggered", "before-save", "after-save", "ISCHANGED", "Run Asynchronously"]
+          "anchors": ["record-triggered", "before-save"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_considerations_trigger_record.htm&type=5",
+          "anchors": ["ISCHANGED", "callouts to external services"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_resources_global_variables.htm&type=5",
+          "anchors": ["$Record__Prior"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_context.htm&type=5",
-          "anchors": ["system context", "without sharing", "How to Run the Flow"]
+          "anchors": ["system context", "without sharing"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_distribute_system_mode.htm&type=5",
+          "anchors": ["User Context–Enforces User Permissions", "68.0"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_scheduled_path.htm&type=5",
+          "anchors": ["$Record__Prior"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_error_codes.htm&release=264&type=5",
+          "anchors": ["SELF_RESCHEDULING_ASYNC_PATH"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_operators_condition.htm&type=5",
+          "anchors": ["Is Changed is not supported on async or scheduled paths"]
         }
       ]
     },
     "skills/reviewing-flow/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html",
-          "anchors": ["WebCart", "CartDeliveryGroup", "CommerceEntitlementPolicy", "effective account", "pricebook"]
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-dev-data-model.html",
+          "anchors": ["CommerceEntitlementPolicy", "BuyerGroupMember"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-data-model-cart.html",
+          "anchors": ["CartDeliveryGroup", "CartCheckoutSession"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
+          "anchors": ["PendingClosed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-webcart.html",
+          "anchors": ["IsSecondary", "CollaborationStatus"]
         }
       ]
     },
     "skills/reviewing-lwc/references/architecture-data.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-guidelines.html",
-          "anchors": ["Lightning Data Service", "wire", "cacheable", "GraphQL"]
+          "anchors": ["Lightning Data Service", "GraphQL"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-result-caching.html",
+          "anchors": ["cacheable"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reactivity-public.html",
-          "anchors": ["@api", "public property", "Boolean", "LWC1503"]
+          "anchors": ["@api", "public property"]
         },
         {
-          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/591960-global-styling-hooks",
-          "anchors": ["--slds-g-", "global styling hooks", "SLDS 2"]
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/js-props-boolean.html",
+          "anchors": ["Boolean"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-lightning-graphql-module.html",
+          "anchors": ["Mobile Offline"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-refreshgraphql.html",
+          "anchors": ["deprecated"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql-mutation.html",
+          "anchors": ["executeMutation"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-wire-adapters-record-ui.html",
+          "anchors": ["not for production use"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/graphql/guide/graphql-wire-lwc-namespace.html",
+          "anchors": ["automatically", "aren't updated"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lc_rus_remove_nonpublic_fields_ru.htm&release=264&type=5",
+          "anchors": ["Spring '27"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_api_graphql.htm&release=264&type=5",
+          "anchors": ["Guest user access is blocked by default"]
+        },
+        {
+          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/777f5a-global-styling-hooks",
+          "anchors": ["--slds-g-", "SLDS 2", "styling hooks"]
+        },
+        {
+          "url": "https://www.lightningdesignsystem.com/2e1ef8501/p/0213f9-component-level-styling-hooks",
+          "anchors": ["developer preview"]
         }
       ]
     },
     "skills/reviewing-lwc/references/async-events-errors.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-create-dispatch.html",
-          "anchors": ["CustomEvent", "bubbles", "composed", "detail"]
+          "anchors": ["CustomEvent", "detail property"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-propagation.html",
+          "anchors": ["bubbles", "composed"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-wire-service-about.html",
-          "anchors": ["refreshApex", "wire", "error", "notifyRecordUpdateAvailable"]
+          "anchors": ["refreshApex", "before or after the component is connected"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-notify-record-update.html",
+          "anchors": ["notifyRecordUpdateAvailable", "recordId"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-graphql-refresh.html",
+          "anchors": ["refresh"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-refreshview-api.html",
           "anchors": ["RefreshView", "lightning/refresh", "RefreshEvent"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/use-message-channel-intro.html",
-          "anchors": ["Lightning Message Service", "subscribe", "unsubscribe"]
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/use-message-channel-subscribe.html",
+          "anchors": ["subscribe", "unsubscribe"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/apex-call-imperative.html",
+          "anchors": ["Map values are not serialized"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lwc_versioning.htm&release=264&type=5",
+          "anchors": ["one version at a time"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_lwc_ai_tags_unsupported.htm&release=264&type=5",
+          "anchors": ["throws an error"]
         }
       ]
     },
     "skills/reviewing-lwc/references/lifecycle-performance.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks.html",
           "anchors": ["connectedCallback", "renderedCallback", "constructor", "errorCallback"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/perf-intro.html",
-          "anchors": ["lazy", "performance", "lwc:if"]
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks-dom.html",
+          "anchors": ["don't exist yet"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-wire-service-about.html",
+          "anchors": ["refreshApex", "before or after the component is connected"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/data-table-performance.html",
+          "anchors": ["1,000 rows and 5 columns"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-cursors.html",
+          "anchors": ["pagination cursor", "100,000 rows"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/js-dynamic-components.html",
-          "anchors": ["dynamic import", "statically analyzable"]
+          "anchors": ["dynamic import", "statically analyzable", "lightning__dynamicComponent"]
         }
       ]
     },
     "skills/reviewing-lwc/references/templates-dom.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-conditional.html",
           "anchors": ["lwc:if", "lwc:elseif", "lwc:else", "if:true"]
         },
         {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/reference-directives.html",
+          "anchors": ["may be deprecated and removed"]
+        },
+        {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-lists.html",
-          "anchors": ["for:each", "key", "iterator"]
+          "anchors": ["for:each", "key directive", "iterator"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-components-dom-work.html",
           "anchors": ["lwc:ref", "this.refs", "querySelector"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/create-components-html-expressions-considerations.html",
+          "anchors": ["managed packages", "66.0"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/events-dynamic-considerations.html",
+          "anchors": ["lwc:on", "not allowed"]
         }
       ]
     },
     "skills/reviewing-lwc/references/testing.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-jest-patterns.html",
-          "anchors": ["Jest", "flushPromises", "appendChild", "removeChild"]
+          "anchors": ["appendChild"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-jest-create-tests.html",
+          "anchors": ["removeChild"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/unit-testing-using-wire-utility.html",
-          "anchors": ["wire-service-jest-util", "emit", "error", "LDS"]
+          "anchors": ["wire-service-jest-util", "sfdx-lwc-jest", "emit()", "LDS wire adapter"]
         }
       ]
     },
     "skills/reviewing-lwc/references/commerce-b2b.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-07-03",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-display-lwc-apis.html",
-          "anchors": ["commerce/cartApi", "commerce/checkoutApi", "commerce/productApi", "commerce/actionApi", "Storefront APIs"]
+          "anchors": ["commerce/cartApi", "commerce/checkoutApi", "commerce/productApi", "commerce/actionApi", "Storefront APIs", "createCartCreateAction", "CartConfigurationContextAdapter"]
         },
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
-          "anchors": ["CheckoutComponentBase", "dispatchUpdateAsync", "dispatchCommit", "expression binding"]
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["Priority 3", "Data Providers", "scope='global'"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-d2c-comm-streamlined-place-order.html",
+          "anchors": ["PostAuth"]
         }
       ]
     },
     "skills/generating-b2b-lwc/SKILL.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-07-03",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-display-lwc-apis.html",
-          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi", "CheckoutComponentBase", "dispatchUpdateAsync", "expression binding"]
+          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["Priority 3", "Data Providers"]
         }
       ],
       "_note": "Quick Reference summary of the generating-b2b-lwc packs; grounded against the Display LWC APIs guide (the storefront module + expression-binding surface). Its expertise-basis references (component-structure, events-state-errors, accessibility-and-styling) are grounded in the repo's B2B Commerce research and tracked separately below."
     },
     "skills/generating-b2b-lwc/references/data-access.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-07-03",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-display-lwc-apis.html",
-          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi", "CheckoutComponentBase", "dispatchUpdateAsync", "expression binding"]
+          "anchors": ["commerce/cartApi", "commerce/checkoutCartApi", "commerce/checkoutApi", "commerce/actionApi", "commerce/cartImportApi", "commerce/buyerApi", "createCartCreateAction"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-checkout-checkoutsavable.html",
+          "anchors": ["useCheckoutComponent", "dispatchUpdateAsync", "dispatchCommit", "stageAction", "CHECK_VALIDITY_UPDATE", "REPORT_VALIDITY_SAVE"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-storefront-performance-best-practices.html",
+          "anchors": ["Priority 3", "Data Providers", "scope='global'"]
         }
-      ]
+      ],
+      "_note": "cartReload, checkoutSubmitOrder, isPreviewMode and isDesignMode are attested in forcedotcom/b2b-commerce-open-source-components, not in the guide."
     },
     "skills/generating-b2b-lwc/references/component-structure.md": {
       "basis": "expertise",
@@ -408,85 +807,141 @@
     },
     "skills/sf-plan/references/data-model-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-20",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://resources.docs.salesforce.com/rel1/doc/en-us/static/pdf/SF_Record-Locking-Cheatsheet_web.pdf",
-          "anchors": ["Locks only occur if lookup", "clear the value of this field"]
+          "anchors": ["Locks only occur if lookup", "clear the value of this field", "Update master record ID"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_considerations.htm&type=5",
-          "anchors": ["master-detail", "junction", "lookup", "roll-up summary"]
+          "anchors": ["master-detail", "junction", "lookup", "roll-up summary", "Recycle Bin"]
         },
         {
-          "url": "https://architect.salesforce.com/well-architected/trusted/reliable",
-          "anchors": ["large data volume", "ownership skew", "data tier", "aggregation"]
+          "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&type=5",
+          "anchors": ["Accounts using the values of related opportunities"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/salesforce-large-data-volumes-bp/guide/ldv-deployments-introduction.html",
+          "anchors": ["large data volume", "tens of millions of records"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/draes/guide/draes-group-membership-data-skew.html",
+          "anchors": ["Ownership Data Skew", "10,000 records"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/big-object-impl-guide/guide/big-object.html",
+          "anchors": ["only APIs supported for big objects"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.custommetadatatypes_relationships.htm&type=5",
           "anchors": ["Entity Definition", "Field Definition", "Metadata Relationship"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/customfield.htm",
+          "url": "https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-customfield.html",
           "anchors": ["MetadataRelationship", "metadataRelationshipControllingField", "referenceTo"]
         }
       ]
     },
     "skills/sf-plan/references/automation-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
-          "anchors": ["record-triggered", "before-save", "flow vs apex", "invocable"]
+          "anchors": ["record-triggered", "before-save", "automation density", "invocable", "risky pattern", "don't contain the record's prior state"]
         },
         {
           "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/async-processing.html",
-          "anchors": ["Queueable", "Batch", "Platform Event", "scheduled"]
+          "anchors": ["Queueable", "Batch Apex", "Platform Event", "scheduled"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=platform.relationships_considerations.htm&type=5",
-          "anchors": ["roll-up summary", "master-detail", "lookup"]
+          "url": "https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&type=5",
+          "anchors": ["Accounts using the values of related opportunities"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=001096524&type=1",
+          "anchors": ["December 31, 2025"]
         }
       ]
     },
     "skills/sf-plan/references/ui-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://developer.salesforce.com/docs/platform/lwc/guide/get-started-introduction.html",
-          "anchors": ["Lightning Web Component", "Screen Flow", "reactive"]
+          "anchors": ["Lightning web components", "choose LWC"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.flow_build_reactive_screen_flow_components.htm&type=5",
           "anchors": ["reactive screen", "Screen Flow", "components"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms.htm&type=5",
+          "url": "https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_screencmp_data_table.htm&type=5",
+          "anchors": ["Edited Rows"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_overview.htm&type=5",
           "anchors": ["Dynamic Forms", "page layout"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.dynamic_forms_limitations.htm&type=5",
+          "anchors": ["LWC-enabled", "custom templates"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_automate_flow_screen_mass_quick_action_264.htm&release=264&type=5",
+          "anchors": ["mass quick action"]
         }
       ]
     },
     "skills/sf-plan/references/integration-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-18",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.integration_patterns_and_practices.meta/integration_patterns_and_practices/integ_pat_intro_overview.htm",
+          "url": "https://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns",
           "anchors": ["Request and Reply", "Fire and Forget", "Remote Call-In", "Batch Data Synchronization", "Data Virtualization"]
+        },
+        {
+          "url": "https://architect.salesforce.com/docs/architect/decision-guides/guide/record-triggered",
+          "anchors": ["risky pattern"]
         },
         {
           "url": "https://developer.salesforce.com/docs/platform/named-credentials/guide/get-started.html",
           "anchors": ["Named Credential", "External Credential", "extensible"]
         },
         {
-          "url": "https://help.salesforce.com/s/articleView?id=sf.external_services_intro_openapi_2_3_support.htm&type=5",
-          "anchors": ["External Services", "OpenAPI 2.0", "OpenAPI 3.0"]
+          "url": "https://help.salesforce.com/s/articleView?id=platform.external_services_intro_openapi_2_3_support.htm&type=5",
+          "anchors": ["OpenAPI 2.0", "OpenAPI 3.0"]
         },
         {
-          "url": "https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/platform_events_intro.htm",
-          "anchors": ["Platform Event", "Change Data Capture", "Pub/Sub API"]
+          "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-intro.html",
+          "anchors": ["Platform Event", "Pub/Sub API"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_create.htm&type=5",
+          "anchors": ["restricted as of Spring '26"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_migrate_all_connected_apps.htm&release=264&type=5",
+          "anchors": ["ending support for connected apps"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_oauth_unpw.htm&release=264&type=5",
+          "anchors": ["February 20, 2027"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_user_agent_flow_blocked.htm&release=264&type=5",
+          "anchors": ["February 20, 2027"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_api_soap_login_retirement.htm&release=264&type=5",
+          "anchors": ["31.0 through 64.0"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_refresh_token_ttl.htm&release=264&type=5",
+          "anchors": ["30 days"]
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/lightning.pdf",
@@ -494,37 +949,77 @@
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/platform_events.pdf",
-          "anchors": ["per unique browser session", "regardless of whether the transaction succeeds", "API request allocations are consumed"]
+          "anchors": ["per unique browser session", "regardless of whether the transaction succeeds", "API request allocations are consumed", "CometD-based Streaming API connection", "Field-level security permissions don't apply"]
         },
         {
           "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_change_data_capture.pdf",
-          "anchors": ["ignores sharing settings", "View All Records"]
+          "anchors": ["ignores sharing settings", "View All Records", "Update the UI for many users"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/platform/platform-events/guide/platform-events-trigger-config.html",
+          "anchors": ["Automated Process system user"]
         }
       ]
     },
     "skills/sf-plan/references/security-decision.md": {
       "basis": "salesforce-docs",
-      "lastValidated": "2026-06-25",
+      "lastValidated": "2026-12-25",
       "sources": [
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.managing_the_sharing_model.htm&type=5",
-          "anchors": ["organization-wide default", "role hierarchy", "sharing rules", "manual sharing", "Apex managed sharing"]
+          "anchors": ["organization-wide default", "role hierarchy", "sharing rules", "manual sharing", "Apex managed sharing", "share groups"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_owd_about.htm&type=5",
-          "anchors": ["organization-wide default", "Private", "Controlled by Parent", "most restrictive"]
+          "anchors": ["organization-wide default", "Private", "Controlled by Parent"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.perm_sets_best_practices.htm&type=5",
-          "anchors": ["permission set", "profile", "recommended", "grant but not to deny"]
+          "anchors": ["permission set", "profile", "Minimum Access", "muting permission set"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.perm_set_groups_muting.htm&type=5",
+          "anchors": ["affects only users assigned to the permission set group"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&type=5",
-          "anchors": ["restriction rule", "scoped", "custom objects", "scoping rule"]
+          "anchors": ["restriction rule", "custom objects", "scoping rule", "two active restriction rules"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule_create.htm&type=5",
+          "anchors": ["Permission Criteria", "only one of the active rules is observed"]
+        },
+        {
+          "url": "https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html",
+          "anchors": ["#sharingrules) | ✔ | | | | | | |", "#restrictionrule) | ✔ | ✔ | ✔ | | ✔ | ✔ | |"]
         },
         {
           "url": "https://help.salesforce.com/s/articleView?id=platform.security_sharing_rules_guest.htm&type=5",
           "anchors": ["guest user sharing rule", "Read Only", "criteria-based"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=platform.networks_secure_guest_user_sharing.htm&type=5",
+          "anchors": ["can't be disabled"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_experiences_conceal_pii_guests.htm&release=264&type=5",
+          "anchors": ["Guest_PersonalInfo_EPIM"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_standard_sharing_reasons.htm&release=264&type=5",
+          "anchors": ["custom sharing reason"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_sharing_retain_manual.htm&release=264&type=5",
+          "anchors": ["disabled by default"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_sharing_apex_recalc.htm&release=264&type=5",
+          "anchors": ["asynchronously"]
+        },
+        {
+          "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_apex_default_user_mode.htm&release=262&type=5",
+          "anchors": ["version 67.0"]
         }
       ]
     },

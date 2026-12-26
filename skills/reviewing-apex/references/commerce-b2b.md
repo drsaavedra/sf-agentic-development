@@ -5,7 +5,7 @@
 > controllers, or SOQL/DML against Commerce objects. Apply these rules *on top of* the base Apex
 > quality rules. For the current API surface, see the
 > [B2B/B2C Commerce Developer Guide](https://developer.salesforce.com/docs/commerce/salesforce-commerce/guide/b2b-b2c-comm-dev-guide.html)
-> or fetch it via WebFetch/WebSearch.
+> or fetch it with the `sf-docs` agent or WebSearch (WebFetch gets a 403).
 
 ## ConnectApi and extension points over raw SOQL/DML
 
@@ -24,19 +24,31 @@
 - For add-to-cart, quick order, order-again, and CSV upload Apex, use `ConnectApi.CartItemInput`,
   `ConnectApi.BatchInput`, and the existing cart utility methods. Return per-line success/failure
   results, not just one aggregate status.
-- `CartExtension` calculators are extension points only (shipping, pricing, tax, inventory, validation)
-  — never call calculator classes directly from LWCs. Existing calculators may require `without
-  sharing` because Salesforce invokes them as extension points; do not change their sharing model
-  without testing the calculator in checkout.
-- Payments: server-side custom gateways implement the payment gateway adapter extension point
-  (alongside the calculator extension points). Custom payment **components** use the
-  `commerce/checkoutApi` payment functions on the LWC side.
+- A buyer can hold several open carts (`WebCart.IsSecondary`), and a cart can be shared and locked
+  by another buyer (`CollaborationStatus`, `CollaborationLockedById`, API 68.0). Flag a query that
+  takes "the" active cart by account or owner without filtering `IsSecondary`; pass the cart ID
+  instead.
+- `CartExtension` calculators are extension points only (pricing, promotions, inventory, shipping,
+  tax; cart validation at place order is `CartExtension.CheckoutPlaceOrder.validate`, which runs
+  only with the Place Order Actions API, not the older Checkout Orders API; flag DML, async Apex or
+  a second callout in it) — never call calculator classes directly from LWCs. Do not change an
+  existing calculator's sharing model without testing it in checkout.
+- In a `ConnectApi.BaseEndpointExtension` provider, flag any DML in a before or after hook, and any
+  callout in an after hook other than `afterGet`: both fail the operation.
+- Payments: server-side custom gateways implement the `commercepayments.PaymentGatewayAdapter`
+  interface. Payments cannot be customized with a Commerce extension. Custom payment **components**
+  use the `commerce/checkoutApi` payment functions on the LWC side.
+- With streamlined place order (the default for B2B LWR stores created in Summer '25 or later), a
+  PostAuth request from a custom payment integration returns 200 and does nothing. Flag a custom
+  gateway that depends on PostAuth there; the sequence is Prepare Order, Prepare Payment, Submit
+  Order.
 
 ## Caching and the Apex call budget
 
-- Annotate storefront Apex reads with `@AuraEnabled(cacheable=true, scope='global')` to enable CDN and
-  browser caching where the response is CDN-safe; use `cacheable=true` alone when CDN caching is
-  inappropriate. Tailor custom (BFF) Apex to the specific pages that use it.
+- Annotate storefront Apex reads with `@AuraEnabled(cacheable=true)`. Add `scope='global'`, which
+  caches on the CDN for everyone, only when the result is identical for every visitor. Flag it on
+  any account-, sharing- or FLS-filtered read: one buyer's data would reach another. Tailor custom
+  (BFF) Apex to the specific pages that use it.
 - Limit custom Apex calls to fewer than three per interaction; aggregate or batch related data into a
   single call rather than multiple requests. Prefer Platform Cache over direct database access and
   minimize SOQL by batching.

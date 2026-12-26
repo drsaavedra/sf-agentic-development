@@ -6,10 +6,11 @@
 //   - cross-checks each against scripts/reference-sources.json,
 //   - flags packs that are UNTRACKED (not classified), NEVER-VALIDATED, STALE
 //     (lastValidated older than stalenessDays), or whose manifest file is MISSING,
+//   - notes (never fails) when the maintainer's own lessons were last mined over lessonsDueDays ago,
 //   - prints a re-grounding worklist and exits non-zero when the release gate trips.
 //
 // What it does NOT do: semantically fact-check the prose. Re-grounding is a maintainer step —
-// fetch each pack's `sources` via WebFetch/WebSearch, update the pack, and bump
+// fetch each pack's `sources` (see the regrounding-references skill), update the pack, and bump
 // `lastValidated`. This script tells you WHICH packs need that and against WHICH sources.
 //
 // Usage:  node scripts/validate-references.js [--strict] [--today=YYYY-MM-DD]
@@ -61,15 +62,29 @@ function walkMarkdown(dir, prefix = '') {
   return out;
 }
 
+// A real YYYY-MM-DD date as UTC midnight, or null.
+function parseDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+  const when = new Date(text + 'T00:00:00Z');
+  // The round trip rejects a day that does not exist: 2026-02-30 would roll over to March.
+  return !Number.isNaN(when.getTime()) && when.toISOString().startsWith(text) ? when : null;
+}
+
+// One day of slack: the maintainer writes a local date, which can be a day ahead of UTC.
+function inFuture(when, today) {
+  return when.getTime() - today.getTime() > 86400000;
+}
+
 function daysBetween(a, b) {
   return Math.floor((a.getTime() - b.getTime()) / 86400000);
 }
 
-// Pure classifier — returns { errors, warnings, ok } given the manifest, the discovered files,
+// Pure classifier — returns { errors, warnings, notices, ok } given the manifest, the discovered files,
 // and "today". Kept side-effect-free so it can be unit-tested.
 function classify(manifest, files, today) {
   const errors = [];
   const warnings = [];
+  const notices = [];
   const ok = [];
   const tracked = manifest.references || {};
   const staleDays = typeof manifest.stalenessDays === 'number' ? manifest.stalenessDays : 180;
@@ -102,23 +117,30 @@ function classify(manifest, files, today) {
       warnings.push(`NEVER VALIDATED: ${file} — re-ground against ${sourceList(sources)} then set lastValidated`);
       continue;
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.lastValidated)) {
-      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not YYYY-MM-DD`);
+    const when = parseDate(entry.lastValidated);
+    if (!when || inFuture(when, today)) {
+      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a past YYYY-MM-DD date`);
       continue;
     }
-    const when = new Date(entry.lastValidated + 'T00:00:00Z');
-    if (Number.isNaN(when.getTime())) {
-      errors.push(`BAD DATE: ${file} — lastValidated "${entry.lastValidated}" is not a real date`);
-      continue;
-    }
-    const age = daysBetween(today, when);
+    const age = Math.max(0, daysBetween(today, when));
     if (age > staleDays) {
       errors.push(`STALE (${age}d > ${staleDays}d): ${file} — re-ground against ${sourceList(sources)} then bump lastValidated`);
     } else {
       ok.push(`${file} (validated ${entry.lastValidated}, ${age}d ago)`);
     }
   }
-  return { errors, warnings, ok };
+
+  // A separate chore from re-grounding, so it is a notice: never a warning, never a --strict failure.
+  if (manifest.lessonsMinedThrough !== undefined) {
+    const when = parseDate(manifest.lessonsMinedThrough);
+    const dueDays = manifest.lessonsDueDays ?? 30;
+    if (!when || inFuture(when, today)) {
+      errors.push(`BAD DATE: lessonsMinedThrough "${manifest.lessonsMinedThrough}" is not a past YYYY-MM-DD date`);
+    } else if (daysBetween(today, when) > dueDays) {
+      notices.push(`LESSONS DUE: mined through ${manifest.lessonsMinedThrough} — run the mining-lessons skill`);
+    }
+  }
+  return { errors, warnings, notices, ok };
 }
 
 function sourceList(sources) {
@@ -131,17 +153,27 @@ function loadManifest(p) {
 
 function main() {
   const args = process.argv.slice(2);
+  const unknown = args.filter((a) => a !== '--strict' && !a.startsWith('--today='));
+  if (unknown.length) {
+    console.error(`Unknown argument: ${unknown.join(' ')}. Usage: [--strict] [--today=YYYY-MM-DD]`);
+    process.exit(2);
+  }
   const strict = args.includes('--strict');
   const todayArg = (args.find((a) => a.startsWith('--today=')) || '').split('=')[1];
-  const today = todayArg ? new Date(todayArg) : new Date();
+  const today = todayArg === undefined ? new Date() : parseDate(todayArg);
+  if (!today) {
+    console.error(`--today "${todayArg}" is not a YYYY-MM-DD date`);
+    process.exit(2);
+  }
 
   const manifest = loadManifest(manifestPath);
   const files = discoverReferenceFiles(root);
-  const { errors, warnings, ok } = classify(manifest, files, today);
+  const { errors, warnings, notices, ok } = classify(manifest, files, today);
 
   for (const line of ok) console.log('  ok    ' + line);
   for (const line of warnings) console.log('  warn  ' + line);
   for (const line of errors) console.log('  FAIL  ' + line);
+  for (const line of notices) console.log('  note  ' + line);
 
   console.log(
     `\nreference packs: ${files.length} | ok: ${ok.length} | warnings: ${warnings.length} | failures: ${errors.length}`
@@ -150,14 +182,14 @@ function main() {
   const failing = errors.length > 0 || (strict && warnings.length > 0);
   if (failing) {
     console.error(
-      '\nRelease gate: re-ground the flagged packs against their tracked sources (WebFetch/WebSearch), ' +
-        'update them, and bump lastValidated in scripts/reference-sources.json.'
+      '\nRelease gate: re-ground the flagged packs against their tracked sources (see the regrounding-references skill), ' +
+        'update them, and bump lastValidated in scripts/reference-sources.json. Fix a BAD DATE in the same file.'
     );
     process.exit(1);
   }
-  console.log('\nAll tracked reference packs are current.');
+  if (!warnings.length) console.log('\nNo tracked pack is past its age limit. After a Salesforce release, re-check them all anyway.');
 }
 
 if (require.main === module) main();
 
-module.exports = { discoverReferenceFiles, classify, loadManifest, manifestPath };
+module.exports = { discoverReferenceFiles, classify, loadManifest, manifestPath, parseDate };

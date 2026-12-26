@@ -31,19 +31,19 @@ Scan every artifact against this checklist.
 | LWC: `splice(indexOf(obj), 1)` / `includes(obj)` on copied objects | Match by key with `findIndex`; guard `-1` |
 | LWC: `checked={false}` to reset a ticked box | Reset `input.checked` imperatively |
 | LWC: `on*` binding to an undefined method | Silent at compile, deploy and runtime — check each binding resolves |
-| LWC: `if:true`/`if:false` | Superseded, slated for removal — use `lwc:if` / `lwc:elseif` / `lwc:else` |
+| LWC: `if:true`/`if:false` | No longer recommended, may be removed — use `lwc:if` / `lwc:elseif` / `lwc:else` |
 | LWC: mutating wire data | Shallow-copy first (`{ ...data }`); wire data is frozen |
 | LWC: `JSON.parse(JSON.stringify())` copy | Shallow-copy the level you edit; never JSON round-trip |
 | LWC: `querySelector` for owned elements | `lwc:ref` + `this.refs` (not in `connectedCallback` or `for:each`) |
-| LWC: DOM access in constructor | Move to `connectedCallback` or `renderedCallback` |
+| LWC: template query (`this.template`, `this.refs`) in constructor or `connectedCallback` | Move to `renderedCallback`; children don't exist earlier. Host access and listeners stay in `connectedCallback` |
 | LWC: connectedCallback fires twice | Guard with `if (this._initialized) return` |
 | LWC: renderedCallback mutation | Gate with `if (this._hasRendered) return`; avoid reactive mutations there |
-| LWC: `@api`/wire read too early | `@api` is `undefined` in the constructor; wire data arrives after connection — react in the wired function or a getter |
+| LWC: `@api`/wire read too early | `@api` is `undefined` in the constructor; wire data can arrive before or after connection — react in the wired function or a getter |
 | LWC: no error boundary | `errorCallback(error, stack)` on the container; log and render fallback UI |
-| LWC: no error branch | Handle both `data` and `error` on every wire / promise |
+| LWC: no error branch | Handle both `data` and `error` on every wire / promise; the GraphQL wire and `executeMutation` return `errors`, not `error` |
 | LWC: raw error in UI | Normalize via `reduceErrors`-style util; shared error component |
 | LWC: custom form validation UI | `reportValidity()` / `setCustomValidity()` on base components |
-| LWC: stale UI after DML | `refreshApex` (wired Apex) / `notifyRecordUpdateAvailable` (LDS) / RefreshView API (cross-component) |
+| LWC: stale UI after DML | `refreshApex` (wired Apex) / `notifyRecordUpdateAvailable` (LDS) / `refresh` from the wire result (`lightning/graphql`) / RefreshView API (cross-component) |
 | LWC: object arg into an untyped Apex `Object` / `Map<String,Object>` param | Match the Apex inbound type — send primitives / `Map<String,String>`; untyped `Object` params fail JSON deserialization and the arg arrives `null` |
 | LWC: bare `Event` / object in `detail` | `CustomEvent` with primitive payload; copy objects; pass record Id only |
 | LWC: `window.location` navigation | `NavigationMixin` from `lightning/navigation` |
@@ -65,7 +65,7 @@ Scan every artifact against this checklist.
 | LWC test: asserting internal state | Black-box: assert DOM and events; never add `@api` for tests |
 | LWC test: wire never emits | Append to `document.body` first; `await flushPromises()` |
 | LWC test: stale state between tests | `document.body.removeChild(element)` in `afterEach` |
-| LWC test: hand-rolled LDS mock | Derive from real UI API snapshot; use wire-service-jest-util |
+| LWC test: hand-rolled LDS mock | Derive from real UI API snapshot; emit through `sfdx-lwc-jest` |
 | LWC test: `toEqual` on DOM nodes / `clearAllMocks` with `Once` mocks | `toBe` for identity; `mockReset()` drains queued values |
 | LWC test: only 1–3 row fixtures | Add one fixture at production size |
 
@@ -94,5 +94,5 @@ This skill owns the LWC side of a review. Delegate the rest:
 |---|---|
 | Component is backed by an `@AuraEnabled` Apex controller | `reviewing-apex` — load alongside; this skill reviews the consumer, `reviewing-apex` reviews the Apex contract |
 | Component targets `lightning__FlowScreen`, or launches/embeds a Flow (`lightning-flow`, `lightning/flowSupport`) | `reviewing-flow` — load alongside to review the Flow side of the integration |
-| Audit the component for SLDS compliance | SLDS docs (lightningdesignsystem.com) via WebFetch — check blueprints, styling hooks, utility classes |
+| Audit the component for SLDS compliance | SLDS Linter — `npx @salesforce-ux/slds-linter lint`, or `sf code-analyzer run --rule-selector eslint:slds --workspace <path>`; SLDS docs (lightningdesignsystem.com) for blueprints and hooks |
 | Static analysis (ESLint, RetireJS) over the reviewed code | Code Analyzer CLI — `sf code-analyzer run --target <files>` |

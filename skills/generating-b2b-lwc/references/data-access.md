@@ -1,4 +1,4 @@
-# Data Access — the no-Apex ladder, expression bindings, module surface, and mutations
+# Data Access — the Apex-last ladder, expression bindings, module surface, and mutations
 
 > Part of `generating-b2b-lwc` — see SKILL.md for the always-on Quick Reference and routing. This
 > file owns **where a storefront component's data comes from and how it writes back**. Bundle
@@ -6,19 +6,17 @@
 > undefined-guard idioms, processing flags, and error normalization live in
 > `references/events-state-errors.md`; a11y and styling in `references/accessibility-and-styling.md`.
 
-## The one rule above all others: never reach Apex
+## The one rule above all others: Apex is the last rung
 
-A storefront LWC gets **every** server need — reads and writes — from the platform
+A storefront LWC gets cart, product, search, order and checkout data — reads and writes — from the
 `commerce/*` / `experience/*` module surface or from Experience-Builder expression binding. **Do not
-import `@salesforce/apex/*`.** Not for a read that "looks like" it wants an `@AuraEnabled` controller,
-not for a mutation, not for a custom BFF query. Every server data path a storefront needs already
-exists behind a `commerce/*` module or an expression root.
+import `@salesforce/apex/*` for any of it.**
 
-If a data need seems to require Apex, that is a signal the need is either already served by an
-existing module you haven't found yet, or genuinely belongs server-side *behind* one — not in a
-generated controller. The only server-registration reach in practice is fully wrapped behind
-`commerce/selfRegistrationApi` (its `selfRegister` export is imported aliased as `selfRegisterApex`,
-but it is still not a `@salesforce/apex/*` import). Treat Apex as the rung you never actually reach.
+Apex is for data that no data provider or Commerce client API covers: custom objects and integration
+data. Then make fewer than three calls, and annotate the read `@AuraEnabled(cacheable=true)`. Add
+`scope='global'` only when the result is identical for every visitor: it is cached on the CDN and
+shared, so account-, sharing- or FLS-filtered data would reach other buyers. A custom-object write
+is an imperative call to an `@AuraEnabled` method without `cacheable`.
 
 ## The data-access ladder — climb in order, stop at the first rung that fits
 
@@ -30,13 +28,14 @@ this ladder and stop at the first rung that fits:
 | (a) | **Expression-bound `@api` property** (`default="{!...}"`) | The Experience-Builder page/record context already owns the data. The default and dominant channel for page-placed components. |
 | (b) | **`@wire` a `commerce/*` / `experience/*` adapter** | The page context does *not* own the data — the component runs outside the provider tree, needs live/interactive data, or fetches supplementary records. |
 | (c) | **Imperative `commerce/*` call** (`actionApi` dispatch or a direct module function) | A write, or a read a component must fetch itself outside a page context. |
-| (d) | **Apex** | Never. See above. |
+| (d) | **Apex** | Last resort: data no module or provider exposes. See above. |
 
 ### Rung (a) — expression-bound `@api` properties (the default)
 
-A builder-placeable component declares an `@api` property whose `js-meta.xml` `default` is a `{!...}`
-expression; the page/record context resolves it at runtime and pushes JSON in through the property
-setter. Prefer this over `@wire` **wherever the platform's page context already owns the data**:
+A builder-placeable component declares an `@api` property whose `js-meta.xml` `default` is a
+`{!...}` expression; the page/record context resolves it at runtime and pushes the resolved object
+in through the property setter. Prefer this over `@wire` **wherever the platform's page context
+already owns the data**:
 
 - A checkout leaf binds `checkoutDetails={!Checkout.Details}` rather than wiring an adapter.
 - A product-detail component binds `product={!Product.Details}` rather than wiring `ProductAdapter`.
@@ -66,7 +65,7 @@ are cross-cutting *context*, not primary domain data (`AppContextAdapter`, `Sess
 Writes never go through a wire — they take one of the four mutation shapes below. A read a component
 must own itself (outside any page context) also lives here.
 
-### Rung (d) — Apex: never. See the top of this file.
+### Rung (d) — Apex: last resort. See the top of this file.
 
 ## The undefined-on-first-render contract
 
@@ -92,8 +91,8 @@ for *reading* the data:
 Every expression **root**, the data tree it exposes, and a sample of attested paths. Roots are **not
 interchangeable** — bind the root matching *where the component is meant to be dropped* (a
 promotion-scoped leaf binds `{!Promotion.*}`, not `{!Cart.*}`). All expression-bound properties are
-typed `String`/`string`: the platform serializes the resolved object to a JSON string that the setter
-parses.
+declared `type="String"` in the meta file, but the setter receives the resolved **object** — never
+`JSON.parse` it.
 
 | Expression root | Data tree it exposes | Attested paths (sample) |
 |---|---|---|
@@ -117,9 +116,10 @@ parses.
 | `{!Marketing.Subscriptions...}` | Marketing / communication consent | `Marketing.Subscriptions`, `Marketing.Subscriptions.communications` |
 | `{!recordId}` | Standard record-page id (only non-commerce root) | `recordId` |
 
-Also attested as single-bundle roots with the same `String`-typed JSON-binding shape: `{!QuoteSummary}`,
-`{!OrderSummary}`, `{!OrderLineItem}`, `{!Markets.*}` (country picker), `{!NavMenu.MenuItems}` (links
-list), `{!I18n.Countries}` (address card), `{!ShopperAgentContext.Details}` (side-panel manager).
+Also attested as single-bundle roots with the same `String`-declared binding shape:
+`{!QuoteSummary}`, `{!OrderSummary}`, `{!OrderLineItem}`, `{!Markets.*}` (country picker),
+`{!NavMenu.MenuItems}` (links list), `{!I18n.Countries}` (address card),
+`{!ShopperAgentContext.Details}` (side-panel manager).
 
 ### Worked `js-meta.xml` examples
 
@@ -189,8 +189,8 @@ edit the fixed string, because the platform resolves this exact text:
 
 ## Module surface — the `commerce/*` and `experience/*` APIs
 
-Nineteen distinct `commerce/*` modules and nine `experience/*` modules cover the whole storefront
-data surface. Two naming traps to hold throughout:
+The tables below list the `commerce/*` and `experience/*` modules a storefront uses. Two naming
+traps to hold throughout:
 
 1. **`commerce/checkoutApi` and `commerce/checkoutCartApi` are different modules** with different
    contracts. `checkoutApi` is the **in-container** checkout-engine module (base classes, enums,
@@ -204,22 +204,24 @@ data surface. Two naming traps to hold throughout:
 
 | Module | What it is / key exports | Note |
 |---|---|---|
-| `commerce/contextApi` | Cross-cutting app/session context — `AppContextAdapter`, `SessionContextAdapter` (both `@wire`). Guest-vs-logged-in, feature flags, currency/shipping-country config, effective-account id. | The most broadly used commerce module. Context that **gates behavior**, not primary domain data. |
-| `commerce/actionApi` | The imperative **page-context mutation** surface — `dispatchAction`, `dispatchActionAsync`, and a family of `create<X>Action` factories (`createCartItemAddAction`, `createCartItemDeleteAction`, `createProductQuantityUpdateAction`, `createWishlistItemAddAction`, `createCartEditAction`, …). | **Not** imported anywhere in the order, quote, or subscription families — those use direct imperative calls. |
+| `commerce/contextApi` | Cross-cutting app/session context — `AppContextAdapter`, `SessionContextAdapter`, `CartConfigurationContextAdapter` (API 68.0) (all `@wire`), and imperative `getAppContext()` / `getSessionContext()`. Guest-vs-logged-in, feature flags, currency/shipping-country config, effective-account id. | The most broadly used commerce module. Context that **gates behavior**, not primary domain data. |
+| `commerce/actionApi` | The imperative **page-context mutation** surface — `dispatchAction`, `dispatchActionAsync`, and a family of `create<X>Action` factories (`createCartItemAddAction`, `createCartItemDeleteAction`, `createProductQuantityUpdateAction`, `createWishlistItemAddAction`, `createCartEditAction`, …). | **Not** imported in the order-summary, quote, or subscription families — those use direct imperative calls. |
 | `commerce/dataEventApi` | Decoupled analytics/telemetry — `dispatchDataEvent` + `create<X>DataEvent` factories, search-correlation helpers. | Fired **alongside**, never instead of, a read or mutation. Never a data-fetch path. |
-| `commerce/checkoutCartApi` | Container-less cart/checkout — adapters `CartStatusAdapter`, `CartContentsAdapter`, `CartAdapter`, `CheckoutAdapter`; imperative `cartItemAdd`/`cartItemsAdd`, `cartItemUpdate`, `cartItemDelete`, `cartCreate`, `cartDelete`, `getCarts`, `cartStatusUpdate`, `checkoutLoadAsyncPoll`, `checkoutUpdate`, `checkoutReload`, `checkoutPlaceOrder`, `toCommerceError`. | Cart **creation** has no `create…Action` factory — call `cartCreate()` imperatively. |
-| `commerce/checkoutApi` | In-container checkout-engine module — `CheckoutComponentBase`, `CheckoutContainerBase`, `CheckoutError`, `CheckoutStage`, `CheckoutStatus`, `checkoutStatusIsReady`, `applyProcessShippingResult`, `postAuthorizePayment`, `isSameAvailableDeliveryMethods`. | Distinct from `checkoutCartApi` (trap 1). Base classes a leaf extends inside the engine tree. |
+| `commerce/checkoutCartApi` | Container-less cart/checkout — adapters `CartStatusAdapter`, `CartContentsAdapter`, `CartAdapter`, `CheckoutAdapter`; imperative `cartItemAdd`/`cartItemsAdd`, `cartItemUpdate`, `cartItemDelete`, `cartCreate`, `cartDelete`, `getCarts`, `cartStatusUpdate`, `checkoutLoadAsyncPoll`, `checkoutUpdate`, `checkoutReload`, `checkoutPlaceOrder`, `checkoutSubmitOrder` (streamlined place order), `cartReload`, `toCommerceError`. (`checkoutSubmitOrder` and `cartReload` are used in Salesforce's component source, not listed in the guide.) | `cartCreate()` outside a provider; inside one, dispatch `createCartCreateAction` (API 67.0). Without `cartId` a call uses the buyer's default cart, which is right for a plain add to cart; pass it when the component works on a specific saved or shared cart. |
+| `commerce/checkoutApi` | In-container checkout-engine module — `useCheckoutComponent` (the documented mixin) and `CheckoutComponentBase`, `CheckoutContainerBase`, `CheckoutError`, `CheckoutStage`, `CheckoutStatus`, `checkoutStatusIsReady`, `applyProcessShippingResult`, `postAuthorizePayment`, `isSameAvailableDeliveryMethods`. | Distinct from `checkoutCartApi` (trap 1). Base classes a leaf extends inside the engine tree. Under streamlined place order (the default for B2B LWR stores created in Summer '25 or later), `postAuthorizePayment` from a **custom payment integration** returns 200 without calling the gateway, so do not read it as an authorization; use the Prepare Payment API. Salesforce Payments redirect flows still need it. |
 | `commerce/productApi` | **Read-only** product-data adapters — `ProductAdapter`, `ProductPricingAdapter`, `ProductInventoryLevelsAdapter`, `ProductChildrenAdapter`, `ProductRecommendationsAdapter`, `ProductTaxAdapter`, `ProductSearchAdapter`, `ProductSearchSuggestionAdapter`, `ProductPricingCollectionAdapter`, `ProductCategoryPathAdapter`. | Spread thin — each adapter serves only one to three bundles. PDP data usually arrives via `{!Product.*}` binding instead. |
 | `commerce/cartApi` | A second, distinct cart module — `CartStatusAdapter` (a different export from the `checkoutCartApi` one — trap 2), `addItemToCart`, `refreshCartSummary`, `CheckoutDeliveryGroupCartItemsAdapter`. | `refreshCartSummary()` is the explicit cart-refresh call after an out-of-context mutation. |
+| `commerce/cartImportApi` | CSV cart import (API 68.0) — `uploadContentVersion`, `fetchMapperConfig`, `startImportJob`, `fetchImportJobResults`, `cancelImportJob`. | Asynchronous; results come back as row-level errors. |
+| `commerce/buyerApi` | `searchBuyers` (API 68.0) — find collaborators for a shared cart. | Rejected unless Share Cart is enabled for the store. |
 | `commerce/subscriptionApi` | Subscription lifecycle — `amendSubscription`, `renewSubscription`, `unsubscribeItem`, `updateSavedPaymentMethod`, `getARCToastMsg` (shared Amend/Renew/Cancel error normalizer), `ChildSubscriptionsAdapter`, `SubscriptionActionHistoryAdapter`. | |
 | `commerce/quoteApi` | Quote-to-cart conversion — `createCartFromQuote({ quoteId, operationType })`, `refreshQuoteDetail({ quoteId })`. | |
 | `commerce/myAccountApi` | Saved-address / profile — `MyAccountAddressDetailAdapter`, `MyAccountProfileAdapter`, `MyAccountAddressesAdapter` (`@wire`); imperative `createMyAccountAddress`, `updateMyAccountAddress`, `deleteMyAccountAddress`. | |
 | `commerce/effectiveAccountApi` | B2B account-switching — `ManagedAccountsAdapter` (`@wire`), imperative `loadEffectiveAccounts(options)`, and an `effectiveAccount` singleton exposing `.accountId` and a `.update(id, name)` setter. | See effective-account rule below. |
 | `commerce/wishlistApi` | `WishlistsAdapter`, `addItemToWishlist`, `deleteItemFromWishlist`. | 1–2 bundles. |
-| `commerce/promotionApi` | `PromotionApplicableAdapter` — wired off a computed cart-preview payload to fetch would-be promo pricing before add-to-cart. | 1–2 bundles. Pricing comes from the server, not the client. |
+| `commerce/promotionApi` | `getPromotionPricingCollection` (server-evaluated promo prices for several products) and `PromotionApplicableAdapter` — wired off a computed cart-preview payload to fetch would-be promo pricing before add-to-cart. | 1–2 bundles. Pricing comes from the server, not the client. |
 | `commerce/loginApi` | `getSiteKey`, `initUser`, `registerBuyer`, `verifyUser` (passwordless-login / reCAPTCHA). | 1–2 bundles. |
-| `commerce/orderApi` | `startReOrder({ orderSummaryId, … })`. Order **reads** are `{!Order.*}` expression-bound, not adapter-fetched. | 1–2 bundles. |
-| `commerce/activitiesApi` | Search-activity tracking — `trackViewSearchSuggestion`, `trackClickCategory`, `trackClickSearch`. | 1–2 bundles. |
+| `commerce/orderApi` | `startReOrder({ orderSummaryId, … })`, guest `authorizeOrderSummaryAccess`, and `OrderAdapter` / `OrdersAdapter` / `OrderItemsAdapter`. On the order summary page bind `{!Order.*}` instead. | 1–2 bundles. |
+| `commerce/activitiesApi` | Shopper-activity tracking for Einstein — `trackViewProduct`, `trackAddProductToCart`, `trackViewReco`, `trackClickReco`, plus search (`trackViewSearchSuggestion`, `trackClickCategory`, `trackClickSearch`). Keep it wired when you replace a standard component. | 1–2 bundles. |
 | `commerce/breadcrumbsApi` | `BreadcrumbsAdapter`. | 1 bundle. |
 | `commerce/consentApi` | `hasBlanketConsent` / `needsBlanketConsent` / `setBlanketConsent` (cookie-consent banner). | 1 bundle. |
 | `commerce/selfRegistrationApi` | `selfRegister` (imported aliased `selfRegisterApex`) — the one indirect server-registration reach; still not a `@salesforce/apex/*` import. | 1 bundle. |
@@ -229,7 +231,7 @@ data surface. Two naming traps to hold throughout:
 | Module | What it is / key exports |
 |---|---|
 | `experience/styling` | `generateStyleProperties` — converts builder design tokens into inline style properties. (Styling detail is `references/accessibility-and-styling.md`.) The single most-imported `experience/*` module. |
-| `experience/clientApi` | Form-factor / builder-preview detection — `getFormFactor` (`@wire`), `isDesignMode`. Use `isDesignMode` to short-circuit loading state on the builder canvas and to guard mutations in preview. |
+| `experience/clientApi` | Form-factor / builder-preview detection — `getFormFactor` (`@wire`), `isDesignMode`, `isPreviewMode` (boolean constants, not functions). Use `isDesignMode` to short-circuit loading state on the builder canvas, and check both before any mutation. |
 | `experience/resourceResolver` | `resolve()` — turns a CMS-relative media URL into an absolute one. |
 | `experience/internationalizationApi` | `getI18nCountries` (`@wire`) — country/state option data for address forms. |
 | `experience/picture` | `createImageDataMap(url, sizes)` — builds a responsive `<experience-picture>` image map (paired with `resourceResolver`). |
@@ -248,10 +250,11 @@ singleton's `.update(id, name)` setter.
 
 ## Mutation patterns
 
-Writes never go through a `@wire`. There are **four** mutation shapes, and the choice is governed by
-*where the component sits relative to a data provider*. All four share one discipline: a local
-processing flag set before the async work and cleared on **both** success and failure, so a spinner
-never hangs on error (flag mechanics are in `references/events-state-errors.md`).
+Writes never go through a `@wire`. For commerce data there are **four** mutation shapes (a
+custom-object write is an imperative Apex call), and the choice is governed by *where the component
+sits relative to a data provider*. All four share one discipline: a local processing flag set before
+the async work and cleared on **both** success and failure, so a spinner never hangs on error (flag
+mechanics are in `references/events-state-errors.md`).
 
 ### Shape 1 — `commerce/actionApi` dispatch (page-context mutations)
 
@@ -266,8 +269,11 @@ Clear the processing flag in **both** `onSuccess` and `onError`. Use `dispatchAc
 when the caller needs the resolved value back (e.g. an edit path that awaits
 `dispatchActionAsync(createCartEditAction(...))`). The minimal form omits callbacks entirely —
 `dispatchAction(this, createCartItemDeleteAction(event.detail))`. **The refresh is implicit:** on
-success the page provider re-emits the updated `{!...}` payloads to all bound siblings. **No consumer
-re-queries** — a manual re-fetch on a bound component is redundant.
+success the page provider re-emits the updated `{!...}` payloads to all bound siblings. **No
+consumer re-queries** — a manual re-fetch on a bound component is redundant. The exception is a
+cart-level action (make primary, convert to secondary, clear content) or a change made in a modal or
+import job: follow it with `cartReload()` from `commerce/checkoutCartApi`. A clear runs
+asynchronously, so when the result still shows it in progress, reload again once it finishes.
 
 ### Shape 2 — direct imperative module calls (out-of-context components)
 
@@ -281,19 +287,27 @@ targeted reload call:
 - quote-to-cart: `await createCartFromQuote(...)` then `refreshQuoteDetail({ quoteId })`;
 - cart-level edits: `cartReload()` after the edit.
 
-A related refresh idiom is **event-subscription**: a cart badge subscribes to `actionApi` cart hooks
-(`onAddItemToCart`, `onCartItemDelete`, …) to update its count optimistically without re-querying.
+A related refresh idiom is **event-subscription**: a cart badge subscribes to
+`commerce/checkoutCartApi` cart hooks (`onAddItemToCart`, `onCartItemDelete`, …) to update its count
+optimistically without re-querying.
 
 ### Shape 3 — the checkout-engine contract (`dispatchUpdateAsync` → `dispatchCommit`)
 
-Leaves inside the checkout container tree (extending `CheckoutComponentBase` from
-`commerce/checkoutApi`) use a two-phase **stage-then-commit** mutation, **never** `actionApi`. A field
-change follows a uniform *clear-error → await stage → commit → set-or-clear error* chain:
+Leaves inside the checkout container tree (extending `useCheckoutComponent(LightningElement)` or
+`CheckoutComponentBase` from `commerce/checkoutApi`) use a two-phase **stage-then-commit** mutation,
+**never** `actionApi`. A field change follows a uniform *clear-error → await stage → commit →
+set-or-clear error* chain:
 
 ```js
 await this.dispatchUpdateAsync({ ... });
 this.dispatchCommit();
 ```
+
+A leaf that holds input also implements **`stageAction(checkoutStage)`**, returning a promise of
+`true` or `false`. The engine calls it for every stage, and `false` blocks processing, so return
+`true` for each stage the leaf has no interest in. Return `checkValidity()` on
+`CHECK_VALIDITY_UPDATE` and `reportValidity()` on `REPORT_VALIDITY_SAVE`; without them, an empty
+required field blocks nothing. Compare stages by equality only, since they are unordered.
 
 Errors are raised and cleared per-field through `dispatchUpdateErrorAsync({ groupId, type?, exception? })`,
 scoped by a `groupId` (`DbbPayment`, `DbbDeliveryMethod`, …). Free-text fields **debounce the commit**
@@ -315,7 +329,8 @@ narrow shape, reserved for components outside the `CheckoutComponentBase` tree.
 
 Pick the refresh strategy that matches **how the component reads** — never mix them:
 
-- Expression-bound (rung a) → the provider re-resolves (Shape 1 / Shape 3). Do not re-fetch.
+- Expression-bound (rung a) → the provider re-resolves (Shape 1 / Shape 3). Do not re-fetch, except
+  after the cart-level actions named in Shape 1.
 - Imperative / out-of-context (rung c) → issue an explicit `refresh…()` / `…Reload()` call (Shape 2)
   or push a polled payload onto a child (Shape 4).
 
@@ -331,7 +346,7 @@ calculated locally.
 
 ## Worked skeleton — container binds an expression, renders one `*Ui`
 
-An outer **container** owns the expression binding and passes the parsed value down to a
+An outer **container** owns the expression binding and passes the resolved value down to a
 presentation-only `*Ui` child as a **plain** (non-expression) `@api` prop. The child carries no
 expression default, no `<targets>`, and no `@wire` — expression binding lives on the container only.
 (The full container/`*Ui` split, and the `*Ui`'s constraints, are in
@@ -343,26 +358,17 @@ Container `js-meta.xml` (the binding):
 <property name="product" type="String" default="{!Product.Details}"></property>
 ```
 
-Container JS — parse in the setter, guard `undefined`, pass down:
+Container JS — guard `undefined`, pass down:
 
 ```js
 import { LightningElement, api } from 'lwc';
 
 export default class ExampleProductContainer extends LightningElement {
-    _product;
-
-    @api
-    get product() {
-        return this._product;
-    }
-    set product(value) {
-        // Expression-bound: `value` is a JSON string, and is `undefined` on first render.
-        this._product = value ? JSON.parse(value) : undefined;
-    }
+    // Expression-bound: the resolved object, `undefined` on first render ("not loaded yet").
+    @api product;
 
     get hasProduct() {
-        // "loaded" is a defined object, not merely truthy input — undefined means "not loaded yet".
-        return !!this._product;
+        return !!this.product;
     }
 }
 ```
@@ -381,11 +387,11 @@ The `*Ui` receives `product` as a plain object and renders it — no data access
 
 ## What to never do (data-access negative space)
 
-- **Never import Apex** (`@salesforce/apex/*`). Rung (d) is never reached.
-- **Never `@wire` a mutation, or write through a read adapter.** Writes take one of Shapes 1–4;
-  adapters are read-only.
-- **Never re-fetch after an `actionApi` dispatch.** The page provider re-resolves expressions; a
-  manual re-query on a bound component is redundant.
+- **Never import Apex** (`@salesforce/apex/*`) for data a `commerce/*` module or an expression already serves.
+- **Never `@wire` a mutation, or write through a read adapter.** Commerce writes take one of Shapes
+  1–4; adapters are read-only.
+- **Never re-fetch after an `actionApi` dispatch**, except the cart-level actions named in Shape 1.
+  The page provider re-resolves expressions; a manual re-query on a bound component is redundant.
 - **Never confuse `commerce/checkoutApi` with `commerce/checkoutCartApi`**, and never assume a
   same-named adapter (`CartStatusAdapter`) comes from one specific module.
 - **Never treat an expression-bound prop's first-render `undefined` as "empty" or "error"** — it

@@ -18,8 +18,8 @@
 
 | Use… | When |
 |---|---|
-| Roll-up summary field | The relationship is **master-detail** and you need COUNT/SUM/MIN/MAX |
-| Flow rollup | The relationship is a **lookup** (no RSF possible), or the rollup needs filtering RSF can't express, at modest volume |
+| Roll-up summary field | The relationship is **master-detail**, or one of the standard pairs Account–Opportunity, Opportunity–Opportunity Product, Campaign–Campaign Member, and you need COUNT/SUM/MIN/MAX |
+| Flow rollup | The relationship is any other **lookup** (no RSF possible), or the rollup needs filtering RSF can't express, at modest volume |
 | Apex rollup | High volume where bulk performance and recursion control matter, or many rollups need batching |
 
 ## Record-triggered Flow: before-save vs after-save
@@ -50,6 +50,9 @@ orchestration; invocable Apex does the heavy lifting it calls.
 | On a schedule, declarative | Scheduled Flow |
 | On a schedule, complex / code | Schedulable Apex (often enqueues a Batch/Queueable) |
 | Fire-and-forget, decoupled integration | Platform Event |
+| Light work after a record change commits (email, simple callout) | Record-triggered Flow, **Run Asynchronously** path |
+| N days before or after a date on the record | Record-triggered Flow, **scheduled path** (reschedules itself when the date changes) |
+| Heavy or high-volume work after a record change | **Change Data Capture** with an Apex trigger on the change event (five objects by default; the event has no old values, so work that depends on a from-to change is not a fit; for a callout, that trigger enqueues a Queueable and needs a configured user, see `integration-decision.md`). A Queueable enqueued from the record trigger only when CDC isn't viable |
 
 ## Guardrails
 

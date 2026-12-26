@@ -33,7 +33,9 @@ OWD is the floor the rest of the sharing model builds up from — capture it per
 - **Existing permission sets to reuse** — list permission sets granting access to the in-scope
   objects (`grep -rl "<object>Account</object>" force-app/**/permissionsets/`). An existing one is a
   reuse candidate; name it.
-- **Permission set groups** — note any in use.
+- **Permission set groups** — note any in use. A `PermissionSetAssignment` query by set name misses
+  every user who holds the set through a group and reads as "nobody has it": resolve the set through
+  `PermissionSetGroupComponent` and count those assignments too.
 
 ## Field-level security (FLS)
 

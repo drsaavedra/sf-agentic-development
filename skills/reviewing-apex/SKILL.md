@@ -37,10 +37,10 @@ Scan every artifact against this checklist.
 | No CRUD/FLS | `WITH USER_MODE` + `AccessLevel.USER_MODE` (the default at API v67+; check the class API version) |
 | `WITH SECURITY_ENFORCED` | Removed at API v67+ — migrate to `WITH USER_MODE` |
 | `WITH USER_MODE` traversing a parent the persona can't read | Grant object Read on every traversed object — else `No such column` |
-| `SYSTEM_MODE` write inside a `with sharing` class | Sharing still applies — private `without sharing` writer, outer class stays `with sharing` |
+| `SYSTEM_MODE` write inside a `with sharing` class | Sharing still applies — private `without sharing` writer that keeps `SYSTEM_MODE`, outer class stays `with sharing`. Exception: a write of `OwnerId` alone is not checked, so check `HasTransferAccess` first |
 | `UserRecordAccess ... RecordId IN` / `OwnerId == UserInfo.getUserId()` | `UserRecordAccess.HasEditAccess` on the row query — no 200-id cap, honours sharing (not restriction rules) |
 | Removing or renaming a shipped `@AuraEnabled` method | Keep it for a release — open tabs still call the old name |
-| Callout after uncommitted DML | Callout first, or move the DML to another transaction |
+| Callout after uncommitted DML, an async enqueue or an email | Callout first, or move the other work to another transaction |
 | `bulk` / `from` as identifiers | Reserved words — the compile error points at a different token |
 | Untyped `Object` / `Map<String,Object>` / `List<Object>` as an `@AuraEnabled` **inbound** param or wrapper field | Concrete types (`Map<String,String>`, typed DTO) — JS→Apex JSON can't deserialize `Object` (arg arrives `null`); assemble rich shapes server-side |
 | Raw `SObject` returned from `@AuraEnabled` in a namespaced package | Typed DTO with unprefixed props — packaged custom fields serialize as `ns__Foo__c`, so the LWC reads `undefined` silently |
@@ -53,7 +53,7 @@ Scan every artifact against this checklist.
 | SOQL injection | Bind variables / `Database.queryWithBinds`; allowlist dynamic names |
 | Unescaped SOSL `FIND` term | Backslash-escape the SOSL reserved characters (listed in `references/security.md`); try/catch the call |
 | External text into a capped `Text(n)` field | `truncate()` to a `*_MAX` constant matching `<length>` in field-meta.xml — `STRING_TOO_LONG` rolls back the whole save |
-| Sync Apex reading `ContentVersion.VersionData` | Peak heap ≈ 2.33× file size vs 6 MB sync — check `ContentSize` first and cap |
+| Sync Apex reading `ContentVersion.VersionData` | Peak heap ≈ 2.33× file size vs 10 MB sync — check `ContentSize` first and cap |
 | Hardcoded secrets | Named Credentials / protected CMDT |
 | Hardcoded IDs | `Schema.describe` or CMDT / Custom Label |
 | Magic strings/numbers | `private static final` constants / CMDT |
@@ -63,7 +63,7 @@ Scan every artifact against this checklist.
 | `System.debug` in prod | Remove; use a logging framework |
 | `@future` | Queueable + `System.Finalizer` |
 | `@future` from `@future`/Batch | Hard runtime block — chain via Queueable / Platform Event |
-| Callout from trigger context | Enqueue a `Database.AllowsCallouts` Queueable |
+| Callout from trigger context (event triggers included) | Flow async path (record triggers only), an external CDC / Platform Event subscriber, or a `Database.AllowsCallouts` Queueable |
 | Runaway async chain | Termination condition + `MaximumQueueableStackDepth` |
 | Duplicate async jobs | `QueueableDuplicateSignature` on `AsyncOptions` |
 | Batch errors vanish | `Database.RaisesPlatformEvents` + `BatchApexErrorEvent` subscriber |

@@ -420,12 +420,14 @@ Short-circuit builder-canvas behavior through `experience/clientApi`'s `isDesign
 - **Suppress loading UI on the canvas** — a cart-contents component never renders a spinner in design
   mode, and a quote accept-and-buy button is always shown/enabled in design mode so the merchant can
   see it laid out.
-- **Guard every mutation** — a write path must call a preview guard *first* so a preview render can
-  never write data. Every profile mutation calls `_preventActionInPreview()` before touching data:
+- **Guard every mutation** — a write path must check preview *first* so a preview render can never
+  write data. Both names are boolean constants, not functions:
 
 ```js
+import { isDesignMode, isPreviewMode } from 'experience/clientApi';
+
 async handleSave() {
-    if (this._preventActionInPreview()) {
+    if (isPreviewMode || isDesignMode) {
         return; // design/preview → do not write
     }
     // ...proceed with the mutation (see data-access.md for the mutation shape)
@@ -478,7 +480,7 @@ DOM-derived id.
 - **Never stamp `bubbles`/`composed` on every event blindly** — set them per event by how far the
   signal must travel.
 - **Never mutate during Builder preview / design mode** — guard the write path first
-  (`_preventActionInPreview()` / `isDesignMode`).
+  (`isPreviewMode` / `isDesignMode`).
 - **Never do bare DOM/browser work in an SSR-capable component** — gate it behind
   `!import.meta.env.SSR` and tear observers down in `disconnectedCallback`.
 - **Never render an unauthenticated shopper a disabled feature** where the pattern is to redirect —

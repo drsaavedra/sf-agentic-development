@@ -35,6 +35,9 @@ Placement shapes the component contract (record context vs none, target objects)
   gives none. Note the implied inputs so the plan's component contract matches the surface.
 - **Existing pages to extend** — is there already a FlexiPage for the target object/app where the new
   component would slot? Name it.
+- **Which app shows it?** — a record page can be assigned per Lightning app, so search
+  `force-app/**/applications/*.app-meta.xml` for the page's name. Its action list applies only when
+  `enableActionsConfiguration` is true; otherwise the page layout's actions show.
 
 ## Internal vs Experience Cloud — the architecture fork
 
